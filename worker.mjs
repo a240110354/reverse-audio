@@ -156,10 +156,60 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// --- Contact form storage (POST /api/_site/contact) ---
+//
+// The contact form posts here; the site's own D1 keeps the message so the
+// owner can answer visitors. Nothing else reads or writes the table.
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+async function handleContactApi(request, env) {
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405, headers: { Allow: "POST", "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  let payload = null;
+  try {
+    payload = await request.json();
+  } catch {
+    payload = null;
+  }
+  const email = String(payload?.email ?? "").trim();
+  const message = String(payload?.message ?? "").trim();
+  const name = String(payload?.name ?? "").trim().slice(0, 200);
+  const page = String(payload?.page ?? "contact").trim().slice(0, 200);
+  if (!EMAIL_RE.test(email) || email.length > 320 || message.length < 2 || message.length > 20000) {
+    return new Response(JSON.stringify({ error: "invalid_input" }), { status: 400, headers: JSON_HEADERS });
+  }
+  if (!env.DB) {
+    return new Response(JSON.stringify({ error: "storage_unavailable" }), { status: 503, headers: JSON_HEADERS });
+  }
+  try {
+    await env.DB.prepare(
+      "INSERT INTO contact_messages (email, name, message, page, user_agent) VALUES (?1, ?2, ?3, ?4, ?5)",
+    )
+      .bind(email, name, message, page, String(request.headers.get("user-agent") ?? "").slice(0, 300))
+      .run();
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
+  } catch (error) {
+    console.error(`contact-store-failed: ${error?.message ?? error}`);
+    return new Response(JSON.stringify({ error: "storage_failed" }), { status: 500, headers: JSON_HEADERS });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api/_site/contact") {
+      const apiResponse = await handleContactApi(request, env);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Referrer-Policy", referrerPolicyFor(request.url));
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

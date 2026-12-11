@@ -1,30 +1,25 @@
 {
-  "title": "Cookies — Reverse Audio",
-  "description": "Reverse Audio sets no advertising or tracking cookies. What the page needs to work, how to withdraw consent, and who to ask.",
-  "h1": "Cookies",
-  "heroText": "This page explains the cookies Reverse Audio uses, which is a short list.",
+  "title": "Cookie Policy — Reverse Audio",
+  "description": "Cookie Policy for Reverse Audio: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Reverse Audio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "Which cookies this site uses",
-      "body": "The site sets no advertising or tracking cookies and runs no third-party ad scripts. Only what the page itself needs to function is stored, such as remembering your choice to dismiss a notice. Nothing follows you to other sites."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "consent",
-      "title": "Consent and withdrawal",
-      "body": "Because no advertising or tracking cookies are set, no consent banner is needed. You can withdraw anything at any time by clearing this site's cookies in your browser settings — the tool itself keeps no cookies, so clearing changes nothing about your files."
-    },
-    {
-      "id": "questions",
-      "title": "Questions",
-      "body": "If something about cookies on this site is unclear, write through the [contact form](/contact/) and it will be answered or fixed."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }

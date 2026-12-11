@@ -12,13 +12,61 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  brandHomeAria: "{brand} — home",
+  siteNavLabel: "Site",
+  skipToContent: "Skip to content",
+  toolRegionLabel: "Reverse audio tool",
+  deckLabel: "The rewind deck",
+  dropTitle: "Drop an audio file here",
+  dropHint: "or",
+  chooseFile: "Choose audio file",
+  record: "Record from microphone",
+  recordStop: "Stop recording",
+  recordingLabel: "Recording from the microphone",
+  privacyLine: "Nothing is uploaded — your file never leaves this tab.",
+  stageDecode: "Decoding {name}",
+  stageReverse: "Reversing the audio",
+  stageEncode: "Building the WAV file",
+  progressLabel: "Reversing your audio",
+  primaryIdle: "Choose a file to reverse",
+  primaryWorking: "Reversing…",
+  resultLabel: "Reversed audio",
+  playReversed: "Play reversed",
+  seekLabel: "Playback position",
+  timeAria: "{position} of {duration}",
+  downloadWav: "Download WAV",
+  downloadAria: "Download the reversed audio as a WAV file",
+  fileNameLabel: "File",
+  durationLabel: "Length",
+  formatLabel: "Format",
+  formatValue: "{source} → WAV",
+  resetLabel: "Choose a different file",
+  errorDecodeTitle: "Could not decode this file",
+  errorDecodeFix: "Browsers read MP3, WAV, M4A, FLAC and OGG. Try another export of this track, or pick a WAV file.",
+  errorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  errorGenericTitle: "Reversal failed",
+  errorGenericFix: "Something went wrong while reversing this file. Try again, or use a shorter excerpt.",
+  errorMicTitle: "Microphone unavailable",
+  errorMicDenied: "Microphone access was refused. Allow it in the browser's address bar, or drop a file instead.",
+  errorMicUnsupported: "This browser cannot record from the microphone. Drop an audio file instead.",
+  legalBackToTool: "Open the Reverse Audio tool",
+  closingCta: "Reverse another file",
+  faqHeading: "Questions people ask",
+  figureAlt: "Mirrored waveform of a reversed audio swell with a playback sweep line",
+  figureCaption: "The deck's mirrored waveform: a reversed file plays right to left as the sweep line moves.",
+  contactFormTitle: "Send a message",
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactMessagePlaceholder: "What you did, what you saw, what you expected",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStatusOk: "Message stored. The site's owner reads every message and replies where they can.",
+  contactStatusError: "The message could not be stored. Try again in a moment.",
+  contactStatusInvalid: "Fill in your email and a message before sending.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +76,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

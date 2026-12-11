@@ -159,13 +159,58 @@ export function cacheControlFor(pathname, status) {
 // --- Contact form storage (POST /api/_site/contact) ---
 //
 // The contact form posts here; the site's own D1 keeps the message so the
-// owner can answer visitors. Nothing else reads or writes the table.
+// owner can answer visitors. Rows land in shipsite_contact_messages in the
+// shape owner-accounts.md names: id "msg_" plus 16 lowercase hex characters,
+// path the page the message was sent from, payload a JSON object with name,
+// email, message and any other field the form has, created_at an ISO time.
+// Nothing else reads or writes the table.
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// QA drives this endpoint repeatedly and marks its requests with the
+// x-shipsite-qa-visit header; rate-limit per visitor on that header when it
+// is present, never on the address alone. Everyone else gets a soft per-IP
+// cap — loose enough that no real visitor meets it, tight enough that a
+// script cannot flood the owner's inbox.
+const CONTACT_VISIT_LIMIT = 10;
+const CONTACT_IP_LIMIT = 20;
+const CONTACT_VISIT_WINDOW_MS = 24 * 60 * 60 * 1000;
+const contactVisits = new Map();
+
+function contactLimitFor(visit) {
+  return visit.startsWith("visit:") ? CONTACT_VISIT_LIMIT : CONTACT_IP_LIMIT;
+}
+
+function contactVisitExceeded(visit) {
+  const now = Date.now();
+  const entry = contactVisits.get(visit);
+  if (!entry || now - entry.windowStart > CONTACT_VISIT_WINDOW_MS) {
+    contactVisits.set(visit, { windowStart: now, count: 1 });
+    if (contactVisits.size > 1000) {
+      for (const [key, value] of contactVisits) {
+        if (now - value.windowStart > CONTACT_VISIT_WINDOW_MS) contactVisits.delete(key);
+      }
+    }
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > contactLimitFor(visit);
+}
+
 async function handleContactApi(request, env) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    // A visitor who opens the endpoint in a browser lands on the page the
+    // form lives on — never a raw error (read-only backend rule: a backend
+    // address answers with a page, a file or a redirect).
+    return new Response(null, { status: 302, headers: { Location: "/contact/", "Cache-Control": "no-store" } });
+  }
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { Allow: "POST", "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  const visitKey = qaVisit ? `visit:${qaVisit}` : `ip:${request.headers.get("cf-connecting-ip") ?? "unknown"}`;
+  if (contactVisitExceeded(visitKey)) {
+    return new Response(JSON.stringify({ error: "too_many_requests" }), { status: 429, headers: JSON_HEADERS });
   }
   let payload = null;
   try {
@@ -176,18 +221,26 @@ async function handleContactApi(request, env) {
   const email = String(payload?.email ?? "").trim();
   const message = String(payload?.message ?? "").trim();
   const name = String(payload?.name ?? "").trim().slice(0, 200);
-  const page = String(payload?.page ?? "contact").trim().slice(0, 200);
+  const path = typeof payload?.page === "string" && payload.page.trim() ? payload.page.trim().slice(0, 200) : new URL(request.url).pathname;
   if (!EMAIL_RE.test(email) || email.length > 320 || message.length < 2 || message.length > 20000) {
     return new Response(JSON.stringify({ error: "invalid_input" }), { status: 400, headers: JSON_HEADERS });
   }
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "storage_unavailable" }), { status: 503, headers: JSON_HEADERS });
   }
+  // Any other field the form has rides along in the payload JSON, next to
+  // name, email and message.
+  const record = { name, email, message };
+  for (const [key, value] of Object.entries(payload ?? {})) {
+    if (key === "name" || key === "email" || key === "message" || key === "page" || record[key] !== undefined) continue;
+    record[key] = String(value).slice(0, 2000);
+  }
+  const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16).toLowerCase()}`;
   try {
     await env.DB.prepare(
-      "INSERT INTO contact_messages (email, name, message, page, user_agent) VALUES (?1, ?2, ?3, ?4, ?5)",
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)",
     )
-      .bind(email, name, message, page, String(request.headers.get("user-agent") ?? "").slice(0, 300))
+      .bind(id, path, JSON.stringify(record), new Date().toISOString())
       .run();
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
   } catch (error) {

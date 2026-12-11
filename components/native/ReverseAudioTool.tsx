@@ -295,6 +295,17 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
     else audio.pause();
   }, []);
 
+  // A seek stops a hair short of the end: landing exactly on the duration
+  // makes the looping <audio> wrap back to 0 (Chrome does it even while
+  // paused), so a visitor pressing toward the end would silently restart.
+  const clampSeek = useCallback((time: number) => {
+    const audio = audioRef.current;
+    const res = resultRef.current;
+    if (!audio || !res) return time;
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
+    return Math.max(0, Math.min(duration - 0.05, time));
+  }, []);
+
   const seekFromClientX = useCallback(
     (clientX: number, box: HTMLDivElement) => {
       const audio = audioRef.current;
@@ -303,10 +314,10 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
       const rect = box.getBoundingClientRect();
       const fraction = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
       const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
-      audio.currentTime = fraction * duration;
+      audio.currentTime = clampSeek(fraction * duration);
       paintPlayback();
     },
-    [paintPlayback],
+    [clampSeek, paintPlayback],
   );
 
   const onWavePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -334,7 +345,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       const step = event.key === "ArrowRight" ? 5 : -5;
-      audio.currentTime = Math.min(duration, Math.max(0, audio.currentTime + step));
+      audio.currentTime = clampSeek(audio.currentTime + step);
       paintPlayback();
     } else if (event.key === "Home") {
       event.preventDefault();
@@ -342,7 +353,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
       paintPlayback();
     } else if (event.key === "End") {
       event.preventDefault();
-      audio.currentTime = duration;
+      audio.currentTime = clampSeek(duration);
       paintPlayback();
     }
   };

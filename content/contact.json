@@ -12,15 +12,15 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say what kind of file you used, roughly how long it was, what the tool did, and what you expected instead. That is enough for us to try the same input and fix the cause."
+          "body": "Say what kind of file it was (an MP3 voice memo, a WAV export, a phone recording), roughly how long it was, which browser you used, and what the deck showed — an error line, a silent preview, a stalled progress bar — plus what you expected instead. That is enough for us to try the same input and fix the cause."
         },
         {
           "title": "A missing feature or format",
-          "body": "If a file will not load, or you keep wishing for something the tool does not do yet, describe it. Requests shape what gets built next."
+          "body": "If a file will not decode, or you keep wishing for something the tool does not do yet — another export format, a speed control, longer microphone recordings — describe it. Requests shape what gets built next."
         },
         {
           "title": "Privacy or data questions",
-          "body": "Questions about what reaches a server, or a request about anything you shared through the contact form, go here too. See the [privacy policy](/privacy/) for the details first."
+          "body": "Questions about what reaches a server (your audio never does — the reversing runs in your tab), or a request about anything you wrote through this form, go here too. See the [privacy policy](/privacy/) for the details first."
         }
       ]
     },
@@ -32,7 +32,7 @@
     {
       "id": "replies",
       "title": "Replies",
-      "body": "Messages are read by the site's owner, usually within a few days. Leave an address in the form's reply field if you want an answer back. Every message should include what you did, what you saw, and what you expected — the three details that make a fix possible."
+      "body": "Messages are read by the site's owner, usually within a few days — the form shows a confirmation line once yours is stored. Leave your address in the form's email field if you want an answer back. Every message should include what you did, what you saw, and what you expected — the three details that make a fix possible."
     }
   ],
   "schema": {

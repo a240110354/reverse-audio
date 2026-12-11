@@ -1,15 +1,13 @@
--- The contact form's table. The Worker inserts one row per message; nothing
--- else in the site reads or writes it. Kept in the site's own D1 database so
--- the owner can answer visitors from one place.
-CREATE TABLE IF NOT EXISTS contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  received_at TEXT NOT NULL DEFAULT (datetime('now')),
-  email TEXT NOT NULL,
-  name TEXT NOT NULL DEFAULT '',
-  message TEXT NOT NULL,
-  page TEXT NOT NULL DEFAULT '',
-  user_agent TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'new'
+-- The contact form's table, in the shape owner-accounts.md names so the
+-- owner's inbox reads it: one row per message; id "msg_" plus 16 lowercase
+-- hex characters; path the page the message was sent from; payload a JSON
+-- object with name, email, message and any other field the form has;
+-- created_at an ISO time. Nothing else in the site reads or writes it.
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+  id TEXT PRIMARY KEY,
+  path TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  created_at TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_contact_messages_received ON contact_messages (received_at);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_created ON shipsite_contact_messages (created_at);

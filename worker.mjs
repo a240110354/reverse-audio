@@ -249,6 +249,125 @@ async function handleContactApi(request, env) {
   }
 }
 
+// --- Event record (POST /api/_site/events) ---
+//
+// The site's measurement (lib/shipsite-events.ts, mounted by
+// components/SiteEvents.tsx) reports page_view, task_start, task_complete,
+// task_error and export here at the moment each happens; each row lands in
+// shipsite_events in the shape owner-accounts.md names: id "evt_" plus 16
+// lowercase hex characters, name the event's name, path the page it happened
+// on, props the event's properties as JSON, occurred_at an ISO time (the
+// Worker's clock), sid the session id only when measurement mode is "session"
+// (aggregate mode sends none). Only the Worker's own code writes purchase,
+// refund, checkout_started and checkout_completed — with "evs_" ids, from the
+// payment webhook — so this route refuses those four names with a 400 and
+// stores nothing: a browser can send anything, and a payment the page
+// reported is no payment. run_qa_checks posts checkout_completed here and
+// expects the 400.
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_RESERVED_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_VISIT_LIMIT = 200;
+const EVENT_IP_LIMIT = 400;
+const EVENT_WINDOW_MS = 24 * 60 * 60 * 1000;
+const EVENT_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
+const eventVisits = new Map();
+
+// QA drives this endpoint on every check and marks its requests with the
+// x-shipsite-qa-visit header; rate-limit per visitor on that header when it
+// is present, never on the address alone. Everyone else gets a soft per-IP
+// cap — loose enough that no real visitor meets it, tight enough that a
+// script cannot flood the owner's D1.
+function eventVisitExceeded(visit) {
+  const now = Date.now();
+  const entry = eventVisits.get(visit);
+  if (!entry || now - entry.windowStart > EVENT_WINDOW_MS) {
+    eventVisits.set(visit, { windowStart: now, count: 1 });
+    if (eventVisits.size > 1000) {
+      for (const [key, value] of eventVisits) {
+        if (now - value.windowStart > EVENT_WINDOW_MS) eventVisits.delete(key);
+      }
+    }
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > (visit.startsWith("visit:") ? EVENT_VISIT_LIMIT : EVENT_IP_LIMIT);
+}
+
+// The event's properties: a JSON object of short values, or null when the
+// body sends something else (an array, a string, a giant blob).
+function eventPropsFrom(value) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return null;
+  const props = {};
+  let count = 0;
+  for (const [key, raw] of Object.entries(value)) {
+    if (count >= 40) break;
+    const type = typeof raw;
+    props[key.slice(0, 40)] =
+      type === "string" ? raw.slice(0, 200) :
+      type === "number" && Number.isFinite(raw) ? raw :
+      type === "boolean" ? raw :
+      String(raw).slice(0, 200);
+    count += 1;
+  }
+  const json = JSON.stringify(props);
+  return json.length <= 4000 ? json : null;
+}
+
+async function handleEventsApi(request, env) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    // A visitor who opens the endpoint in a browser lands on the tool —
+    // never a raw error (read-only backend rule: a backend address answers
+    // with a page, a file or a redirect).
+    return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+  }
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: { ...JSON_HEADERS, Allow: "POST" } });
+  }
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  const visitKey = qaVisit ? `visit:${qaVisit}` : `ip:${request.headers.get("cf-connecting-ip") ?? "unknown"}`;
+  if (eventVisitExceeded(visitKey)) {
+    return new Response(JSON.stringify({ error: "too_many_requests" }), { status: 429, headers: JSON_HEADERS });
+  }
+  let payload = null;
+  try {
+    payload = await request.json();
+  } catch {
+    payload = null;
+  }
+  const name = typeof payload?.name === "string" ? payload.name : "";
+  if (!EVENT_NAME_RE.test(name)) {
+    return new Response(JSON.stringify({ error: "invalid_name" }), { status: 400, headers: JSON_HEADERS });
+  }
+  if (EVENT_RESERVED_NAMES.has(name)) {
+    return new Response(JSON.stringify({ error: "reserved_name" }), { status: 400, headers: JSON_HEADERS });
+  }
+  const path = typeof payload?.path === "string" && payload.path.trim() ? payload.path.trim().slice(0, 200) : new URL(request.url).pathname;
+  const propsJson = eventPropsFrom(payload?.props ?? {});
+  if (propsJson === null) {
+    return new Response(JSON.stringify({ error: "invalid_props" }), { status: 400, headers: JSON_HEADERS });
+  }
+  const sid = typeof payload?.sid === "string" && /^[0-9a-f]{16}$/.test(payload.sid) ? payload.sid : "";
+  if (!env.DB) {
+    return new Response(JSON.stringify({ error: "storage_unavailable" }), { status: 503, headers: JSON_HEADERS });
+  }
+  const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16).toLowerCase()}`;
+  const occurredAt = new Date().toISOString();
+  try {
+    // One round trip: the row in, and any row the 90-day retention has
+    // outlived out. The occurred_at index keeps both cheap.
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+      ).bind(id, name, path, propsJson, occurredAt, sid),
+      env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1").bind(new Date(Date.now() - EVENT_RETENTION_MS).toISOString()),
+    ]);
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
+  } catch (error) {
+    console.error(`event-store-failed: ${error?.message ?? error}`);
+    return new Response(JSON.stringify({ error: "storage_failed" }), { status: 500, headers: JSON_HEADERS });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -256,6 +375,15 @@ export default {
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === "/api/_site/contact") {
       const apiResponse = await handleContactApi(request, env);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Referrer-Policy", referrerPolicyFor(request.url));
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
+    if (requestUrl.pathname === "/api/_site/events") {
+      const apiResponse = await handleEventsApi(request, env);
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");

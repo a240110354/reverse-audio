@@ -15,6 +15,7 @@
 // Every word comes from lib/ui-strings.ts via the `strings` prop.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { reportTaskComplete, reportTaskError, reportTaskStart, reportExport } from "@/lib/site-measure";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   MAX_INPUT_BYTES,
@@ -166,6 +167,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
       setPhase("working");
       setProgress(0.04);
       setStageText(formatMessage(t.stageDecode, { name }));
+      reportTaskStart();
       try {
         const res = await reverseToWav(file, ({ stage, fraction }) => {
           setProgress(fraction);
@@ -186,6 +188,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
         }
         setStageText("");
         setPhase("success");
+        reportTaskComplete();
         requestAnimationFrame(() => paintPlayback());
       } catch (error) {
         if (urlRef.current) {
@@ -206,6 +209,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
           setErrorFix(t.errorGenericFix);
         }
         setPhase("error");
+        reportTaskError();
       }
     },
     [stopRecording, t],
@@ -404,20 +408,24 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                 </svg>
                 <p className="ra-drop-title">{t.dropTitle}</p>
                 <div className="ra-drop-actions">
-                  <label className="ra-btn ra-btn-secondary ra-choose">
+                  <button
+                    type="button"
+                    className="ra-btn ra-btn-secondary ra-choose"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
                     <span>{t.chooseFile}</span>
-                    <input
-                      ref={fileInputRef}
-                      className="ra-file-input"
-                      type="file"
-                      accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
-                      data-tool-input="rafile"
-                      onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        if (file) void processFile(file, file.name, file.type);
-                      }}
-                    />
-                  </label>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    className="ra-file-input"
+                    type="file"
+                    accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
+                    data-tool-input="rafile"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void processFile(file, file.name, file.type);
+                    }}
+                  />
                   <span className="ra-drop-or" aria-hidden="true">
                     {t.dropHint}
                   </span>
@@ -535,7 +543,12 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                   </span>
                   <span>{playing ? t.pauseReversed : t.playReversed}</span>
                 </button>
-                <a className="ra-btn ra-btn-secondary" href={wavUrl} download={downloadName}>
+                <a
+                  className="ra-btn ra-btn-secondary"
+                  href={wavUrl}
+                  download={downloadName}
+                  onClick={() => reportExport({ format: "wav" })}
+                >
                   {t.downloadWav}
                 </a>
                 <button type="button" className="ra-btn-text" onClick={reset}>

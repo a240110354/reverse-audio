@@ -1,0 +1,16 @@
+{
+  "name": "Reverse Audio",
+  "short_name": "Reverse Audio",
+  "description": "Reverse audio in your browser: no upload, no sign-up. Preview your file backwards and download the WAV. Free on phone and desktop.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Cookies — Reverse Audio",
+  "description": "Reverse Audio sets no advertising or tracking cookies. What the page needs to work, how to withdraw consent, and who to ask.",
+  "h1": "Cookies",
+  "heroText": "This page explains the cookies Reverse Audio uses, which is a short list.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookie-categories",
+      "title": "Which cookies this site uses",
+      "body": "The site sets no advertising or tracking cookies and runs no third-party ad scripts. Only what the page itself needs to function is stored, such as remembering your choice to dismiss a notice. Nothing follows you to other sites."
+    },
+    {
+      "id": "consent",
+      "title": "Consent and withdrawal",
+      "body": "Because no advertising or tracking cookies are set, no consent banner is needed. You can withdraw anything at any time by clearing this site's cookies in your browser settings — the tool itself keeps no cookies, so clearing changes nothing about your files."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If something about cookies on this site is unclear, write through the [contact form](/contact/) and it will be answered or fixed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "url": "https://site.example/cookies/"
+  }
+}

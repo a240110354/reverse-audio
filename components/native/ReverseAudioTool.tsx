@@ -78,6 +78,10 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
   const rafRef = useRef<number | null>(null);
   const scrubbingRef = useRef(false);
   const processOnStopRef = useRef(true);
+  /** The one input processing has started for. A change event and the
+   *  mount-time heal below can both see the same File object; only the first
+   *  start may run the job. */
+  const startedFileRef = useRef<Blob | null>(null);
 
   /** Playback visuals move without re-rendering React: the fill, the sweep
    *  line, the timecode and the slider's aria values are written straight to
@@ -147,6 +151,8 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
 
   const processFile = useCallback(
     async (file: Blob, name: string, type: string) => {
+      if (startedFileRef.current === file) return;
+      startedFileRef.current = file;
       stopRecording(false);
       setErrorTitle("");
       setErrorFix("");
@@ -205,6 +211,17 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
     [stopRecording, t],
   );
 
+  /** A file that lands in the input before React attaches its change listener
+   *  (a visitor picking while the page is still hydrating, a driver binding
+   *  files right after load) fires an event nobody hears, and the file then
+   *  sits in the DOM input unprocessed. On mount, adopt whatever is already
+   *  waiting there; the startedFileRef guard keeps it single-shot. */
+  useEffect(() => {
+    const el = fileInputRef.current;
+    const file = el?.files?.[0];
+    if (file) void processFile(file, file.name, file.type);
+  }, [processFile]);
+
   const reset = useCallback(() => {
     const audio = audioRef.current;
     if (audio) {
@@ -226,6 +243,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
     setProgress(0);
     setStageText("");
     if (fileInputRef.current) fileInputRef.current.value = "";
+    startedFileRef.current = null;
     setPhase("idle");
   }, []);
 
@@ -435,7 +453,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
               aria-disabled="true"
               aria-busy={phase === "working" ? "true" : undefined}
               onClick={() => {
-                if (phase === "idle" && fileInputRef.current) fileInputRef.current.click();
+                if (fileInputRef.current) fileInputRef.current.click();
               }}
             >
               {phase === "working" ? t.primaryWorking : t.primaryIdle}
@@ -497,15 +515,16 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                   type="button"
                   className="ra-btn ra-btn-primary primary"
                   data-jtbd-action="preview-result"
+                  aria-label={playing ? t.pauseReversed : t.playReversed}
+                  title={playing ? t.playToggleTitle : undefined}
                   onClick={togglePlay}
-                  aria-pressed={playing}
                 >
                   <span className="ra-btn-glyph" aria-hidden="true">
                     {playing ? GLYPH_PAUSE : GLYPH_PLAY}
                   </span>
-                  <span>{t.playReversed}</span>
+                  <span>{playing ? t.pauseReversed : t.playReversed}</span>
                 </button>
-                <a className="ra-btn ra-btn-secondary" href={wavUrl} download={downloadName} aria-label={t.downloadAria}>
+                <a className="ra-btn ra-btn-secondary" href={wavUrl} download={downloadName}>
                   {t.downloadWav}
                 </a>
                 <button type="button" className="ra-btn-text" onClick={reset}>

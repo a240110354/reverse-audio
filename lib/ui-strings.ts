@@ -35,6 +35,8 @@ const primary = {
   primaryWorking: "Reversing…",
   resultLabel: "Reversed audio",
   playReversed: "Play reversed",
+  pauseReversed: "Pause playback",
+  playToggleTitle: "Play reversed — press again to pause",
   seekLabel: "Playback position",
   timeAria: "{position} of {duration}",
   downloadWav: "Download WAV",

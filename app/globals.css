@@ -828,9 +828,7 @@ html {
 }
 
 .contact-form {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 26px;
+  padding: 0;
   display: grid;
   gap: 16px;
 }

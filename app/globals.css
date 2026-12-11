@@ -958,14 +958,13 @@ html {
 .legal-back a {
   display: inline-flex;
   align-items: center;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--radius-inner);
+  color: var(--accent);
   min-height: 48px;
-  padding: 0 20px;
   font-weight: 700;
-  text-decoration: none;
-  transition: filter 120ms ease, transform 120ms ease;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: filter 120ms ease;
 }
 
 .legal-back a:hover {

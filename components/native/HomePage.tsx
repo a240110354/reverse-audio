@@ -15,6 +15,10 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { withLinks } from "../site/md";
 import { MirrorWaveFigure } from "../site/MirrorWaveFigure";
 
+// 2026-12-11 is read as UTC midnight, so the formatted date is the same in
+// every timezone the static export is built in.
+const updatedFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
 type Section = {
   id: string;
   title: string;
@@ -70,6 +74,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as unknown as Section[];
   const faq = (content.faq ?? []) as unknown as { question: string; answer: string }[];
+  const updated = (content as { dateModified?: string }).dateModified;
 
   // The closing section is held back so the questions sit before the one
   // action back to the deck (the tool-page arc). Only when it is genuinely
@@ -139,6 +144,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <a href="/backmasking/">backmasking guide</a>: the history, the famous examples and how to hear reversed
               messages yourself.
             </p>
+            {updated ? <p className="quiet-note">Last updated: {updatedFormat.format(new Date(updated))}.</p> : null}
             {closing ? (
               <section id={closing.id} className="closing">
                 <h2>{closing.title}</h2>

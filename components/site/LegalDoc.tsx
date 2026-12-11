@@ -24,7 +24,7 @@ export function LegalDoc({
   return (
     <>
       <SiteHeader config={config} currentPath={currentPath} />
-      <main id="main" className="container legal">
+      <main id="main" className="legal">
         <h1 className="legal-h1">{content.h1}</h1>
         {content.heroText ? <p className="legal-lede">{withLinks(content.heroText, "lede")}</p> : null}
         {sections.map((section) => (

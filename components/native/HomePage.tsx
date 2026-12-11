@@ -117,7 +117,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath="/" />
       <main id="main" className="home">
-        <div className="container">
+        <div>
           <h1 className="home-h1">{content.h1}</h1>
           <ReverseAudioTool strings={t} />
           {content.heroText ? <p className="home-lede">{withLinks(content.heroText, "lede")}</p> : null}

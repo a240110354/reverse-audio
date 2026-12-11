@@ -16,7 +16,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath="/contact/" />
-      <main id="main" className="container contact">
+      <main id="main" className="contact">
         <h1 className="contact-h1">{content.h1}</h1>
         {content.heroText ? <p className="contact-lede">{withLinks(content.heroText, "lede")}</p> : null}
         <div className="contact-grid">

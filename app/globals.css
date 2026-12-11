@@ -64,10 +64,20 @@ html {
   }
 }
 
-.container {
-  width: min(100%, 1120px);
-  margin-inline: auto;
-  padding-inline: 20px;
+/* One content edge for the whole site: the frame's feature line
+   (app/frame.css --ss-lines) carries the header, the main content and the
+   footer alike, so the chrome sits on the same line the frame already gives
+   every child of main and nothing re-adds its own horizontal padding. */
+.site-header,
+.site-footer {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+}
+
+.site-header > *,
+.site-footer > * {
+  grid-column: feature;
+  min-inline-size: 0;
 }
 
 /* --- skip link (the site's own code; hidden until keyboard focus) --- */
@@ -892,8 +902,10 @@ html {
 
 /* --- legal pages --- */
 
-.legal {
-  max-width: 820px;
+/* Legal documents read on the frame's content (measure) line, so the text
+   keeps a reading measure while sharing the site's one content edge. */
+.legal > * {
+  grid-column: content;
 }
 
 .legal-h1 {

@@ -1,0 +1,35 @@
+{
+  "title": "Terms of Use — Reverse Audio",
+  "description": "The terms for using Reverse Audio: use files you have the rights to, the tool is provided as is, and the site is independent of any brand it mentions.",
+  "h1": "Terms of Use",
+  "heroText": "Short terms for a simple tool: what you may use it for, what it does not promise, and the limits of our responsibility.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool on recordings you have the rights to. Do not use it to break the law, infringe anyone's rights, or interfere with the site's operation. We may withdraw access from anyone who does."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is, without any promise of specific results, fitness for a particular purpose, or uninterrupted availability. Check any result before you rely on it."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, Reverse Audio is not liable for losses that come from using the tool or from files you process with it. Your files stay on your device; keep your own backups."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Reverse Audio is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other tool, brand or company named anywhere on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/"
+  }
+}

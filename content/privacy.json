@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy — Reverse Audio",
+  "description": "How Reverse Audio handles your data: audio files never leave your browser, the site sets no tracking cookies, and contact messages are kept only to reply.",
+  "h1": "Privacy Policy",
+  "heroText": "Reverse Audio is built so your sound stays yours. This page says exactly what the site handles and what it never touches.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-handle",
+      "title": "What you give the tool",
+      "body": "Files you drop in, clips you record, and the reversed results are processed inside your own browser and are never uploaded to us. When you close or reload the page, they are gone.",
+      "items": [
+        {
+          "title": "Audio files and recordings",
+          "body": "Processed on your device only. No server copy, no storage, no retention."
+        },
+        {
+          "title": "Contact messages",
+          "body": "Kept only to read and reply to you, then no longer needed."
+        },
+        {
+          "title": "Page visits",
+          "body": "Counted in aggregate, without identifiers, to see which pages are used."
+        }
+      ]
+    },
+    {
+      "id": "cookies-ref",
+      "title": "Cookies",
+      "body": "The site sets no advertising or tracking cookies; what it does set is described on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and questions",
+      "body": "You can clear anything this site stored in your browser at any time from your browser settings. Because audio never reaches a server, there is no account or file record to delete. For anything else, write through the [contact form](/contact/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://site.example/privacy/"
+  }
+}

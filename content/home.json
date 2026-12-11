@@ -1,0 +1,147 @@
+{
+  "title": "Reverse Audio — Play Any File Backwards Online, Free",
+  "description": "Reverse audio in your browser: drop a file or record a clip, hear it play backwards, and download the WAV. Free, no sign-up, nothing uploaded.",
+  "h1": "Reverse Audio — Play Any File Backwards",
+  "heroText": "Drop an audio file into the reverser below, hear it play backwards, and download the result as a WAV — all in this tab. Reverse Audio is free, needs no account, and works on your device: nothing is uploaded. You can also record a clip with your microphone and flip it on the spot. What stays on your machine is set out in our [privacy policy](/privacy/).",
+  "ctas": [
+    {
+      "label": "Reverse an audio file now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to reverse a track",
+      "body": "Two moves stand between you and a backwards track.",
+      "steps": [
+        {
+          "title": "Add your sound",
+          "body": "Drag a file in or pick one from your device. A voice memo, a song, a sound effect — any common audio file works. Prefer the microphone? Record straight into the page."
+        },
+        {
+          "title": "Flip the playback direction",
+          "body": "The tool reads the recording's samples and reverses their order, so the last moment plays first. A waveform shows the flipped shape while you watch."
+        },
+        {
+          "title": "Listen and save",
+          "body": "Preview the reversed audio right on the page. Happy with it? Download reversed audio as a WAV file that opens in any editor or player."
+        }
+      ]
+    },
+    {
+      "id": "why-browser",
+      "title": "Why it runs in your browser",
+      "body": "The reversal happens on your device with the web's built-in sound engine — the same open browser standard [documented by MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), supported across all major browsers since April 2021. Your file never leaves the tab, so there is no upload wait and no copy on someone else's server. The site itself sets no advertising or tracking cookies, and if a result ever looks wrong you can tell us through the [contact page](/contact/)."
+    },
+    {
+      "id": "what-for",
+      "title": "What people make with it",
+      "body": "A backwards track is more than a gimmick. Four uses come up again and again:",
+      "items": [
+        {
+          "title": "Hear a favourite song backwards",
+          "body": "Choruses unravel, words turn into new ones, and familiar hooks become strange. Many producers hunt for these accidental melodies."
+        },
+        {
+          "title": "Hidden messages and backmasking",
+          "body": "Artists have hidden words that only surface in reverse since the 1960s. Playing a track backwards is the only way to check for them."
+        },
+        {
+          "title": "Sound design and transitions",
+          "body": "Reversed cymbals, risers and vocal swells are studio staples: flip a sound and use its tail as a build-up into the next bar."
+        },
+        {
+          "title": "Challenges and short videos",
+          "body": "Learn a phrase backwards, film it, then play the reversed audio against it. Practice clips reverse in seconds on a phone."
+        }
+      ]
+    },
+    {
+      "id": "rights-note",
+      "title": "One thing to keep in mind",
+      "body": "Reversing a file copies it, so use recordings you have the rights to — the fine print lives in the [terms of use](/terms/)."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to hear it backwards?",
+      "body": "The reverser is at the top of the page — pick a file and press play on something familiar played in reverse."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which audio formats can I reverse?",
+      "answer": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them. The tool decodes whatever your browser can read, which covers practically everything you would record or download. The export is always a WAV, so it drops into any editor afterwards."
+    },
+    {
+      "question": "How long can a file be?",
+      "answer": "The whole recording is held in your device's memory, so the practical limit is your device's RAM. Clips and songs of a few minutes reverse comfortably. Very long recordings, like a full live set, may fail on a phone; try a shorter excerpt or a computer with more memory."
+    },
+    {
+      "question": "Does reversing change the sound quality?",
+      "answer": "No. Reversing reorders the existing samples and leaves their values untouched, so the audio you get back is as clear as what you put in. The WAV export stores it uncompressed, so nothing is lost by saving."
+    },
+    {
+      "question": "Why is the export a WAV and not MP3?",
+      "answer": "WAV keeps every sample exactly as reversed, with no second round of compression on top. You keep the original quality and can convert to MP3 yourself in any editor if you need a smaller file. Avoiding re-encoding is also why the result sounds identical to the preview."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/#reverser",
+        "name": "Reverse Audio",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser tool that reverses an audio file or microphone recording so it plays backwards, with a preview and WAV download. Nothing is uploaded."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which audio formats can I reverse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them. The export is always a WAV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can a file be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The recording is held in your device's memory, so the practical limit is your device's RAM. Clips of a few minutes reverse comfortably."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does reversing change the sound quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Reversing reorders the existing samples and leaves their values untouched, and the WAV export stores the result uncompressed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the export a WAV and not MP3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WAV keeps every sample exactly as reversed, with no extra compression. Convert to MP3 in any editor if you need a smaller file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

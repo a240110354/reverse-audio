@@ -594,7 +594,7 @@ html {
 .ra-btn-secondary {
   background: transparent;
   color: var(--text);
-  border: 2px solid var(--line);
+  border: 2px solid color-mix(in srgb, var(--text-quiet) 55%, transparent);
   border-radius: var(--radius-inner);
   min-height: 48px;
   padding: 0 18px;
@@ -797,7 +797,8 @@ html {
 }
 
 .ra-standby .ra-btn {
-  width: 100%;
+  width: fit-content;
+  min-width: 240px;
   justify-content: center;
 }
 

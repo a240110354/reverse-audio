@@ -408,20 +408,24 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                 </svg>
                 <p className="ra-drop-title">{t.dropTitle}</p>
                 <div className="ra-drop-actions">
-                  <label className="ra-btn ra-btn-secondary ra-choose">
+                  <button
+                    type="button"
+                    className="ra-btn ra-btn-secondary ra-choose"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
                     <span>{t.chooseFile}</span>
-                    <input
-                      ref={fileInputRef}
-                      className="ra-file-input"
-                      type="file"
-                      accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
-                      data-tool-input="rafile"
-                      onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        if (file) void processFile(file, file.name, file.type);
-                      }}
-                    />
-                  </label>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    className="ra-file-input"
+                    type="file"
+                    accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
+                    data-tool-input="rafile"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void processFile(file, file.name, file.type);
+                    }}
+                  />
                   <span className="ra-drop-or" aria-hidden="true">
                     {t.dropHint}
                   </span>

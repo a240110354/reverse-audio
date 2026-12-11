@@ -334,7 +334,7 @@ try {
   if (BROWSER === "chromium") {
     await page.click(".ra-btn-text"); // reset to idle
     await page.waitForSelector(`${TOOL}[data-state="idle"]`, { timeout: 10_000 });
-    const recBtn = page.locator(".ra-drop-actions button.ra-btn-secondary");
+    const recBtn = page.locator(".ra-drop-actions button.ra-btn-secondary:not(.ra-choose)");
     await recBtn.click();
     let recOk = true;
     try {

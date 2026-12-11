@@ -15,6 +15,7 @@
 // Every word comes from lib/ui-strings.ts via the `strings` prop.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { reportTaskComplete, reportTaskError, reportTaskStart, reportExport } from "@/lib/site-measure";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   MAX_INPUT_BYTES,
@@ -166,6 +167,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
       setPhase("working");
       setProgress(0.04);
       setStageText(formatMessage(t.stageDecode, { name }));
+      reportTaskStart();
       try {
         const res = await reverseToWav(file, ({ stage, fraction }) => {
           setProgress(fraction);
@@ -186,6 +188,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
         }
         setStageText("");
         setPhase("success");
+        reportTaskComplete();
         requestAnimationFrame(() => paintPlayback());
       } catch (error) {
         if (urlRef.current) {
@@ -206,6 +209,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
           setErrorFix(t.errorGenericFix);
         }
         setPhase("error");
+        reportTaskError();
       }
     },
     [stopRecording, t],
@@ -535,7 +539,12 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                   </span>
                   <span>{playing ? t.pauseReversed : t.playReversed}</span>
                 </button>
-                <a className="ra-btn ra-btn-secondary" href={wavUrl} download={downloadName}>
+                <a
+                  className="ra-btn ra-btn-secondary"
+                  href={wavUrl}
+                  download={downloadName}
+                  onClick={() => reportExport({ format: "wav" })}
+                >
                   {t.downloadWav}
                 </a>
                 <button type="button" className="ra-btn-text" onClick={reset}>

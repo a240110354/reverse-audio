@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · The reversed-audio <audio> element must not carry loop: with loop, the playing label never returns to "Play reversed" and QA's second click (pause) finds nothing for 10 s. Playing state = label/aria swap + onEnded; one a — why: tool-sample:reverse-audio-tool/upload-reverse-hear-keep failed three build checks on the pause click before the loop removal (run ver_ec59d542-6b5 turns 3–6). (from run_588b54db-24a)
 - 2026-12-11 · One accent-filled button per tool first screen: even a tool's Choose-file and Download controls must be secondary outline buttons so Play/Run stays the only primary; three solid accent buttons in one deck card broke one- — why: Design checklist one-path: only one accent-filled button, at most one other button-shaped action; QA measures it on the built page. (from run_df05d78f-73d)

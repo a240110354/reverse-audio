@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · This site's pages use their own chrome (site-header, no kit Header/Footer/ToolFrame), so the kit's SiteEvents watcher never mounts and window.__shipsiteKit stays false; measurement must go through the site's own helper ( — why: Run_588b54db-24a turns 1–7: live POST /api/_site/events answered 404 because the kit's watcher depends on kit chrome that these pages do not render; own route + helper was the fix and is proven end-to-end (browser events + D1 rows). (from run_18e31e54-555)
 
 ## Lessons
 - 2026-12-11 · The reversed-audio <audio> element must not carry loop: with loop, the playing label never returns to "Play reversed" and QA's second click (pause) finds nothing for 10 s. Playing state = label/aria swap + onEnded; one a — why: tool-sample:reverse-audio-tool/upload-reverse-hear-keep failed three build checks on the pause click before the loop removal (run ver_ec59d542-6b5 turns 3–6). (from run_588b54db-24a)

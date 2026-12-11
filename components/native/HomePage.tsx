@@ -134,6 +134,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </section>
             ) : null}
+            <p className="quiet-note">
+              Curious why reversed songs hide words? Read our{" "}
+              <a href="/backmasking/">backmasking guide</a>: the history, the famous examples and how to hear reversed
+              messages yourself.
+            </p>
             {closing ? (
               <section id={closing.id} className="closing">
                 <h2>{closing.title}</h2>

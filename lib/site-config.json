@@ -154,6 +154,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/backmasking/",
+      "contentKey": "backmasking",
+      "role": "guide",
+      "title": "Backmasking: Hidden Messages in Songs Played Backwards",
+      "description": "What backmasking is, its history and famous controversies, and how to hear reversed messages yourself using a free online audio reverser — no upload needed.",
+      "index": true,
+      "navLabel": "Backmasking",
+      "lastModified": "2026-12-11",
+      "canonical": "/backmasking/"
     }
   ],
   "nav": [
@@ -647,6 +658,15 @@
         {
           "label": "Reverse Audio",
           "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        {
+          "label": "Backmasking",
+          "href": "/backmasking/"
         }
       ]
     },

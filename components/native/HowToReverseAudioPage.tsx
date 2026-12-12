@@ -13,7 +13,12 @@ type SectionLike = { id: string; title: string; body: string; items?: { title: s
 
 export default function HowToReverseAudioPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const sections = (content.sections ?? []) as unknown as SectionLike[];
+  const allSections = (content.sections ?? []) as unknown as SectionLike[];
+  // The path-back section is the page's ending, after the questions — the
+  // tool-page arc. Only when it is genuinely last, otherwise array order wins.
+  const last = allSections.at(-1);
+  const closing = last && last.id === "back-to-the-tool" ? last : null;
+  const sections = closing ? allSections.slice(0, -1) : allSections;
   const faq = (content.faq ?? []) as unknown as { question: string; answer: string }[];
   return (
     <>
@@ -46,6 +51,12 @@ export default function HowToReverseAudioPage({ content, config }: NativeRoutePr
                 <p>{withLinks(entry.answer, "faq")}</p>
               </details>
             ))}
+          </section>
+        ) : null}
+        {closing ? (
+          <section id={closing.id} className="legal-section">
+            <h2>{closing.title}</h2>
+            <p>{withLinks(closing.body, `s-${closing.id}`)}</p>
           </section>
         ) : null}
         {(content.ctas ?? []).map((cta) => (

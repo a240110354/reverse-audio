@@ -52,6 +52,9 @@ export default function BackmaskingPage({ content, config }: NativeRouteProps) {
             <a href={cta.href}>{cta.label}</a>
           </p>
         ))}
+        <p className="legal-back">
+          Related guide: <a href="/how-to-reverse-audio/">How to Reverse Audio</a>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

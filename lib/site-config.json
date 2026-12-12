@@ -165,6 +165,17 @@
       "navLabel": "Backmasking",
       "lastModified": "2026-12-11",
       "canonical": "/backmasking/"
+    },
+    {
+      "path": "/how-to-reverse-audio/",
+      "contentKey": "how-to-reverse-audio",
+      "role": "guide",
+      "title": "How to Reverse Audio: Online, Phone, CapCut & Audacity",
+      "description": "Step-by-step guide to reversing audio online, on your phone, or in CapCut and Audacity — free, no install, and your file never leaves your device.",
+      "index": true,
+      "navLabel": "How to Reverse Audio",
+      "lastModified": "2026-12-12",
+      "canonical": "/how-to-reverse-audio/"
     }
   ],
   "nav": [
@@ -667,6 +678,10 @@
         {
           "label": "Backmasking",
           "href": "/backmasking/"
+        },
+        {
+          "label": "How to Reverse Audio",
+          "href": "/how-to-reverse-audio/"
         }
       ]
     },

@@ -38,7 +38,7 @@ export default function BackmaskingPage({ content, config }: NativeRouteProps) {
         ))}
         {faq.length > 0 ? (
           <section id="faq" className="legal-section faq">
-            <h2>{t.faqHeading}</h2>
+            <h2>Backmasking FAQ</h2>
             {faq.map((entry) => (
               <details key={entry.question} className="faq-item">
                 <summary>{entry.question}</summary>

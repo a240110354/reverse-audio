@@ -985,3 +985,51 @@ html {
   transform: translateY(1px);
   filter: brightness(0.94);
 }
+
+/* Songs played backwards: the listening list on /backmasking/ with its
+   one-click reverser demos (the buttons reuse the tool's own styles). */
+.songs-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  max-width: 75ch;
+}
+
+.song-item {
+  border: 2px solid color-mix(in srgb, var(--text-quiet) 30%, transparent);
+  border-radius: var(--radius-inner);
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.song-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+
+.song-item p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.song-demo {
+  margin-top: 4px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.song-demo-note {
+  color: var(--text-quiet);
+  font-size: 0.95rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.song-demo audio {
+  display: none;
+}

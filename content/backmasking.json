@@ -49,6 +49,53 @@
       ]
     },
     {
+      "id": "songs-played-backwards",
+      "title": "Songs played backwards",
+      "body": "Five recordings account for most of the claims people make about songs played backwards, and each one is a different kind of case: one deliberate joke, one accident that started a rumour, two denials that were never settled, and one message the artist put there on purpose. Every entry below carries a one-click Reverse and play demo: the demo builds a short stand-in clip on your device with the same reverser this site uses and plays it flipped, so you can hear what reversal does in one click. The songs themselves cannot be bundled here for copyright reasons — to hear the real recordings, load your own copy into the reverser on our homepage, or follow [How to Reverse Audio](/how-to-reverse-audio/) for the step-by-step.",
+      "songs": [
+        {
+          "song": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "year": 1971,
+          "claim": "Reversed, the line \"If there's a bustle in your hedgerow, don't be alarmed now\" is said to reveal \"Here's to my sweet Satan\" — the most famous backmasking claim of all. The band has always denied planting anything.",
+          "listen": "Reverse the passage around 4:30 and listen to \"bustle in your hedgerow\": the syllables bend into the alleged phrase almost entirely through the vowels, which is why the claim depends on knowing what to expect.",
+          "demoNotes": [392, 440, 523, 440, 392, 330, 392, 262]
+        },
+        {
+          "song": "Revolution 9",
+          "artist": "The Beatles",
+          "year": 1968,
+          "claim": "The spoken \"number nine\" loop, played backwards, sounds like \"turn me on, dead man\" — the line that lit the 1969 \"Paul is dead\" rumour. Nobody denies it was an accident: the Beatles never reversed the track themselves.",
+          "listen": "Find the repeated \"number nine\" near the start of the track and reverse it — the vowels reshape into a sentence nobody wrote, which is why the accident is still the most quoted one.",
+          "demoNotes": [330, 330, 330, 330, 392, 294, 330, 330]
+        },
+        {
+          "song": "Another One Bites the Dust",
+          "artist": "Queen",
+          "year": 1980,
+          "claim": "Reversed, the chorus is said to say \"It's fun to smoke marijuana\". The claim spread by word of mouth and radio talk shows, and the band never confirmed it.",
+          "listen": "Reverse the chorus hook and listen for the alleged phrase landing squarely on the beat — the timing does most of the persuading here, not the syllables.",
+          "demoNotes": [262, 262, 392, 262, 330, 262, 196, 247]
+        },
+        {
+          "song": "...Baby One More Time",
+          "artist": "Britney Spears",
+          "year": 1998,
+          "claim": "The line \"with you is where I'd like to be\" is said to reverse into \"sleep with me, I'm not too young\". Spears' camp has always called it coincidence.",
+          "listen": "Reverse the pre-chorus and notice how loosely the \"phrase\" has to be read — a good example of a claim your ear completes once someone suggests it.",
+          "demoNotes": [523, 494, 440, 392, 440, 494, 523, 587]
+        },
+        {
+          "song": "Empty Spaces",
+          "artist": "Pink Floyd",
+          "year": 1979,
+          "claim": "The one universally confirmed case: Roger Waters put a reversed message on The Wall, and flipping it back reads \"Congratulations. You have just discovered the secret message.\" A joke for listeners with a turntable, not a hidden command.",
+          "listen": "Reverse the garbled murmur that opens the song — unlike the other four, this one was recorded backwards on purpose and comes out clean and complete.",
+          "demoNotes": [262, 311, 349, 262, 311, 233, 262, 311]
+        }
+      ]
+    },
+    {
       "id": "creative-use",
       "title": "Why artists use reversed audio",
       "body": "Strip away the controversy and reversed sound is simply one of the cheapest, most distinctive effects a studio offers. Reversing an instrument changes its envelope: sounds that normally attack sharply and decay slowly instead swell from silence and cut off abruptly. A reversed piano chord blooms like an organ; a reversed drum hit becomes a whoosh; a reversed solo guitar line climbs instead of falling, which is how countless 1960s and 1970s tracks got their floating, dreamlike fills. Reversed vocals work the same way, turning a sung phrase into a rising exhale — and if the singer then performs a new part to match that reversed contour and the two are layered, you get the classic backwards-feeling lead. None of this requires a hidden message. When artists deliberately place reversed words in a track today, it is usually for one of two reasons: as an easter egg rewarding the listener who plays the song backwards, or as a sonic texture where the meaning of the words matters less than their reversed shape. If you make video edits or short-form clips, the same trick is open to you — the reverser on our homepage does it to any file in one pass, and you can read how to reverse audio for edits without ever leaving your device."

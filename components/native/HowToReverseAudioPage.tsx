@@ -11,6 +11,21 @@ import { withLinks } from "../site/md";
 
 type SectionLike = { id: string; title: string; body: string; items?: { title: string; body: string }[] };
 
+// Deep links into the guide (e.g. from search results) use the planned section
+// names; each alias sits at the top of the rendered section that covers the
+// same topic, so a click lands on the right part of the page.
+const sectionAliases: Record<string, string> = {
+  "fastest-way": "challenge-how-to",
+  "file-types": "common-issues",
+  "on-phone": "iphone-voice-memos",
+  "capcut-audacity": "capcut-reverse",
+};
+
+const aliasBySection: Record<string, string[]> = {};
+for (const [alias, sectionId] of Object.entries(sectionAliases)) {
+  (aliasBySection[sectionId] ??= []).push(alias);
+}
+
 export default function HowToReverseAudioPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const allSections = (content.sections ?? []) as unknown as SectionLike[];
@@ -28,6 +43,9 @@ export default function HowToReverseAudioPage({ content, config }: NativeRoutePr
         {content.heroText ? <p className="legal-lede">{withLinks(content.heroText, "lede")}</p> : null}
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="legal-section">
+            {(aliasBySection[section.id] ?? []).map((alias) => (
+              <span key={alias} id={alias} aria-hidden="true" />
+            ))}
             <h2>{section.title}</h2>
             <p>{withLinks(section.body, `s-${section.id}`)}</p>
             {section.items && section.items.length > 0 ? (

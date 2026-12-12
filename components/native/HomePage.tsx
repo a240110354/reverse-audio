@@ -140,9 +140,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </section>
             ) : null}
             <p className="quiet-note">
-              Curious why reversed songs hide words? Read our{" "}
-              <a href="/backmasking/">backmasking</a>: the history, the famous examples and how to hear reversed
-              messages yourself.
+              Curious why reversed songs hide words? Read our guide to{" "}
+              <a href="/backmasking/">backmasking and songs played backwards</a>: the history, the famous examples
+              and how to hear reversed messages yourself.
             </p>
             {updated ? <p className="quiet-note">Last updated: {updatedFormat.format(new Date(updated))}.</p> : null}
             {closing ? (

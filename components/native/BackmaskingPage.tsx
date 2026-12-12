@@ -7,8 +7,24 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { withLinks } from "../site/md";
+import ReversedSongDemo from "./ReversedSongDemo";
 
-type SectionLike = { id: string; title: string; body: string; items?: { title: string; body: string }[] };
+type SongLike = {
+  song: string;
+  artist: string;
+  year: number;
+  claim: string;
+  listen: string;
+  demoNotes?: number[];
+};
+
+type SectionLike = {
+  id: string;
+  title: string;
+  body: string;
+  items?: { title: string; body: string }[];
+  songs?: SongLike[];
+};
 
 export default function BackmaskingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -33,6 +49,24 @@ export default function BackmaskingPage({ content, config }: NativeRouteProps) {
                   </div>
                 ))}
               </dl>
+            ) : null}
+            {section.songs && section.songs.length > 0 ? (
+              <ol className="songs-list">
+                {section.songs.map((entry) => (
+                  <li key={entry.song} className="song-item">
+                    <h3 className="song-heading">
+                      {entry.artist} — {entry.song} ({entry.year})
+                    </h3>
+                    <p>
+                      <strong>What the claim says:</strong> {entry.claim}
+                    </p>
+                    <p>
+                      <strong>What to listen for in reverse:</strong> {entry.listen}
+                    </p>
+                    <ReversedSongDemo song={entry.song} notes={entry.demoNotes} />
+                  </li>
+                ))}
+              </ol>
             ) : null}
           </section>
         ))}

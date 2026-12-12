@@ -917,12 +917,19 @@ html {
   color: var(--text-quiet);
   max-width: 72ch;
   margin: 0 0 8px;
+  text-wrap: pretty;
 }
 
 .legal-body {
   margin-top: 36px;
   display: grid;
   gap: 40px;
+}
+
+/* One token spaces every pair of same-level sections (the frame's group
+   spacing); the paragraphs inside keep a reading measure. */
+.legal-section + .legal-section {
+  margin-top: var(--ss-group);
 }
 
 .legal-section h2 {
@@ -933,6 +940,8 @@ html {
 
 .legal-section p {
   margin: 0 0 12px;
+  max-width: 75ch;
+  text-wrap: pretty;
 }
 
 .legal-items {
@@ -949,6 +958,7 @@ html {
 
 .legal-item dd {
   margin: 0;
+  max-width: 75ch;
 }
 
 .legal-back {

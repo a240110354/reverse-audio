@@ -731,6 +731,7 @@ html {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .ra-time {
@@ -784,6 +785,7 @@ html {
 .ra-standby {
   margin-top: 14px;
   display: grid;
+  justify-items: center;
 }
 
 .ra-standby .ra-btn {

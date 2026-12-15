@@ -716,5 +716,7 @@
       ]
     }
   ],
-  "footerNote": "Reverse Audio is an independent site. Your files never leave your browser — nothing you play here is uploaded to any server."
+  "footerNote": "Reverse Audio is an independent site. Your files never leave your browser — nothing you play here is uploaded to any server.",
+  "attribution": false,
+  "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }

@@ -83,6 +83,14 @@ export function cspScriptSrcHosts(siteConfig) {
       // An unparseable address simply contributes no host.
     }
   }
+  // AdSense display ads: the loader origin the site itself requests, added
+  // only when ads are enabled (ads.provider "adsense" with a publisher id).
+  // Unconfigured sites contribute no ad host of their own; the analytics/ad
+  // families above stay for the whole family.
+  const adsenseClient = siteConfig?.ads?.clientId;
+  if (siteConfig?.ads?.provider === "adsense" && typeof adsenseClient === "string" && adsenseClient) {
+    hosts.add("https://pagead2.googlesyndication.com");
+  }
   const zoneScriptUrl = siteConfig?.ads?.scriptUrl;
   if (typeof zoneScriptUrl === "string" && zoneScriptUrl) {
     try {

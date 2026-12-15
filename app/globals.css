@@ -1033,3 +1033,36 @@ html {
 .song-demo audio {
   display: none;
 }
+
+/* --- ad slots (reserved display-ad placements; hidden until the owner
+       connects AdSense, so nothing shifts and nothing shows before then) --- */
+
+.ad-slot[hidden] {
+  display: none;
+}
+
+.ad-slot {
+  margin-block: var(--space-xl) 0;
+}
+
+/* Below the tool card: breathe after the deck without stealing its first screen. */
+.ad-slot--belowTool {
+  margin-top: var(--space-m);
+}
+
+/* Between content sections: the home flow already spaces its sections, so the slot rides that rhythm. */
+.ad-slot--inArticle {
+  margin-block: 0;
+}
+
+/* Before the footer: on the page's own content line, exactly like the chrome. */
+.ad-slot--preFooter {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+  margin-block: 0 var(--space-xl);
+}
+
+.ad-slot--preFooter > .adsbygoogle {
+  grid-column: feature;
+  min-inline-size: 0;
+}

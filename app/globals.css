@@ -581,16 +581,6 @@ html {
   filter: brightness(0.94);
 }
 
-.ra-btn-primary.primary[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.ra-btn-primary.primary[aria-disabled="true"]:hover {
-  filter: none;
-  transform: none;
-}
-
 .ra-btn-secondary {
   background: transparent;
   color: var(--text);

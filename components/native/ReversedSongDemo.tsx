@@ -154,10 +154,6 @@ export default function ReversedSongDemo({ song, notes }: { song: string; notes?
       >
         {label}
       </button>
-      <p className="song-demo-note">
-        The demo clip is generated and reversed on your device — a stand-in, since the song itself cannot be
-        bundled. Load your own copy into the reverser on our homepage to hear the real thing.
-      </p>
       <audio
         ref={audioRef}
         className="ra-audio"

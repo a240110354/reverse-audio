@@ -731,6 +731,7 @@ html {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .ra-time {
@@ -784,6 +785,7 @@ html {
 .ra-standby {
   margin-top: 14px;
   display: grid;
+  justify-items: center;
 }
 
 .ra-standby .ra-btn {
@@ -893,20 +895,26 @@ html {
 
 /* Legal documents read on the frame's content (measure) line, so the text
    keeps a reading measure while sharing the site's one content edge. */
+/* Legal documents read centred on the page (owner, 2026-12-15: the text was
+   hugging the left edge of the centred band with an empty right side). The
+   frame's content line starts at the band's left edge, so the page's children
+   take the feature line and a fixed centred reading measure instead. */
 .legal > * {
-  grid-column: content;
+  grid-column: full;
+  inline-size: min(100% - 2 * var(--ss-gutter, 1rem), 46rem);
+  margin-inline: auto;
 }
 
 .legal-h1 {
   font-size: clamp(1.8rem, 3vw, 2.3rem);
-  margin: 28px 0 12px;
+  margin-block: 28px 12px;
   text-wrap: balance;
 }
 
 .legal-lede {
   color: var(--text-quiet);
   max-width: 72ch;
-  margin: 0 0 8px;
+  margin-block: 0 8px;
   text-wrap: pretty;
 }
 
@@ -1055,4 +1063,62 @@ html {
 .ad-slot--preFooter > .adsbygoogle {
   grid-column: feature;
   min-inline-size: 0;
+}
+
+/* ─── Owner, 2026-12-15 ────────────────────────────────────────────────────
+   1. The main colour is the icon's yellow: app/icon.svg draws #f5c518 on
+      #10151d, and that pair is the accent pair now. Yellow keeps working
+      where it is a fill (buttons, wave, markers' fills, skip link) or sits
+      on dark; every accent used as TEXT on white moves to the dark amber
+      --link, because yellow text on white is about 1.7:1.
+   2. One centred reading column: the frame's content line starts at the left
+      edge of the centred feature band, so the home prose hugged the left
+      beside an empty right side. Reading blocks take the frame's lead width,
+      centred. ────────────────────────────────────────────────────────────── */
+
+/* The recipe tokens are injected as a <style> tag after this stylesheet
+   (components/native/recipe-styles.ts), so at equal specificity they would
+   win the cascade. These overrides are set on :root:root / body descendants
+   to carry one more specificity and take effect. */
+:root:root {
+  --accent: #f5c518;
+  --on-accent: #10151d;
+  --accent-ink: #10151d;
+  --focus-ring: 2px solid #f5c518;
+  --link: #8a6400;
+}
+
+body a {
+  color: var(--link);
+}
+
+/* Accent-as-text states on white (the recipe and the chrome painted these
+   with --accent); fills such as .ra-btn-primary, .ra-wave-fill, .mirror-bar
+   and the skip-link background keep the yellow. */
+body .ss-secondary:hover,
+body .ss-secondary:active,
+body .quiet-link:hover,
+body .site-brand:hover,
+body .site-nav a:hover,
+body .site-footer-links a:hover,
+body .site-header-contact:hover,
+body .ra-btn-secondary:hover,
+body .legal-back a,
+body .steps li::marker,
+body .faq-item summary::marker,
+body .ra-drop-icon {
+  color: var(--link);
+}
+
+body .site-header-contact:hover,
+body .ra-btn-secondary:hover {
+  border-color: var(--link);
+}
+
+/* The home page's reading column: one centred measure (the frame's lead). */
+.home-h1,
+.home-lede,
+.home-flow {
+  inline-size: min(100%, var(--ss-lead, 880px));
+  margin-inline: auto;
 }

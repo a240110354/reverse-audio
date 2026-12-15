@@ -2,7 +2,7 @@
   "title": "How to Reverse Audio: Browser, CapCut, Audacity & the Reverse Challenge",
   "description": "How to reverse audio step by step — in your browser, in CapCut, from iPhone Voice Memos or in Audacity — plus the reverse audio challenge: what it is, why it hooks people, and how to join in. Free, no install, nothing uploaded.",
   "h1": "How to Reverse Audio",
-  "heroText": "Reversing audio means playing a recording backwards: the end arrives first, instruments swell instead of fade, and words come out in reverse. It's also the engine behind the reverse audio challenge taking over short-video apps. This guide covers the challenge — what it is, why it hooks people, and how to join in with our reverser in four steps — then the full how-to-reverse-audio walkthroughs for CapCut, iPhone Voice Memos and Audacity. Nothing here needs an install or an upload.",
+  "heroText": "Reversing audio means playing a recording backwards: the end arrives first, instruments swell instead of fade, and words come out in reverse. This guide covers the reverse audio challenge — what it is, why it hooks people and how to join in with our reverser in four steps — then the walkthroughs for CapCut, iPhone Voice Memos and Audacity.",
   "ctas": [
     {
       "label": "Reverse your file now",
@@ -13,13 +13,8 @@
   "sections": [
     {
       "id": "what-is-challenge",
-      "title": "What is the reverse audio challenge?",
-      "body": "The reverse audio challenge is a short-video format built on one trick: a recording played backwards. Some creators record themselves trying to say a phrase backwards, then reverse the clip so their fumbled attempt comes out as fluent speech. Others reverse a familiar song or catchphrase and ask viewers to guess what it was before the flip. Either way the joke only lands in reverse — which is why the format took over TikTok, Reels and Shorts, and why how to reverse audio is now one of the first things new creators search for."
-    },
-    {
-      "id": "why-addictive",
-      "title": "Why is reversing audio so addictive?",
-      "body": "Reversing breaks a rule your ear has never heard broken. Words you have said ten thousand times come out as nonsense that still carries the rhythm of speech, and a chorus you know by heart turns into a melody nobody wrote. Your ear keeps trying to find the original inside the backwards version — the same pull that makes you replay a song to catch a lyric. Add the reveal moment, when you play it forward again and the joke snaps into place, and you have a format people watch to the end and immediately want to try themselves."
+      "title": "What the reverse audio challenge is, and why it hooks people",
+      "body": "A short-video format built on one trick: a recording played backwards. Some creators say a phrase backwards on camera, then reverse the clip so the fumbled attempt comes out as fluent speech; others reverse a familiar song and ask viewers to guess it before the flip. The joke only lands in reverse — which is why the format took over TikTok, Reels and Shorts — and it hooks the ear because familiar words keep their rhythm but lose their meaning, so the reveal makes people watch to the end and try it themselves."
     },
     {
       "id": "what-people-reverse",
@@ -28,19 +23,19 @@
       "items": [
         {
           "title": "Song clips",
-          "body": "A hook or chorus everyone knows. Reversed, it becomes a riddle; forward again, the answer. If you are listening for hidden messages rather than making a joke, our [backmasking guide](/backmasking/) covers the history and the famous cases."
+          "body": "A hook everyone knows. Reversed, a riddle; forward again, the answer. For hidden messages rather than jokes, our [backmasking guide](/backmasking/) covers the famous cases."
         },
         {
           "title": "Tongue twisters",
-          "body": "Record yourself attempting “she sells seashells” backwards, flip the take, and hear how close you came. Harder and funnier than it sounds."
+          "body": "Attempt “she sells seashells” backwards, flip the take, and hear how close you came."
         },
         {
           "title": "Voice notes",
-          "body": "Flip a message from a friend or one of your own memos and hear it as alien syllables — the most shared version of the challenge, because it is personal."
+          "body": "Flip a friend's message or your own memo — the most shared version, because it is personal."
         },
         {
           "title": "Everyday sounds",
-          "body": "Claps, door slams, laughs, kettles. Reversed, they grow instead of decay — which is exactly why sound designers use the same trick for risers and transitions."
+          "body": "Claps, door slams, laughs. Reversed, they grow instead of decay — the trick sound designers use for risers."
         }
       ]
     },
@@ -51,123 +46,77 @@
       "items": [
         {
           "title": "1. Load your audio locally",
-          "body": "Choose a file from your device — or record straight into the page with the microphone. Nothing is uploaded at any point."
+          "body": "Choose a file from your device — or record straight into the page with the microphone."
         },
         {
           "title": "2. Reverse it",
-          "body": "Press reverse and the tool flips the order of the samples: the last moment of the recording plays first."
+          "body": "Press reverse and the tool flips the order of the samples: the last moment plays first."
         },
         {
           "title": "3. Preview",
-          "body": "Listen on the same screen and scrub the waveform to any moment. Try another clip until the flip is funny."
+          "body": "Listen on the same screen and scrub the waveform to any moment; try another clip until the flip is funny."
         },
         {
           "title": "4. Export WAV",
-          "body": "Download the reversed file and drop it into your video editor. The export is exactly what you previewed."
-        }
-      ]
-    },
-    {
-      "id": "mobile-tips",
-      "title": "Mobile filming and reversing tips",
-      "body": "The whole challenge works on a phone — record the clip, reverse it in the browser, film your reaction — but a few habits make the result watchable:",
-      "items": [
-        {
-          "title": "Record in a quiet room",
-          "body": "Reversing doubles every mouth noise: a hiss or an echo becomes twice as noticeable flipped."
-        },
-        {
-          "title": "Keep clips short",
-          "body": "One phrase or one chorus reverses instantly and holds attention. Long clips drag, and they take longer to process on a phone."
-        },
-        {
-          "title": "Reverse before you film the reaction",
-          "body": "Know what the flipped version sounds like first, so the reaction you film is honest."
-        },
-        {
-          "title": "Mind the format",
-          "body": "The reverser reads whatever your phone records, and the export comes out as a WAV any editor accepts — compress it later if your platform prefers."
+          "body": "Download the reversed file and drop it into your video editor — the export is exactly what you previewed."
         }
       ]
     },
     {
       "id": "where-to-post",
-      "title": "Where to post: platforms and hashtags",
-      "body": "The reverse audio challenge lives where short, sound-led video lives. TikTok is where the format started and still has the most challenge-native audience; Instagram Reels and YouTube Shorts carry the same clip almost unchanged. Post where your audience already is rather than everywhere at once, and let the sound do the work — each platform's own tools accept an imported WAV or the audio track from your editor's export. Hashtags people actually search: #reversechallenge, #reverseaudio, #backwards, and #backmasking for the hidden-message angle. One specific tag beats five generic ones."
-    },
-    {
-      "id": "challenge-faq",
-      "title": "Reverse audio challenge FAQ",
-      "body": "The questions that come up in the comments, answered:",
-      "items": [
-        {
-          "title": "Do I have to speak backwards myself?",
-          "body": "No. Most entries reverse a normal recording — a song, a catchphrase, a voice note — and let viewers work out the original. Speaking backwards is the advanced league."
-        },
-        {
-          "title": "Is the challenge free to enter?",
-          "body": "Yes. The browser reverser is free with no sign-up, and CapCut's reverse tool is free in the standard editor. No paid tier gates the trick."
-        },
-        {
-          "title": "Why does my reversed clip sound garbled, not funny?",
-          "body": "The trick needs a clip the audience knows. Reverse something unfamiliar and there is no reveal. Pick a hook, a slogan or a tongue twister people recognise in a second."
-        },
-        {
-          "title": "Can I do it without installing anything?",
-          "body": "Yes — that is what our reverser is for: load, reverse, preview, export WAV, all in the browser tab."
-        }
-      ]
+      "title": "Filming and posting: tips, platforms and hashtags",
+      "body": "The challenge works on a phone: record the clip, reverse it in the browser, film your reaction. Record in a quiet room (reversing doubles every mouth noise), keep clips to one phrase or one chorus, and hear the flip before you film so the reaction is honest. TikTok started the format and has the most challenge-native audience; Reels and Shorts carry the same clip. Hashtags people actually search: #reversechallenge, #reverseaudio, #backwards, #backmasking."
     },
     {
       "id": "capcut-reverse",
       "title": "CapCut reverse: the full step-by-step",
-      "body": "CapCut is the editor most challenge videos are cut in, and it reverses both picture and sound natively. Mobile and desktop work the same way:",
+      "body": "CapCut — the free editor most challenge videos are cut in — reverses picture and sound natively, mobile and desktop alike:",
       "items": [
         {
           "title": "1. Start a project and add your clip",
-          "body": "New project, then add the video (or the audio file) from your gallery or files. It lands on the timeline."
+          "body": "New project, then add the video or audio file from your gallery or files. It lands on the timeline."
         },
         {
           "title": "2. Reverse the video track",
-          "body": "Tap the video clip to select it, scroll the toolbar, and press Reverse. CapCut flips the picture and the clip's own audio together, so talking comes out backwards with the image."
+          "body": "Select the clip, scroll the toolbar, press Reverse: CapCut flips the picture and the clip's own audio together."
         },
         {
           "title": "3. Reverse a separate audio track the same way",
-          "body": "If your sound sits on its own track — music you added, a voiceover — select that clip and choose Reverse from its options. Each track reverses independently, so flip only the ones you want."
+          "body": "Music you added or a voiceover on its own track reverses independently — select that clip, choose Reverse, and flip only the tracks you want."
         },
         {
           "title": "4. Preview and export",
-          "body": "Play the timeline to check the flip, then export at your usual resolution and post the file. If you only wanted the audio backwards, our browser reverser does that part without an editor."
+          "body": "Play the timeline to check the flip, then export as usual. If you only wanted the audio backwards, our browser reverser does that part without an editor."
         }
       ]
     },
     {
       "id": "iphone-voice-memos",
       "title": "iPhone Voice Memos reverse: the full step-by-step",
-      "body": "Voice Memos has no reverse button, so the trick is to hand the memo to the browser reverser. The round trip takes about a minute:",
+      "body": "Voice Memos has no reverse button, so hand the memo to the browser reverser:",
       "items": [
         {
           "title": "1. Find or record the memo",
-          "body": "Open Voice Memos and pick the recording — or record a new one: a phrase, a hummed chorus, a message."
+          "body": "Open Voice Memos and pick the recording, or record a new one: a phrase, a hummed chorus, a message."
         },
         {
           "title": "2. Share it out of Voice Memos",
-          "body": "Tap the memo, tap Share, and choose Save to Files (or AirDrop it to a computer). Voice Memos exports an .m4a, which the reverser reads directly."
+          "body": "Tap the memo, tap Share, choose Save to Files. Voice Memos exports an .m4a, which the reverser reads directly."
         },
         {
           "title": "3. Reverse it in Safari",
-          "body": "Open our [homepage](/) in the browser, load the memo from Files, and press reverse. Nothing uploads — the whole job happens on the iPhone."
+          "body": "Open our [homepage](/), load the memo from Files, and press reverse. Nothing uploads — the job happens on the iPhone."
         },
         {
           "title": "4. Save the WAV back",
-          "body": "Preview on the same screen, then export WAV. It lands in your downloads; move it back into Files or straight into your editor."
+          "body": "Preview on the same screen, then export WAV; move it back into Files or straight into your editor."
         }
       ]
     },
     {
       "id": "audacity-reverse",
       "title": "Audacity reverse and export settings",
-      "body": "For longer edits, [Audacity](https://www.audacityteam.org/) — the free desktop editor — reverses any selection in one command; the [manual's Reverse page](https://manual.audacityteam.org/man/reverse.html) documents the effect. In practice:",
+      "body": "For longer edits, [Audacity](https://www.audacityteam.org/) — the free desktop editor — reverses any selection in one command; the [manual's Reverse page](https://manual.audacityteam.org/man/reverse.html) documents the effect:",
       "items": [
         {
           "title": "1. Open the file",
@@ -179,11 +128,11 @@
         },
         {
           "title": "3. Apply Effect > Reverse",
-          "body": "The selection flips immediately, with no settings on the effect itself. Play it back before you commit."
+          "body": "The selection flips immediately, with no settings on the effect itself; play it back before you commit."
         },
         {
           "title": "4. Export with these settings",
-          "body": "File > Export Audio, set the file type to WAV (Microsoft) and the encoding to Signed 16-bit PCM, and keep the project rate as it is. That gives a clean, universally readable file — the same 16-bit PCM WAV our browser reverser exports."
+          "body": "File > Export Audio, file type WAV (Microsoft), encoding Signed 16-bit PCM, project rate unchanged — the same clean 16-bit PCM WAV our browser reverser exports."
         }
       ]
     },
@@ -194,36 +143,40 @@
       "items": [
         {
           "title": "File format",
-          "body": "The tool accepts common audio formats such as MP3, WAV, M4A and FLAC. If your file is in something unusual, convert it to one of those first."
+          "body": "The tool accepts MP3, WAV, M4A and FLAC; convert anything unusual to one of those first."
         },
         {
           "title": "File length",
-          "body": "Very long recordings take longer to process, because the tool holds and flips the whole recording on your device. A short clip is instant; a full-length track may need a moment. Keep it in mind on older phones."
+          "body": "Long recordings take longer because the whole flip runs on your device; short clips are instant."
         },
         {
           "title": "Mono vs stereo",
-          "body": "Both work. A mono file reverses as a single channel; a stereo file reverses with its left and right channels kept together, so the stereo image stays intact — only the direction of time flips."
+          "body": "Both work. Stereo keeps its left and right channels together, so the image stays intact — only the direction of time flips."
         },
         {
           "title": "Export quality",
-          "body": "The WAV download is what you previewed, exactly. Because WAV is uncompressed, expect the exported file to be larger than a compressed source — that size reflects the format, not any loss in quality."
+          "body": "The WAV download is exactly what you previewed; it is uncompressed, so it is larger than a compressed source — that is the format, not a quality loss."
         }
       ]
     },
     {
       "id": "back-to-the-tool",
       "title": "Ready to reverse something?",
-      "body": "That is how to reverse audio in four moves: open the reverser on our [homepage](/), load your audio locally, press reverse, preview it on the same screen, and export the WAV — free, no sign-up, and the file never leaves your device."
+      "body": "Pick a clip your audience knows, flip it with the reverser on our [homepage](/), and let the reveal do the work."
     }
   ],
   "faq": [
     {
-      "question": "Does reversing audio change its quality?",
-      "answer": "No. Reversal only reorders the samples; it doesn't alter, resample or degrade the audio itself. Any change in file size on export comes from the WAV format being uncompressed, not from the reversal."
+      "question": "Do I have to speak backwards myself?",
+      "answer": "No. Most entries reverse a normal recording — a song, a catchphrase, a voice note. Speaking backwards is the advanced league."
+    },
+    {
+      "question": "Why does my reversed clip sound garbled, not funny?",
+      "answer": "The trick needs a clip the audience knows. Reverse something unfamiliar and there is no reveal — pick a hook, a slogan or a tongue twister people recognise in a second."
     },
     {
       "question": "Can you reverse a video's audio?",
-      "answer": "Not directly in the browser tool — it takes audio files. Extract or export the sound track from the video first (most video editors can export audio only), then load that file and reverse it. CapCut can reverse video and its audio together — the CapCut section above has the steps."
+      "answer": "Not directly in the browser tool — it takes audio files. Export the sound track from the video first (most video editors export audio only), then load it. CapCut reverses video and audio together — the section above has the steps."
     },
     {
       "question": "Is it okay to reverse any file?",

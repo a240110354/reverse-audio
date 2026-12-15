@@ -195,7 +195,7 @@ const look = {
   track: { gridColumn: "1 / -1", height: "6px", borderRadius: "999px", background: "var(--line, rgba(127, 127, 127, 0.25))", overflow: "hidden" },
   sheet: { position: "fixed", insetInline: 0, bottom: 0, zIndex: 60, boxSizing: "border-box", display: "grid", gap: "8px", padding: "16px 16px calc(16px + env(safe-area-inset-bottom, 0px))", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", borderTop: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 16px) var(--radius, 16px) 0 0", boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.18)", overflowY: "auto", outline: "none" },
   line: { margin: 0, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
-  link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
+  link: { color: "var(--link, var(--accent, inherit))", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
   close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;

@@ -14,6 +14,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { withLinks } from "../site/md";
 import { MirrorWaveFigure } from "../site/MirrorWaveFigure";
+import AdSlot from "../AdSlot";
 
 // 2026-12-11 is read as UTC midnight, so the formatted date is the same in
 // every timezone the static export is built in.
@@ -125,9 +126,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div>
           <h1 className="home-h1">{content.h1}</h1>
           <ReverseAudioTool strings={t} />
+          <AdSlot placement="belowTool" />
           {content.heroText ? <p className="home-lede">{withLinks(content.heroText, "lede")}</p> : null}
           <div className="home-flow">
             {nodes}
+            <AdSlot placement="inArticle" />
             {faq.length > 0 ? (
               <section id="faq" className="home-section faq">
                 <h2>{t.faqHeading}</h2>

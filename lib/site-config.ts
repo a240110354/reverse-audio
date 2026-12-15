@@ -137,6 +137,21 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** Display advertising (owner request 2026-12: monetize with display ads).
+ * An empty clientId — this site's state until the owner connects AdSense —
+ * keeps every ad slot hidden and loads no script. */
+export type AdsSettings = {
+  provider?: "adsense";
+  /** The AdSense publisher id (ca-pub-…). Empty/unset: no script, no visible slot. */
+  clientId?: string;
+  /** One ad-unit id per placement; a placement with an empty id stays hidden. */
+  slots?: {
+    belowTool?: string;
+    inArticle?: string;
+    preFooter?: string;
+  };
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -194,6 +209,9 @@ export type SiteConfig = {
   fontLinks?: string[];
   ogImage?: string | null;
   brandLogo?: string | null;
+  /** Display advertising (owner request 2026-12). AdSense with a publisher id;
+   * an empty clientId keeps every AdSlot hidden and loads no script. */
+  ads?: AdsSettings;
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;

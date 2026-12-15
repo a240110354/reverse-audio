@@ -662,6 +662,15 @@
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
+  "ads": {
+    "provider": "adsense",
+    "clientId": "",
+    "slots": {
+      "belowTool": "",
+      "inArticle": "",
+      "preFooter": ""
+    }
+  },
   "footerGroups": [
     {
       "title": "Tool",

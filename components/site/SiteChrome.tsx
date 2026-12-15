@@ -13,6 +13,7 @@
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import AdSlot from "../AdSlot";
 
 function contactLinkOf(config: SiteConfig): { label: string; href: string } | null {
   return (config.footerGroups ?? []).flatMap((group) => group.links).find((link) => link.href === "/contact/") ?? null;
@@ -61,7 +62,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   const brandName = config.brandName || config.title || "Reverse Audio";
   const year = new Date().getFullYear();
   return (
-    <footer className="site-footer">
+    <>
+      {/* The pre-footer ad slot rides every page's flow, on the frame's own content line. */}
+      <AdSlot placement="preFooter" />
+      <footer className="site-footer">
       <div className="site-footer-row">
         <div className="site-footer-brand">
           {config.brandLogo ? <img className="site-brand-mark" src={config.brandLogo} alt="" width={22} height={22} /> : null}
@@ -84,6 +88,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         {config.footerNote ? <p className="site-footer-note">{config.footerNote}</p> : null}
         <p>© {year} {brandName}</p>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 }

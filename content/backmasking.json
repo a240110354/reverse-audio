@@ -23,6 +23,7 @@
     },
     {
       "id": "songs-played-backwards",
+      "aliases": ["examples"],
       "title": "Songs played backwards",
       "body": "Five recordings account for most of the claims people make about songs played backwards, and each one is a different kind of case: one deliberate joke, one accident that started a rumour, two denials that were never settled, and one message the artist put there on purpose. (Similar aimed claims — at Michael Jackson's \"Beat It,\" for example — were denied by the artists the same way.) Every entry below carries a one-click Reverse and play demo: the demo builds a short stand-in clip on your device with the same reverser this site uses and plays it flipped, so you can hear what reversal does in one click. The songs themselves cannot be bundled here for copyright reasons — to hear the real recordings, load your own copy into the reverser on our homepage, or follow [How to Reverse Audio](/how-to-reverse-audio/) for the step-by-step.",
       "songs": [

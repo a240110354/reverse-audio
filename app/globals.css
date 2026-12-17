@@ -930,6 +930,17 @@ html {
   margin-top: var(--ss-group);
 }
 
+/* Section anchors land below the sticky header instead of under it. */
+.legal-section,
+.legal-section .anchor-alias {
+  scroll-margin-block-start: 72px;
+}
+
+.anchor-alias {
+  display: block;
+  height: 0;
+}
+
 .legal-section h2 {
   font-size: 1.35rem;
   margin: 0 0 10px;

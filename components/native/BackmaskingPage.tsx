@@ -20,6 +20,7 @@ type SongLike = {
 
 type SectionLike = {
   id: string;
+  aliases?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string }[];
@@ -38,6 +39,9 @@ export default function BackmaskingPage({ content, config }: NativeRouteProps) {
         {content.heroText ? <p className="legal-lede">{withLinks(content.heroText, "lede")}</p> : null}
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="legal-section">
+            {(section.aliases ?? []).map((alias) => (
+              <a key={alias} id={alias} className="anchor-alias" aria-hidden="true" />
+            ))}
             <h2>{section.title}</h2>
             <p>{withLinks(section.body, `s-${section.id}`)}</p>
             {section.items && section.items.length > 0 ? (

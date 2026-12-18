@@ -1,0 +1,139 @@
+{
+  "title": "Reverse Audio Challenge: How to Do It in CapCut & Online",
+  "description": "What the reverse audio challenge is, how to reverse a clip in CapCut or with an online reverser, plus ideas and prompts for your own challenge video.",
+  "h1": "Reverse Audio Challenge: How to Do It in CapCut and Online",
+  "heroText": "The reverse audio challenge is a guessing game built on a simple trick: play a clip everyone knows — flipped so it sounds alien — and see who can name it first. It works because reversal keeps the rhythm of a recording while scrambling everything your ear uses to recognise it, so the answer is sitting right there and still impossibly hard to hear. This guide walks you through making your own challenge clip in CapCut or right in your browser, then how to run it and make it sound good.",
+  "ctas": [
+    {
+      "label": "Reverse a track now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-challenge",
+      "title": "What the reverse audio challenge is",
+      "body": "One person picks a recording the group knows well — a chorus, a catchphrase, a theme tune — reverses it, and plays the flipped version to everyone else. The players hear it and try to name the original before it is revealed. The fun comes from the gap between familiarity and recognition: reversed audio keeps a phrase's timing and its rise and fall intact, but vowels and consonants come out in the wrong order, so a song you have heard a hundred times turns into something you can hum along to and still not identify. That mix of the familiar and the unplaceable is exactly what made short-form clips of the challenge spread — the audience plays along at home, pauses, rewinds, argues in the comments. You do not need much to run it yourself: one reversed clip and a friend or a camera."
+    },
+    {
+      "id": "capcut-steps",
+      "title": "How to reverse audio in CapCut",
+      "body": "If you are cutting the whole challenge video in CapCut anyway, you can flip the sound inside the same project. The full walkthrough also lives on our [How to Reverse Audio](/how-to-reverse-audio/) page. CapCut reorganises its toolbars between versions, so if a button is not where these steps say, look for it in the clip menu of your current version.",
+      "items": [
+        {
+          "title": "Start a new project",
+          "body": "Open CapCut, tap New project, and import the clip whose audio you want to reverse."
+        },
+        {
+          "title": "Put the sound on its own track",
+          "body": "Select the clip and look for Extract audio in the bottom toolbar. This lifts the sound onto its own audio track, separated from the picture."
+        },
+        {
+          "title": "Tap Reverse on the audio track",
+          "body": "Select the audio track — not the video — and tap Reverse in the toolbar. Play it back to hear the flipped result."
+        },
+        {
+          "title": "Reverse the picture too, if you want",
+          "body": "Reversing the video clip itself is a separate tap: select the video and tap Reverse there. Decide per project whether the picture should run backwards with the sound."
+        },
+        {
+          "title": "Preview and export",
+          "body": "Watch the whole edit through before exporting, then export at your usual settings and you have your challenge clip."
+        }
+      ]
+    },
+    {
+      "id": "reverse-online",
+      "title": "How to reverse audio online",
+      "body": "If you only need the sound flipped — the audio file itself, no video editing — the reverser on our homepage does it in the browser, and the processing happens on your device: the file never leaves it. You can follow the same steps on our [How to Reverse Audio](/how-to-reverse-audio/) walkthrough.",
+      "items": [
+        {
+          "title": "Load your file",
+          "body": "Open the reverser and load the audio you want to challenge people with — a song, a voice memo, a clip you exported from your video editor."
+        },
+        {
+          "title": "Reverse it",
+          "body": "One tap reverses the audio, entirely on your device."
+        },
+        {
+          "title": "Preview before you commit",
+          "body": "Listen to the reversed result right on the page, so you know how it will land before you save anything."
+        },
+        {
+          "title": "Download the WAV",
+          "body": "When the reversed clip sounds right, download it as a WAV and drop it into your video editor or send it to your group."
+        }
+      ]
+    },
+    {
+      "id": "ideas-and-prompts",
+      "title": "Ideas for your own challenge clip",
+      "body": "The mechanics are simple; the difference between a clip people rewind and one they scroll past is in the choices you make before you record. Four habits cover most of it.",
+      "items": [
+        {
+          "title": "Pick a track your friends actually know",
+          "body": "The challenge only works when everyone shares the reference. A hit from the last few years, a theme tune your group grew up with, or a song from your circle's own in-jokes beats an obscure pick every time."
+        },
+        {
+          "title": "Record the guesses before the reveal",
+          "body": "Have players commit to an answer out loud, on camera or in voice notes, before you play the original. The wrong guesses — confident, specific, and wrong — are the best part of the clip."
+        },
+        {
+          "title": "Keep it short",
+          "body": "A few seconds of the reversed hook is enough. Long reversed passages give players time to talk themselves out of the right answer, and drag the pace."
+        },
+        {
+          "title": "Film the reaction to the reveal",
+          "body": "The payoff is the moment the original plays and everything snaps into place. Keep the camera running through it."
+        }
+      ]
+    },
+    {
+      "id": "make-it-sound-good",
+      "title": "Making the reversed result sound good",
+      "body": "Reversal is one button, but a reversed clip that plays well takes thirty seconds of listening. Three checks cover it. First, trim to the hook: find the few seconds of the track that everyone recognises instantly and reverse just that passage, not the whole file. Second, check the loudness after reversing — reversal reorders the audio, so swells and fades land differently than in the original, and a quiet tail can become a jarring opening; listen at the volume you will actually play it. Third, always listen to the preview before exporting, whether that is CapCut's playback or the preview in the browser reverser — your ear catches in ten seconds what a waveform never shows."
+    },
+    {
+      "id": "prompts",
+      "title": "Ready-made prompts to copy",
+      "body": "If you want a challenge running in the next five minutes, take one of these as-is.",
+      "items": [
+        {
+          "title": "The chorus test",
+          "body": "Reverse the chorus of a song everyone in the group has definitely heard this year. Bonus round: a song from ten years earlier."
+        },
+        {
+          "title": "Spoken word",
+          "body": "Reverse someone in the group saying a catchphrase from your chats, and have the others decode it. Familiar voices survive reversal better than most people expect."
+        },
+        {
+          "title": "Theme tunes",
+          "body": "Flip the intro of a show everyone watched growing up. Nostalgia plus reversal makes wrong guesses very entertaining."
+        },
+        {
+          "title": "Reverse karaoke",
+          "body": "Players must sing the original along with the reversed playback. The first to hold the melody wins; everyone else produces the clip's comedy."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does CapCut reverse the audio only, or the video too?",
+      "answer": "Tapping Reverse on a video clip flips the picture and its attached sound together. To reverse the sound on its own, extract the audio onto its own track first — the CapCut steps above show the sequence."
+    },
+    {
+      "question": "How do I play the challenge with friends in person?",
+      "answer": "One person loads the reversed clip and plays it; everyone else guesses out loud before the original is revealed. Keep the rounds short, keep score if you like, and let each player pick the next track so the references stay fair."
+    },
+    {
+      "question": "Can I make a challenge clip without CapCut?",
+      "answer": "Yes — if you already have the audio as a file, the browser reverser on our homepage handles the reversal on your device, with a preview before you download. The steps in the reversing-online section above apply unchanged."
+    },
+    {
+      "question": "What kinds of audio work best for the challenge?",
+      "answer": "Short, extremely familiar passages: choruses, theme tunes, catchphrases. The prompts section above lists ready-made starting points."
+    }
+  ]
+}

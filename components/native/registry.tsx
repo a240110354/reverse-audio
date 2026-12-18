@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import BackmaskingPage from "./BackmaskingPage";
 import HowToReverseAudioPage from "./HowToReverseAudioPage";
+import ReverseAudioChallengePage from "./ReverseAudioChallengePage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/backmasking/": BackmaskingPage,
   "/how-to-reverse-audio/": HowToReverseAudioPage,
+  "/reverse-audio-challenge/": ReverseAudioChallengePage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };

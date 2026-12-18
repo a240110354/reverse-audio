@@ -176,6 +176,17 @@
       "navLabel": "How to Reverse Audio",
       "lastModified": "2026-12-12",
       "canonical": "/how-to-reverse-audio/"
+    },
+    {
+      "path": "/reverse-audio-challenge/",
+      "contentKey": "reverse-audio-challenge",
+      "role": "guide",
+      "title": "Reverse Audio Challenge: How to Do It in CapCut & Online",
+      "description": "What the reverse audio challenge is, how to reverse a clip in CapCut or with an online reverser, plus ideas and prompts for your own challenge video.",
+      "index": true,
+      "navLabel": "Reverse Audio Challenge",
+      "lastModified": "2026-12-18",
+      "canonical": "/reverse-audio-challenge/"
     }
   ],
   "nav": [
@@ -691,6 +702,10 @@
         {
           "label": "How to Reverse Audio",
           "href": "/how-to-reverse-audio/"
+        },
+        {
+          "label": "Reverse Audio Challenge",
+          "href": "/reverse-audio-challenge/"
         }
       ]
     },

@@ -85,6 +85,9 @@ export default function HowToReverseAudioPage({ content, config }: NativeRoutePr
         <p className="legal-back">
           Related guide: <a href="/backmasking/">Backmasking: hidden messages in songs played backwards</a>
         </p>
+        <p className="legal-back">
+          Related guide: <a href="/reverse-audio-challenge/">Reverse Audio Challenge: how to do it in CapCut and online</a>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -551,6 +551,17 @@ html {
   margin: 12px 0 0;
 }
 
+/* Small phones: keep the whole drop action inside a 320x568 first screen. */
+@media (max-width: 560px) {
+  .ra-deck {
+    padding: 16px;
+  }
+
+  .ra-dropzone {
+    padding: 24px 16px;
+  }
+}
+
 .ra-btn {
   display: inline-flex;
   align-items: center;
@@ -914,6 +925,15 @@ html {
 .legal-lede {
   color: var(--text-quiet);
   margin-block: 0 8px;
+  text-wrap: pretty;
+}
+
+/* The one short hint between a page's H1 and its embedded reverser deck:
+   quiet, centred over the tool it names. */
+.tool-hint {
+  color: var(--text-quiet);
+  margin: 0 0 14px;
+  text-align: center;
   text-wrap: pretty;
 }
 

@@ -563,7 +563,6 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
           ref={audioRef}
           className="ra-audio"
           preload="auto"
-          loop
           src={wavUrl || undefined}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}

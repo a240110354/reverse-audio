@@ -733,6 +733,7 @@
   ],
   "footerNote": "Reverse Audio is an independent site. Your files never leave your browser — nothing you play here is uploaded to any server.",
   "attribution": false,
+  "contactEmail": "hello@reverseaudio.xyz",
   "analyticsTags": {
     "ga4": "G-4QHK9RVZ03"
   },

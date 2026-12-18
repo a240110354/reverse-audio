@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-18 · Cloudflare zone reverseaudio.xyz created 2026-12-18, status pending; nameservers for the owner to set at the registrar: alina.ns.cloudflare.com and seamus.ns.cloudflare.com. Nothing else done until the zone is active (no — why: Task asked to create the zone if missing and wait for activation; owner must set nameservers where the domain was bought (original registrar nameservers were launch1/launch2.spaceship.net). (from run_f7f83514-ebd)
 - 2026-12-11 · This site's pages use their own chrome (site-header, no kit Header/Footer/ToolFrame), so the kit's SiteEvents watcher never mounts and window.__shipsiteKit stays false; measurement must go through the site's own helper ( — why: Run_588b54db-24a turns 1–7: live POST /api/_site/events answered 404 because the kit's watcher depends on kit chrome that these pages do not render; own route + helper was the fix and is proven end-to-end (browser events + D1 rows). (from run_18e31e54-555)
 
 ## Lessons

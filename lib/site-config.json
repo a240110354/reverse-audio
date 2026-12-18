@@ -735,7 +735,11 @@
   "attribution": false,
   "contactEmail": "hello@reverseaudio.xyz",
   "analyticsTags": {
-    "ga4": "G-4QHK9RVZ03"
+    "ga4": "G-4QHK9RVZ03",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "reverseaudio.xyz"
+    }
   },
   "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }

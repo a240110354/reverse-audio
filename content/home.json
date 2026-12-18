@@ -68,9 +68,27 @@
       "title": "One thing to keep in mind"
     },
     {
-      "body": "The reverser is at the top of the page — pick a file and press play on something familiar played in reverse.",
+      "body": "The reverser is at the top of the page — pick a file and press play on something familiar played in reverse. You can reverse audio as often as you like: everything runs on your own device, so there is no queue, no upload and no limit.",
       "id": "closing",
-      "title": "Ready to hear it backwards?"
+      "title": "Ready to hear it backwards?",
+      "steps": [
+        {
+          "title": "Choose a file",
+          "body": "Drag one in, or record straight from the microphone."
+        },
+        {
+          "title": "Press Reverse",
+          "body": "The clip flips in a couple of seconds, on your own device."
+        },
+        {
+          "title": "Listen backwards",
+          "body": "Play it through, or scrub the mirrored waveform."
+        },
+        {
+          "title": "Save the WAV",
+          "body": "One click downloads the full reversed audio."
+        }
+      ]
     }
   ],
   "faq": [

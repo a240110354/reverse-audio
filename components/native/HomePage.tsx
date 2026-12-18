@@ -82,6 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // last — otherwise array order wins.
   const last = sections.at(-1);
   const closing = last && last.id === "closing" ? last : null;
+  const closingSteps = ((closing?.steps ?? []) as unknown as { title: string; body: string }[]).slice(0, 4);
   const flow = closing ? sections.slice(0, -1) : sections;
 
   const nodes: ReactNode[] = [];
@@ -111,6 +112,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
           <div className="col-side">
             <MirrorWaveFigure language={config.language} />
+            <figure className="listening-figure">
+              <img
+                src="/images/reversed-listening.png"
+                alt="The deck after a file is reversed: the mirrored waveform, the play control, the speed chip and the Save WAV button."
+                width={1000}
+                height={620}
+                loading="lazy"
+              />
+              <figcaption>
+                What you end up with: the reversed waveform ready to play, and the full audio one click away as a WAV.
+              </figcaption>
+            </figure>
           </div>
         </div>,
       );
@@ -152,6 +165,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <section id={closing.id} className="closing">
                 <h2>{closing.title}</h2>
                 <p className="prose">{withLinks(closing.body, "closing")}</p>
+                {closingSteps.length > 0 ? (
+                  <ol className="closing-loop" aria-label="From file to saved WAV in four steps">
+                    {closingSteps.map((step) => (
+                      <li key={step.title}>
+                        <strong>{step.title}</strong>
+                        <span>{step.body}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
                 <a className="ss-primary closing-cta" href="#reverse-audio">
                   {t.closingCta}
                 </a>

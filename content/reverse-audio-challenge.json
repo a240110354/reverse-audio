@@ -28,6 +28,26 @@
       ]
     },
     {
+      "id": "capcut-steps",
+      "title": "How to do the reverse audio challenge in CapCut",
+      "body": "CapCut is where most of the challenge clips you see were made, and the reversal itself is one tap. The catch is that tapping Reverse on a video clip flips the picture and its sound together — for the guessing game you usually want the sound flipped while the picture plays normally, so both live in the same edit. The way round it is to split them first: select the clip, use CapCut's Extract audio to put the sound on its own track, mute or delete the original clip's sound, then tap Reverse with only the audio track selected. A voice-only clip is even simpler — record straight into CapCut, tap the audio track, tap Reverse. The full step-by-step, including the desktop menus, is on our [How to Reverse Audio](/how-to-reverse-audio/) page.",
+      "items": [
+        {
+          "title": "Phone: tap the clip, scroll the bottom toolbar, tap Reverse",
+          "body": "One tap flips the clip and its attached sound together — the right move when the picture may play backwards too."
+        },
+        {
+          "title": "Sound only: Extract audio first, then reverse the audio track",
+          "body": "The picture stays untouched while the sound plays backwards — the setup the guessing game needs."
+        }
+      ]
+    },
+    {
+      "id": "reverse-online",
+      "title": "How to do it online — no install",
+      "body": "If the challenge is running from your phone's camera roll, or you would rather not install an editor, the reverser at the top of this page does the whole job in the browser: add your file, press Reverse, and the flipped version is ready to play and download in seconds. Nothing is uploaded — the reversal runs on your own device — so it works the same on a phone, a tablet or a shared laptop where CapCut is not available. Download the reversed WAV, drop it into your camera app or editor as normal, and the challenge clip is ready to film."
+    },
+    {
       "id": "choosing-clips",
       "title": "Choosing clips that work as puzzles",
       "body": "The mechanics are simple; the difference between a clip people rewind and one they scroll past is in the clip you pick. Four habits cover most of it.",
@@ -51,8 +71,8 @@
       ]
     },
     {
-      "id": "prompts",
-      "title": "Ready-made prompts to copy",
+      "id": "ideas-and-prompts",
+      "title": "Ideas and ready-made prompts to copy",
       "body": "If you want a challenge running in the next five minutes, take one of these as-is.",
       "items": [
         {

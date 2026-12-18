@@ -290,7 +290,7 @@ html {
 
 .home-lede {
   color: var(--text-quiet);
-  max-width: 68ch;
+  max-width: 70ch;
   margin: 16px 0 0;
 }
 
@@ -317,6 +317,15 @@ html {
   font-size: 1.45rem;
   margin: 0 0 12px;
   text-wrap: balance;
+  /* Headings follow the reading measure (the 630px .prose 70ch resolves to),
+     so a full-width section's heading and its text share one right edge. */
+  max-width: 630px;
+}
+
+/* Reading text and headings in the flow share one measure, so stacked
+   blocks keep one right edge instead of alternating widths. */
+.home-flow .quiet-note {
+  max-width: 70ch;
 }
 
 .prose {
@@ -329,19 +338,36 @@ html {
 
 .steps {
   margin: 18px 0 0;
-  padding-left: 22px;
+  padding: 0;
   display: grid;
   gap: 12px;
   max-width: 70ch;
+  list-style: none;
+  counter-reset: step;
 }
 
 .steps li {
-  padding-left: 6px;
+  padding: 14px 16px 14px 50px;
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  position: relative;
+  counter-increment: step;
 }
 
-.steps li::marker {
-  color: var(--accent);
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
 }
 
 .steps li strong,
@@ -431,6 +457,81 @@ html {
 }
 
 /* --- mirrored waveform figure --- */
+
+.col-side {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.listening-figure {
+  margin: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.listening-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-inner);
+}
+
+.listening-figure figcaption {
+  color: var(--text-quiet);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.closing-loop {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  counter-reset: loop;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  width: 100%;
+}
+
+.closing-loop li {
+  background: var(--surface-alt);
+  border-radius: var(--radius-inner);
+  padding: 14px 14px 14px 44px;
+  position: relative;
+  counter-increment: loop;
+}
+
+.closing-loop li::before {
+  content: counter(loop);
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+
+.closing-loop li strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.closing-loop li span {
+  color: var(--text-quiet);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
 
 .mirror-figure {
   margin: 0;

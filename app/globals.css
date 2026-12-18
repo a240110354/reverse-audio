@@ -913,7 +913,6 @@ html {
 
 .legal-lede {
   color: var(--text-quiet);
-  max-width: 72ch;
   margin-block: 0 8px;
   text-wrap: pretty;
 }

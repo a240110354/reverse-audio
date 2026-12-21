@@ -736,6 +736,7 @@
   "contactEmail": "hello@reverseaudio.xyz",
   "analyticsTags": {
     "ga4": "G-4QHK9RVZ03",
+    "clarity": "zvllg6j7jb",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "reverseaudio.xyz"

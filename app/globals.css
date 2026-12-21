@@ -52,6 +52,9 @@
 :root {
   --ok: #3dd68c;
   --bad: #e5484d;
+  /* One reading measure for the whole page: paragraphs, lists and headings
+     all cap here so their right edges line up block to block. */
+  --measure: 630px;
 }
 
 html {
@@ -290,7 +293,7 @@ html {
 
 .home-lede {
   color: var(--text-quiet);
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: 16px 0 0;
 }
 
@@ -316,11 +319,12 @@ html {
 .home-section h2 {
   font-size: 1.45rem;
   margin: 0 0 12px;
+  max-width: var(--measure);
   text-wrap: balance;
 }
 
 .prose {
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 .prose a {
@@ -329,19 +333,44 @@ html {
 
 .steps {
   margin: 18px 0 0;
-  padding-left: 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
   display: grid;
   gap: 12px;
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 .steps li {
-  padding-left: 6px;
+  counter-increment: step;
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  padding: 14px 18px 14px 50px;
 }
 
-.steps li::marker {
-  color: var(--accent);
+/* The step number replaces the list marker, so each card scans on its own. */
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Side by side on wide screens: one glance, three cards, no wall of text. */
+@media (min-width: 900px) {
+  .steps {
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .steps li strong,
@@ -356,15 +385,41 @@ html {
   padding: 0;
   display: grid;
   gap: 12px;
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 .aside-card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 24px;
+}
+
+/* Sticky only while the card sits beside longer prose in a two-column row. */
+.row-2col .aside-card {
   position: sticky;
   top: 88px;
+}
+
+/* The rights note's table: the eye's landing point in the reading flow. */
+.rights-table {
+  margin: 14px 0 0;
+  max-width: var(--measure);
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.rights-table th,
+.rights-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+}
+
+.rights-table thead th {
+  background: var(--surface);
+  font-size: 0.9rem;
 }
 
 .aside-card h2 {
@@ -373,6 +428,7 @@ html {
 
 .quiet-note {
   color: var(--text-quiet);
+  max-width: var(--measure);
 }
 
 .quiet-note h2 {
@@ -408,7 +464,7 @@ html {
 
 .faq-item p {
   margin: 0 0 14px;
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 .closing {
@@ -423,11 +479,14 @@ html {
 .closing h2 {
   margin: 0;
   font-size: 1.45rem;
+  justify-self: stretch;
+  max-width: var(--measure);
 }
 
 .closing .prose {
   margin: 0;
   color: var(--text);
+  justify-self: stretch;
 }
 
 /* --- mirrored waveform figure --- */
@@ -446,6 +505,13 @@ html {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.mirror-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-inner);
 }
 
 .mirror-bar {

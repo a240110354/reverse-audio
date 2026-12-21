@@ -1,6 +1,7 @@
 // Home: the rewind deck first, then the page answers the visitor's questions
-// in the approved arc — how it works (steps beside a sticky aside), what it
-// is for (prose beside the mirrored-waveform figure), the rights note,
+// in the approved arc — how it works (three step cards across the line, then
+// the browser note as its own card), what it is for (prose beside the
+// mirrored-waveform figure), the rights note (with its rights table),
 // questions, and one action back to the deck.
 //
 // The section order is content.sections' order: the page walks the array and
@@ -60,12 +61,42 @@ function StepsBlock({ section }: { section: Section }) {
   );
 }
 
+// The rights note's landing point: the two-column table the body copy sums up
+// ("use recordings you have the rights to"), so the eye has somewhere to rest.
+function RightsTable() {
+  return (
+    <table className="rights-table">
+      <thead>
+        <tr>
+          <th scope="col">Fine to reverse</th>
+          <th scope="col">Needs permission</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Your own recordings and voice memos</td>
+          <td>Commercial tracks from artists or labels</td>
+        </tr>
+        <tr>
+          <td>Clips a licence lets you edit — check its terms</td>
+          <td>Film, TV and radio excerpts</td>
+        </tr>
+        <tr>
+          <td>Sounds you generated in the deck itself</td>
+          <td>Anything you plan to publish or monetise</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
 function ProseBlock({ section, aside = false, quiet = false }: { section: Section; aside?: boolean; quiet?: boolean }) {
   const className = ["home-section", aside ? "aside-card" : "", quiet ? "quiet-note" : ""].filter(Boolean).join(" ");
   return (
     <section id={section.id} className={className}>
       <h2>{section.title}</h2>
       <p className="prose">{withLinks(section.body, `s-${section.id}`)}</p>
+      {section.id === "rights-note" ? <RightsTable /> : null}
       {section.items && section.items.length > 0 ? <ItemsList items={section.items} keyPrefix={`it-${section.id}`} /> : null}
     </section>
   );
@@ -90,16 +121,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     if (index === skipIndex) return;
     const next = flow[index + 1];
     if (section.id === "how-it-works" && next && next.id === "why-browser") {
-      nodes.push(
-        <div key={`row-${section.id}`} className="row-2col">
-          <div className="col-main">
-            <StepsBlock section={section} />
-          </div>
-          <aside className="col-side">
-            <ProseBlock section={next} aside />
-          </aside>
-        </div>,
-      );
+      // The three steps span the full line — one glance, three cards, no wall
+      // of text — and the browser note follows as its own card.
+      nodes.push(<StepsBlock key={section.id} section={section} />);
+      nodes.push(<ProseBlock key={next.id} section={next} aside />);
       skipIndex = index + 1;
       return;
     }

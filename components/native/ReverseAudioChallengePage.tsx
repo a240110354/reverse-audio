@@ -60,6 +60,9 @@ export default function ReverseAudioChallengePage({ content, config }: NativeRou
         <p className="legal-back">
           Related guide: <a href="/how-to-reverse-audio/">How to Reverse Audio</a>
         </p>
+        <p className="legal-back">
+          Related tool: <a href="/audio-invert-online/">Audio Invert Online</a> — the same reverser under its other name, with the invert-vs-phase-vs-stereo-flip differences spelled out.
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

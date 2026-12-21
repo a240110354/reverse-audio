@@ -1,0 +1,91 @@
+{
+  "title": "Audio Invert Online — Reverse Any Audio Clip, Free",
+  "description": "Invert audio online: drop a file and the page flips every sample in reverse on your device — play it back and download the WAV. Free, nothing uploaded.",
+  "h1": "Audio Invert Online",
+  "heroText": "To invert a clip here means one thing: every sample in the file runs in reverse, so the recording plays back to front. Drop a file in the reverser on this page and it happens entirely on your device — hear it straight away, then download the WAV if you like it. Free, no sign-up, nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Invert an audio clip now",
+      "href": "/audio-invert-online/",
+      "primary": true
+    },
+    {
+      "label": "New to this? Read the step-by-step guide",
+      "href": "/how-to-reverse-audio/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-inverting-means",
+      "title": "What inverting audio means on this page",
+      "body": "\"Invert\" gets used for several different operations in audio, and only one of them is what this tool does. Here, inverting means reversing the order of the samples: the last moment of the clip becomes the first, and the clip plays backwards from end to start. A decaying cymbal becomes a swelling rush, a spoken phrase becomes the same phrase delivered tail-first. Two other operations are often called inversion too, and they sound completely different. Swapping the stereo channels moves the left and right sides of a mix into each other's places — the clip still plays forwards. Phase or polarity inversion flips the waveform's voltage so peaks become troughs — which can matter for cancelling or aligning signals, but is inaudible on its own in most cases. Neither of those reverses time, and neither is what this page does. If you want the clip to actually play backwards, this is the right tool.",
+      "items": [
+        {
+          "title": "Time reversal (what this tool does)",
+          "body": "Every sample runs in reverse order, so the clip plays back to front — backwards speech, reversed melodies, swells where decays used to be."
+        },
+        {
+          "title": "Stereo channel swap (not this tool)",
+          "body": "Left and right trade places while time keeps running forward. The clip sounds nearly the same, just mirrored across the speakers."
+        },
+        {
+          "title": "Phase / polarity inversion (not this tool)",
+          "body": "The waveform is flipped upside down around zero. Useful for signal alignment, but it does not make the audio play backwards."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "Invert a clip in your browser",
+      "body": "Everything happens on this page, on your device. Drop a file into the reverser above and it decodes the audio, reverses the samples, and builds a WAV from the result — no server round trip, because there is no server doing the work. Press \"Play reversed\" to hear the inverted clip immediately; you can scrub along the waveform to jump to any moment in the backwards version. When it sounds right, press \"Download WAV\" to save it under the original name with \"-reversed\" added — a clip called demo.mp3 comes back as demo-reversed.wav. There is no sign-up and no upload step: the file never leaves your phone or computer, which is why the tool works even with your connection doing something else."
+    },
+    {
+      "id": "supported-formats",
+      "title": "Files you can drop in",
+      "body": "The reverser decodes MP3, WAV, FLAC and OGG, plus the recordings your phone's voice memo and camera apps produce — up to 100 MB per file, phone included. That covers most of what people arrive carrying: exported stems, downloaded tracks, field recordings, and memo apps' default formats. If your file is one of these, drop it in and it will reverse."
+    },
+    {
+      "id": "uses",
+      "title": "What people do with an inverted clip",
+      "body": "Reversing a file is a small operation with a surprising range of jobs. Each of these takes seconds with the reverser above — and if you want to turn any of them into something to share, the linked guides show the way.",
+      "items": [
+        {
+          "title": "Check a track for hidden reversed messages",
+          "body": "The classic reason to flip a song backwards: settle a backmasking claim yourself instead of trusting a forum post. The guide to backmasking explains what is actually known about the famous cases."
+        },
+        {
+          "title": "Reversed-melody ideas",
+          "body": "Play a riff or chord line backwards and listen for shapes the forward version hides — songwriters have mined reversed tape for phrases since the 1960s."
+        },
+        {
+          "title": "Sound-design swells and risers",
+          "body": "Reverse a crash, a hit or a vocal tail and it builds instead of fading — an instant riser to lead into a drop or a video cut."
+        },
+        {
+          "title": "Backwards challenges with friends",
+          "body": "Send someone a reversed clip and see if they can name the song or copy the phrase — the rules and variations live on the challenge page."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If a file won't invert",
+      "body": "The reverser tells you what went wrong in plain words rather than offering buttons that quietly do nothing. If the format is one the tool cannot decode, it says so and names what it accepts instead of greyed-out controls. A WAV with a damaged or missing header will also be called out — the audio data may be intact, but without a readable header the tool cannot decode it reliably, and it refuses rather than handing you a corrupted result. Very long files, especially on a phone, can need a moment to decode and reverse; the page stays responsive while it works, so give it that moment rather than reloading."
+    },
+    {
+      "id": "verified-output",
+      "title": "Checked before it ships",
+      "body": "The reverser is tested against the site's own sample set — an MP3, a WAV, a FLAC, an OGG and a phone recording under 100 MB — before any change goes live. Each sample must decode, reverse, play through \"Play reversed\" with scrubbing on the waveform, and download as a WAV whose samples are the exact reverse of the input's sample order, verified sample by sample. What you download is auditable the same way: the backwards clip you hear in the preview is the same data the WAV contains. That's the whole promise of the tool — a correct reversal you can hear immediately and keep, without the file ever leaving your hands. Scroll up, drop a file in, and press \"Play reversed\" to hear yours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I invert only part of a clip?",
+      "answer": "Not here. The reverser flips the entire file from end to end — if you need only a section inverted, trim the clip first and drop that section in."
+    },
+    {
+      "question": "What happens to stereo files?",
+      "answer": "Both channels are reversed in order together, so they stay in sync and the stereo image survives the flip — the channels themselves are not swapped or mixed down."
+    }
+  ]
+}

@@ -187,6 +187,17 @@
       "navLabel": "Reverse Audio Challenge",
       "lastModified": "2026-12-18",
       "canonical": "/reverse-audio-challenge/"
+    },
+    {
+      "path": "/audio-invert-online/",
+      "contentKey": "audio-invert-online",
+      "role": "tool_variant",
+      "title": "Audio Invert Online — Reverse Any Audio Clip, Free",
+      "description": "Invert audio online: drop a file and the page flips every sample in reverse on your device — play it back and download the WAV. Free, nothing uploaded.",
+      "index": true,
+      "navLabel": "Audio Invert",
+      "lastModified": "2026-12-21",
+      "canonical": "/audio-invert-online/"
     }
   ],
   "nav": [
@@ -706,6 +717,10 @@
         {
           "label": "Reverse Audio Challenge",
           "href": "/reverse-audio-challenge/"
+        },
+        {
+          "label": "Audio Invert",
+          "href": "/audio-invert-online/"
         }
       ]
     },

@@ -88,6 +88,9 @@ export default function HowToReverseAudioPage({ content, config }: NativeRoutePr
         <p className="legal-back">
           Related guide: <a href="/reverse-audio-challenge/">Reverse Audio Challenge: how to do it in CapCut and online</a>
         </p>
+        <p className="legal-back">
+          Related tool: <a href="/audio-invert-online/">Audio Invert Online</a> — the same reverser under its other name, with the invert-vs-phase-vs-stereo-flip differences spelled out.
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -19,6 +19,13 @@ export function MirrorWaveFigure({ language }: { language: string }) {
   const sweepX = 4 + Math.round(0.32 * (BAR_COUNT - 1) * 10);
   return (
     <figure className="mirror-figure">
+      <img
+        src="/images/reversed-listening.png"
+        alt="Two friends laughing at a reversed voice recording playing on a phone, the phone screen showing a mirrored yellow waveform"
+        width={1000}
+        height={750}
+        loading="lazy"
+      />
       <svg viewBox="0 0 560 120" role="img" aria-label={t.figureAlt} focusable="false">
         {bars.map((bar) => (
           <g key={bar.x}>

@@ -17,17 +17,17 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drag a file in or press “Choose audio file” — a voice memo, a song, a sound effect, MP3 through FLAC, up to 100 MB. Prefer the microphone? Record straight into the page and press “Stop recording” when your clip is done.",
+          "body": "Drag a file in or press “Choose audio file” — MP3 through FLAC, up to 100 MB — or record straight into the page with your microphone.",
           "id": "s1",
           "title": "Add your sound"
         },
         {
-          "body": "The deck names each stage while it works — decoding your file, reversing the samples, building the WAV — then draws the flipped shape as a mirrored waveform. Songs reverse in seconds, without leaving the tab.",
+          "body": "The deck names each stage as it works — decoding, reversing, building the WAV — then draws the flipped shape as a mirrored waveform. Songs reverse in seconds.",
           "id": "s2",
           "title": "Flip the playback direction"
         },
         {
-          "body": "Press “Play reversed” (press again to pause) and drag across the waveform to scrub to any moment. Happy? “Download WAV” saves yourname-reversed.wav for any editor or player, and “Choose a different file” starts over.",
+          "body": "Press “Play reversed”, scrub the waveform to any moment, then “Download WAV” saves yourname-reversed.wav for any editor or player.",
           "id": "s3",
           "title": "Listen and save"
         }
@@ -40,7 +40,7 @@
       "title": "Why it runs in your browser"
     },
     {
-      "body": "A backwards track is more than a gimmick. Four uses come up again and again:",
+      "body": "A backwards track is more than a gimmick. Four uses come up again and again — and every one starts the same way: reverse audio in the browser, press play, and keep the take that surprises you:",
       "id": "what-for",
       "items": [
         {
@@ -68,7 +68,7 @@
       "title": "One thing to keep in mind"
     },
     {
-      "body": "The reverser is at the top of the page — pick a file and press play on something familiar played in reverse.",
+      "body": "The reverser is at the top of the page — pick a file and press play on something familiar played in reverse. It is the quickest way to reverse audio you already have, on any device with a browser.",
       "id": "closing",
       "title": "Ready to hear it backwards?"
     }

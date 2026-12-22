@@ -2,7 +2,7 @@
   "title": "How to Reverse Audio: Browser, CapCut, iPhone & Audacity",
   "description": "How to reverse audio step by step — in your browser, in CapCut, from iPhone Voice Memos or in Audacity. Free, no install, nothing uploaded.",
   "h1": "How to Reverse Audio",
-  "heroText": "Reversing audio means playing a recording backwards: the end arrives first, instruments swell instead of fade, and words come out in reverse. This guide covers the reverse audio challenge — what it is, why it hooks people and how to join in with our reverser in four steps — then the walkthroughs for CapCut, iPhone Voice Memos and Audacity.",
+  "heroText": "[Open the audio reverser](/) and record yourself saying “Good morning,” then clap once. Because the recording plays from end to start, you should hear the clap first, followed by your voice speaking backwards.",
   "ctas": [
     {
       "label": "Reverse your file now",
@@ -12,60 +12,27 @@
   ],
   "sections": [
     {
-      "id": "what-is-challenge",
-      "title": "What the reverse audio challenge is, and why it hooks people",
-      "body": "A short-video format built on one trick: a recording played backwards. Some creators say a phrase backwards on camera, then reverse the clip so the fumbled attempt comes out as fluent speech; others reverse a familiar song and ask viewers to guess it before the flip. The joke only lands in reverse — which is why the format took over TikTok, Reels and Shorts — and it hooks the ear because familiar words keep their rhythm but lose their meaning, so the reveal makes people watch to the end and try it themselves. Learning how to reverse audio is quicker than the format suggests: every walkthrough below flips the same thing — the order of samples, so the end of the recording arrives first. For the game played as a game — clip ideas, guess-the-song rounds and full CapCut and online walkthroughs — our [reverse audio challenge guide](/reverse-audio-challenge/) covers the format end to end."
-    },
-    {
-      "id": "what-people-reverse",
-      "title": "What people reverse: song clips, tongue twisters, voice notes and sounds",
-      "body": "Anything short and familiar works. The four clips that fill most challenge videos:",
-      "items": [
-        {
-          "title": "Song clips",
-          "body": "A hook everyone knows. Reversed, a riddle; forward again, the answer. For hidden messages rather than jokes, our [backmasking guide](/backmasking/) covers the famous cases."
-        },
-        {
-          "title": "Tongue twisters",
-          "body": "Attempt “she sells seashells” backwards, flip the take, and hear how close you came."
-        },
-        {
-          "title": "Voice notes",
-          "body": "Flip a friend's message or your own memo — the most shared version, because it is personal."
-        },
-        {
-          "title": "Everyday sounds",
-          "body": "Claps, door slams, laughs. Reversed, they grow instead of decay — the trick sound designers use for risers."
-        }
-      ]
-    },
-    {
       "id": "challenge-how-to",
-      "title": "How to do it: 4 steps with our reverser",
-      "body": "You don't need an account, an app or an upload. The reverser on our [homepage](/) runs the whole job in your browser, and the file never leaves your device:",
+      "title": "How to reverse a recording in your browser",
+      "body": "Your audio stays on your device. Already have a recording? Select Choose audio file and skip to step 3.",
       "items": [
         {
-          "title": "1. Load your audio locally",
-          "body": "Choose a file from your device — or record straight into the page with the microphone."
+          "title": "1. Start recording",
+          "body": "Select Record from microphone. Allow microphone access if your browser asks. Wait for the recording timer to start."
         },
         {
-          "title": "2. Reverse it",
-          "body": "Press reverse and the tool flips the order of the samples: the last moment plays first."
+          "title": "2. Say the phrase and clap",
+          "body": "Say “Good morning,” pause briefly, then clap once. Select Stop recording. The tool reverses the clip automatically."
         },
         {
-          "title": "3. Preview",
-          "body": "Listen on the same screen and scrub the waveform to any moment; try another clip until the flip is funny."
+          "title": "3. Listen backwards",
+          "body": "Select Play reversed. Listen for the pause between the clap and your voice."
         },
         {
-          "title": "4. Export WAV",
-          "body": "Download the reversed file and drop it into your video editor — the export is exactly what you previewed."
+          "title": "4. Save the reversed audio",
+          "body": "Select Download WAV to save a copy on your device."
         }
       ]
-    },
-    {
-      "id": "where-to-post",
-      "title": "Filming and posting: tips, platforms and hashtags",
-      "body": "The challenge works on a phone: record the clip, reverse it in the browser, film your reaction. Record in a quiet room (reversing doubles every mouth noise), keep clips to one phrase or one chorus, and hear the flip before you film so the reaction is honest. TikTok started the format and has the most challenge-native audience; Reels and Shorts carry the same clip. Hashtags people actually search: #reversechallenge, #reverseaudio, #backwards, #backmasking."
     },
     {
       "id": "capcut-reverse",

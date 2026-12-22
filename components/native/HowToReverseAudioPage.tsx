@@ -16,6 +16,9 @@ type SectionLike = { id: string; title: string; body: string; items?: { title: s
 // same topic, so a click lands on the right part of the page.
 const sectionAliases: Record<string, string> = {
   "fastest-way": "challenge-how-to",
+  "what-is-challenge": "challenge-how-to",
+  "what-people-reverse": "challenge-how-to",
+  "where-to-post": "challenge-how-to",
   "file-types": "common-issues",
   "on-phone": "iphone-voice-memos",
   "capcut-audacity": "capcut-reverse",

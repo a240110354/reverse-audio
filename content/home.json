@@ -2,8 +2,8 @@
   "title": "Reverse Audio — Play Any File Backwards Online, Free",
   "description": "Reverse audio in your browser: drop a file or record a clip, hear it play backwards, and download the WAV. Free, no sign-up, nothing uploaded.",
   "h1": "Reverse Audio — Play Any File Backwards",
-  "dateModified": "2026-12-12",
-  "heroText": "Drop an audio file into the reverser below, hear it play backwards, and download the result as a WAV — all in this tab. Reverse Audio is free, needs no account, and works on your device: nothing is uploaded. You can also record a clip with your microphone and flip it on the spot. What stays on your machine is set out in our [privacy policy](/privacy/).",
+  "dateModified": "2026-12-23",
+  "heroText": "Prefer a file? Drop one up to 100 MB into the tool above or select “Choose audio file”. It’s free, with no account or upload. See our [privacy policy](/privacy/).",
   "ctas": [
     {
       "label": "Reverse an audio file now",
@@ -13,29 +13,29 @@
   ],
   "sections": [
     {
-      "body": "Three moves stand between you and a backwards track.",
+      "body": "Which sound comes first when you play a word and a clap backwards?",
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drag a file in or press “Choose audio file” — MP3 through FLAC, up to 100 MB — or record straight into the page with your microphone.",
-          "id": "s1",
-          "title": "Add your sound"
+          "title": "Start recording",
+          "body": "Choose “Record from microphone” and allow microphone access if prompted.",
+          "id": "s1"
         },
         {
-          "body": "The deck names each stage as it works — decoding, reversing, building the WAV — then draws the flipped shape as a mirrored waveform. Songs reverse in seconds.",
-          "id": "s2",
-          "title": "Flip the playback direction"
+          "title": "Say a word and clap",
+          "body": "Say one word, pause, then clap once. Select “Stop recording” to reverse the clip automatically.",
+          "id": "s2"
         },
         {
-          "body": "Press “Play reversed”, scrub the waveform to any moment, then “Download WAV” saves yourname-reversed.wav for any editor or player.",
-          "id": "s3",
-          "title": "Listen and save"
+          "title": "Listen and save",
+          "body": "Press “Play reversed”. Do you hear the clap first? Choose “Download WAV” to save the reversed clip.",
+          "id": "s3"
         }
       ],
-      "title": "How to reverse a track"
+      "title": "Record and reverse audio online"
     },
     {
-      "body": "The reversal happens on your device with the web's built-in sound engine — the same open browser standard [documented by MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), supported across all major browsers since April 2021. Your file never leaves the tab, so there is no upload wait and no copy on someone else's server. Even utility WAVs with damaged headers that ordinary players refuse still reverse: the deck falls back to a lenient parser of its own for 8-, 16- and 24-bit integer and 32-bit float PCM. The site itself sets no advertising or tracking cookies, and if a result ever looks wrong you can tell us through the [contact page](/contact/).",
+      "body": "The reversal happens on your device with the web's built-in sound engine — the same open browser standard [documented by MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), supported across all major browsers since April 2021. Your file never leaves the tab, so there is no upload wait and no copy on someone else's server.\n\nEven utility WAVs with damaged headers that ordinary players refuse still reverse: the deck falls back to a lenient parser of its own for 8-, 16- and 24-bit integer and 32-bit float PCM.\n\nThe site itself sets no advertising or tracking cookies, and if a result ever looks wrong you can tell us through the [contact page](/contact/).",
       "id": "why-browser",
       "title": "Why it runs in your browser"
     },

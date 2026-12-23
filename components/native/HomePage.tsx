@@ -95,7 +95,9 @@ function ProseBlock({ section, aside = false, quiet = false }: { section: Sectio
   return (
     <section id={section.id} className={className}>
       <h2>{section.title}</h2>
-      <p className="prose">{withLinks(section.body, `s-${section.id}`)}</p>
+      {section.body.split("\n\n").map((paragraph, index) => (
+        <p key={index} className="prose">{withLinks(paragraph, `s-${section.id}-${index}`)}</p>
+      ))}
       {section.id === "rights-note" ? <RightsTable /> : null}
       {section.items && section.items.length > 0 ? <ItemsList items={section.items} keyPrefix={`it-${section.id}`} /> : null}
     </section>

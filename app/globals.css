@@ -248,7 +248,9 @@ html {
 .site-footer-note {
   color: var(--text-quiet);
   max-width: 44ch;
-  margin: 0;
+  /* The smallprint paragraph below keeps the shared paragraph-break gap
+     (collapses with its neighbour's margin-top, so the gap stays one token). */
+  margin: 0 0 var(--space-2xs-xs);
 }
 
 .site-footer-group h3,
@@ -331,11 +333,19 @@ html {
   text-underline-offset: 3px;
 }
 
-/* Adjacent paragraphs in one prose block keep a visible break: the frame's
-   paragraph-gap token (Tailwind's preflight zeroes p margins, so without
-   this the split paragraphs of one body read as a single block). */
-.prose + .prose {
+/* Adjacent paragraphs in one block keep a visible break: the frame's
+   paragraph-gap token on both sides of the break (Tailwind's preflight
+   zeroes p margins, so without this the split paragraphs of one body
+   read as a single block). Block rules that give their own paragraphs
+   a margin keep it; these two rules only fill in the missing side. */
+.prose + .prose,
+p + p {
   margin-top: var(--space-2xs-xs);
+}
+
+.prose:has(+ .prose),
+p:has(+ p) {
+  margin-bottom: var(--space-2xs-xs);
 }
 
 .steps {

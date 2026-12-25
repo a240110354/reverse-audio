@@ -331,6 +331,13 @@ html {
   text-underline-offset: 3px;
 }
 
+/* Adjacent paragraphs in one prose block keep a visible break: the frame's
+   paragraph-gap token (Tailwind's preflight zeroes p margins, so without
+   this the split paragraphs of one body read as a single block). */
+.prose + .prose {
+  margin-top: var(--space-2xs-xs);
+}
+
 .steps {
   margin: 18px 0 0;
   padding: 0;

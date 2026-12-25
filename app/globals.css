@@ -611,10 +611,17 @@ html {
   font-size: 0.95rem;
 }
 
+.ra-drop-formats {
+  color: var(--text-quiet);
+  font-size: 0.95rem;
+  margin: 10px 0 0;
+  max-width: 52ch;
+}
+
 .ra-drop-note {
   color: var(--text-quiet);
   font-size: 0.95rem;
-  margin: 12px 0 0;
+  margin: 4px 0 0;
 }
 
 /* Small phones: keep the whole drop action inside a 320x568 first screen. */

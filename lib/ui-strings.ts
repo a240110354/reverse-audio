@@ -24,6 +24,7 @@ const primary = {
   dropHint: "or",
   chooseFile: "Choose audio file",
   record: "Record from microphone",
+  formatsLine: "Supports MP3, WAV, FLAC, OGG and more — upload or record, then play it backwards.",
   recordStop: "Stop recording",
   recordingLabel: "Recording from the microphone",
   privacyLine: "Nothing is uploaded — your file never leaves this tab.",

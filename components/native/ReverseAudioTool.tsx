@@ -433,6 +433,7 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                     {t.record}
                   </button>
                 </div>
+                <p className="ra-drop-formats">{t.formatsLine}</p>
                 <p className="ra-drop-note">{t.privacyLine}</p>
               </>
             )}

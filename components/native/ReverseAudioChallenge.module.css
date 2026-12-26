@@ -1,0 +1,14 @@
+.panel { margin: 1.25rem 0; padding: clamp(1rem,3vw,1.5rem); border: 1px solid currentColor; border-radius: .75rem; }
+.panel h2, .panel h3 { margin-block: 0 .6rem; }
+.panel p { margin-block: .5rem 1rem; }
+.steps { list-style: decimal; padding-inline-start: 1.35rem; display: grid; gap: .85rem; margin-block: 1rem; }
+.steps strong, .steps small, .compare span { display: block; margin-block-end: .3rem; }
+.panel button { min-height: 44px; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .375rem; background: transparent; color: inherit; cursor: pointer; }
+.panel button:disabled { opacity: .6; cursor: default; }
+.panel :is(button, a, audio):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.panel a { color: inherit; text-decoration: underline; }
+.panel audio { display: block; width: min(100%, 24rem); max-width: 100%; }
+.compare { display: grid; gap: .65rem; border-top: 1px solid currentColor; padding-top: .85rem; }
+.compare a { display: inline-flex; min-height: 44px; align-items: center; width: fit-content; }
+.status:empty { margin: 0; }
+.stop { font-weight: 700; }

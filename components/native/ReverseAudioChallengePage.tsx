@@ -6,6 +6,7 @@
 // body's own links already point at as well.
 
 import type { NativeRouteProps } from "./registry";
+import ReverseAudioChallenge from "./ReverseAudioChallenge";
 import ReverseAudioTool from "./ReverseAudioTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -22,8 +23,12 @@ export default function ReverseAudioChallengePage({ content, config }: NativeRou
       <SiteHeader config={config} currentPath="/reverse-audio-challenge/" />
       <main id="main" className="legal">
         <h1 className="legal-h1">{content.h1}</h1>
-        {content.toolHint ? <p className="tool-hint">{content.toolHint}</p> : null}
-        <ReverseAudioTool strings={t} />
+        <p className="tool-hint">Record a phrase, imitate it backwards, and hear the reveal. The ordinary file reverser is also available below.</p>
+        <ReverseAudioChallenge />
+        <section id="ordinary-reverser" tabIndex={-1}>
+          <h2>Reverse an audio file or single recording</h2>
+          <ReverseAudioTool strings={t} />
+        </section>
         {content.heroText ? <p className="legal-lede">{withLinks(content.heroText, "lede")}</p> : null}
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="legal-section">

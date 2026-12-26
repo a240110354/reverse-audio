@@ -1045,6 +1045,7 @@
   "billingE2E": false,
   "backendMode": "WORKER_REQUIRED"
 },
+  "colors": { "background": "#eef0ee" },
   "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",

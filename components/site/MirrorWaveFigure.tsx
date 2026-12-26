@@ -21,7 +21,7 @@ export function MirrorWaveFigure({ language }: { language: string }) {
     <figure className="mirror-figure">
       <img
         src="/images/reversed-listening.png"
-        alt="Two friends laughing at a reversed voice recording playing on a phone, the phone screen showing a mirrored yellow waveform"
+        alt="Two friends laughing at a reversed voice recording playing on a phone, the phone screen showing a mirrored waveform"
         width={1000}
         height={750}
         loading="lazy"

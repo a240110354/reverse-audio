@@ -45,13 +45,22 @@
 }
 
 /* ===== Reverse Audio's own look =====
-   The tokens (background, surface, text, amber accent, line) come from the
-   recipe linked into every page's head. Everything below is this site's
-   chrome, the rewind deck and the page sections, built on those tokens. */
+   The colour tokens come from the recipe injected as a <style> tag after
+   this sheet (the mirrored deck: mist ground #eef0ee, white surfaces, ink
+   text, the magenta peak light #b4186f as the accent, deep pine #295b54
+   beside it). The tones below are the ones the recipe does not name; every
+   quiet text and alt surface on the site reads through them. */
 
 :root {
   --ok: #3dd68c;
   --bad: #e5484d;
+  /* Quiet text and the alt surface, 4.5:1+ on white and on the mist. */
+  --text-muted: #52626b;
+  --text-quiet: #52626b;
+  --surface-alt: #f7f9f8;
+  /* Links as text: the accent deepened so it reads at 6:1+ on white. */
+  --link: #a4135f;
+  --focus-ring: 2px solid #b4186f;
   /* One reading measure for the whole page: paragraphs, lists and headings
      all cap here so their right edges line up block to block. */
   --measure: 630px;
@@ -116,9 +125,7 @@ html {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--background) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--surface);
 }
 
 .site-header-row {
@@ -134,7 +141,7 @@ html {
   gap: 10px;
   color: var(--text);
   text-decoration: none;
-  font-family: 'Gabarito', sans-serif;
+  font-family: 'Anybody', 'Trebuchet MS', sans-serif;
   font-weight: 600;
   font-size: 1.08rem;
   letter-spacing: -0.01em;
@@ -286,23 +293,86 @@ html {
 
 /* --- home --- */
 
-.home-h1 {
-  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
-  line-height: 1.15;
-  margin: 24px 0 14px;
+.home-flow {
+  display: grid;
+  gap: var(--ss-section, var(--space-xl-2xl));
+}
+
+/* Flow sections: each is its own line-grid so every block shares the frame's
+   edges. The drawn row (how it works | what it is for) spans the feature
+   line; single-column sections keep the owner's centred reading column
+   (2026-12-15: 文字不要挤在左边). */
+.ra-sec {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+}
+
+.ra-sec > .flow-row {
+  grid-column: feature;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--ss-group, 32px);
+  align-items: start;
+}
+
+.ra-sec > .ra-sec-inner {
+  grid-column: feature;
+  inline-size: min(100%, var(--ss-measure));
+  margin-inline: auto;
+}
+
+.ra-sec h2 {
+  font-size: 1.45rem;
+  margin: 0 0 12px;
   text-wrap: balance;
 }
 
-.home-lede {
-  color: var(--text-quiet);
-  max-width: var(--measure);
+.ra-quiet-items {
+  list-style: none;
   margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
 }
 
-.home-flow {
-  margin-top: 64px;
-  display: grid;
-  gap: 64px;
+.ra-quiet-items li strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ra-quiet-items p {
+  margin: 0;
+  color: var(--text-quiet);
+}
+
+/* The single closing action back to the deck. */
+.ra-closing {
+  grid-column: feature;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ss-related, 14px);
+  text-align: center;
+}
+
+.ra-closing .ra-btn,
+.ra-closing .ra-btn-secondary {
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .ra-sec > .flow-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The steps stack inside the row's 7-column lane instead of squeezing
+   three cards across it. */
+@media (min-width: 900px) {
+  .flow-row .steps {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
 }
 
 .row-2col {
@@ -412,6 +482,29 @@ p:has(+ p) {
 }
 
 /* Sticky only while the card sits beside longer prose in a two-column row. */
+/* The two quiet use cards beside the steps (surface fill, no icon). */
+.use-cards {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.use-cards li {
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.use-cards li > strong {
+  font-weight: 700;
+}
+.use-cards p {
+  margin: 0;
+}
+
 .row-2col .aside-card {
   position: sticky;
   top: 88px;
@@ -556,328 +649,480 @@ p:has(+ p) {
   line-height: 1.5;
 }
 
-/* --- the rewind deck (tool) --- */
+/* --- the mirrored signal deck (tool) ------------------------------------
+   The kit's .ss-tool gives the card its white fill, hairline edge, radius
+   and padding, and the frame's hero sizing makes it fill the first screen.
+   What follows is the deck's own controls, keyed to the approved comp:
+   the left column gives the file, the right column is the stage. ---------- */
 
-.ra-tool {
-  margin: 4px 0 0;
+@media (min-width: 900px) {
+  .ra-tool .ss-tool-body[data-split] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
 }
 
-.ra-deck {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-  display: grid;
-  gap: 16px;
-}
-
-.ra-dropzone {
-  border: 2px dashed var(--line);
-  border-radius: var(--radius-inner);
-  background: var(--surface-alt);
-  padding: 34px 24px;
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  transition: border-color 140ms ease, background 140ms ease;
-}
-
-.ra-dropzone:hover {
-  border-color: var(--text-quiet);
-}
-
-.ra-dropzone.is-drag {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface-alt));
-}
-
-.ra-drop-icon {
-  color: var(--accent);
-  width: 34px;
-  height: 34px;
-  display: block;
-}
-
-.ra-drop-title {
-  font-family: 'Gabarito', sans-serif;
-  font-size: 1.2rem;
-  margin: 2px 0 0;
-}
-
-.ra-drop-actions {
+.ra-input-col {
   display: flex;
+  flex-direction: column;
   gap: 12px;
+  min-inline-size: 0;
+}
+
+/* The drop zone: one dashed edge; the recipe paints hover and drag over. */
+.ra-drop {
+  padding: 34px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+.ra-drop-icon {
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--secondary);
+}
+.ra-drop-hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.ra-row-btns {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  margin-top: 14px;
+  gap: 6px 20px;
 }
-
+.ra-privacy {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+.ra-fmt {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #5b6b72;
+}
 .ra-file-input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.ra-drop-or {
-  color: var(--text-quiet);
-  font-size: 0.95rem;
+/* The file chip replaces the empty-state prompt once a file has landed. */
+.ra-filechip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  min-inline-size: 0;
+}
+.ra-filechip b {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.ra-chip-meta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.ra-drop-formats {
-  color: var(--text-quiet);
-  font-size: 0.95rem;
+/* The deck's primary action: one button under the input, one per state. */
+.ra-cta {
+  margin-top: auto;
+  display: grid;
+  justify-items: center;
+}
+.ra-cta .ss-primary {
+  inline-size: min(100%, 340px);
+}
+
+/* Error: the message sits beside the input it concerns, the zone's edge
+   turns magenta, and the recovery action is right under it. */
+.ra-errorbox {
+  border: 1px solid var(--accent);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-inner);
+  background: #fdf3f8;
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+.ra-errorbox p {
+  margin: 0;
+}
+.ra-error-title {
+  font-weight: 700;
+}
+
+/* Recording replaces the empty-state innards while the microphone is live. */
+.ra-recording {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.ra-rec-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.ra-rec-dot {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ra-pulse 1.2s ease-in-out infinite;
+}
+@keyframes ra-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ra-rec-dot {
+    animation: none;
+  }
+}
+.ra-rec-time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* --- the stage ---------------------------------------------------------- */
+
+.ra-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-inline-size: 0;
+}
+.ra-statusline {
+  margin: 0;
+  min-block-size: 1.4em;
+  font-size: 0.9375rem;
+  color: var(--secondary);
+}
+.ra-statusline::before {
+  content: "● ";
+  color: var(--accent);
+}
+
+/* Working: one real bar for the whole job, right under the narrative. */
+.ra-progress {
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.ra-progress-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: inline-size 160ms ease;
+}
+
+/* The wavecard: original ink above, magenta mirror below, the pine axis
+   and playhead between. The canvas is the result; it flips in on arrival. */
+.ra-wavecard {
+  background: var(--surface-alt);
+  border-radius: var(--radius-inner);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+[data-state="success"] .ra-wavecard {
+  animation: ra-flipin 400ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes ra-flipin {
+  from {
+    transform: scaleX(-0.05);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="success"] .ra-wavecard {
+    animation: none;
+  }
+}
+.ra-wave {
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 4px;
+}
+.ra-wave:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+.ra-wave-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 190px;
+}
+
+/* Transport: play toggle, speed with its live readout, download — one row. */
+.ra-wave-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.ra-playtoggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.ra-playtoggle:hover {
+  background: #1d463f;
+}
+.ra-playtoggle:active {
+  background: #16332e;
+}
+.ra-speed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 200px;
+  min-inline-size: 0;
+  font-size: 0.9375rem;
+}
+.ra-speed input[type="range"] {
+  flex: 1 1 120px;
+  min-inline-size: 0;
+}
+.ra-speed output {
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 56px;
+  text-align: right;
+}
+.ra-dl {
+  margin-inline-start: auto;
+}
+
+/* More options: the export choices live beside the download they change.
+   The select's own chevron is a rotated border, so no icon file needed. */
+.ra-more {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+.ra-more summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  color: var(--secondary);
+  font-weight: 700;
+}
+.ra-more summary::-webkit-details-marker {
+  display: none;
+}
+.ra-more summary::after {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 140ms ease;
+}
+.ra-more[open] summary::after {
+  transform: rotate(-135deg);
+}
+.ra-more-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  padding-block-start: 10px;
+}
+.ra-more-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+  color: var(--text);
+  min-inline-size: 0;
+}
+.ra-select-wrap {
+  position: relative;
+  display: inline-grid;
+  min-inline-size: 0;
+}
+.ra-select-wrap::after {
+  content: "";
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: center;
+  margin-inline-end: 14px;
+  inline-size: 9px;
+  block-size: 9px;
+  border-inline-end: 2px solid #52626b;
+  border-block-end: 2px solid #52626b;
+  transform: rotate(45deg) translateY(-2px);
+  pointer-events: none;
+}
+.ra-select {
+  appearance: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #6f8683;
+  border-radius: var(--radius-inner);
+  min-block-size: 44px;
+  padding: 0 36px 0 12px;
+  min-inline-size: 200px;
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+.ra-select:hover {
+  border-color: var(--secondary);
+}
+.ra-select:disabled {
+  color: var(--text-muted);
+  border-color: var(--line);
+  cursor: wait;
+}
+.ra-more-hint {
   margin: 10px 0 0;
-  max-width: 52ch;
+}
+.ra-more-note {
+  margin: 6px 0 0;
+  color: var(--secondary);
+  font-weight: 700;
 }
 
-.ra-drop-note {
-  color: var(--text-quiet);
-  font-size: 0.95rem;
-  margin: 4px 0 0;
+/* Before a file lands, the stage holds the deck's own illustration: the
+   ink waveform above the pine axis and playhead, its magenta mirror below —
+   the exact frame the real mirrored result lands in on success. */
+.ra-standby {
+  margin: 0;
+  background: var(--surface-alt);
+  border-radius: var(--radius-inner);
+  padding: 14px;
+  display: grid;
+}
+.ra-standby svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
-/* Small phones: keep the whole drop action inside a 320x568 first screen. */
+/* The deck's primary in its not-ready moment (while a job runs, or a press
+   has nothing to act on yet): the comp's quiet magenta, dark ink label,
+   not-allowed cursor — same shape and hue family as ready, never greyed out
+   to the page ground. */
+.ra-cta .ss-primary[aria-disabled="true"],
+.ra-cta .ss-primary[aria-busy="true"],
+.ra-cta .ss-primary[aria-disabled="true"]:hover,
+.ra-cta .ss-primary[aria-busy="true"]:hover {
+  background: #e3aec6;
+  color: #5c2745;
+  cursor: not-allowed;
+}
+
+/* On a phone the deck keeps every control on one thumb's reach: tighter
+   paddings, a shorter canvas, the same colours and states. */
 @media (max-width: 560px) {
-  .ra-deck {
-    padding: 16px;
+  .ra-drop {
+    padding: 22px 14px;
   }
-
-  .ra-dropzone {
-    padding: 24px 16px;
+  .ra-drop-icon {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+  .ra-wave-canvas {
+    block-size: 150px;
+  }
+  .ra-stage {
+    gap: 12px;
   }
 }
 
+/* The reversed audio element itself stays out of the layout. */
+.ra-audio {
+  display: none;
+}
+
+/* Demo cards (the reversed-song samples on the long pages) keep their
+   small buttons: pine pill primary, pine outline secondary. */
 .ra-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  justify-content: center;
-  cursor: pointer;
-  font: inherit;
-}
-
-.ra-btn-primary.primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  min-block-size: 44px;
+  padding: 0 18px;
   border: 0;
   border-radius: var(--radius-inner);
-  min-height: 48px;
-  padding: 0 22px;
+  background: var(--secondary);
+  color: #ffffff;
   font-weight: 700;
-  text-decoration: none;
-  transition: filter 120ms ease, transform 120ms ease, opacity 120ms ease;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background 140ms ease;
 }
-
-.ra-btn-primary.primary:hover {
-  filter: brightness(1.06);
+.ra-btn:hover {
+  background: #1d463f;
 }
-
-.ra-btn-primary.primary:active {
-  transform: translateY(1px);
-  filter: brightness(0.94);
+.ra-btn:active {
+  background: #16332e;
 }
-
 .ra-btn-secondary {
   background: transparent;
-  color: var(--text);
-  border: 2px solid color-mix(in srgb, var(--text-quiet) 55%, transparent);
-  border-radius: var(--radius-inner);
-  min-height: 48px;
-  padding: 0 18px;
-  font-weight: 600;
-  text-decoration: none;
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
 }
-
 .ra-btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: transparent;
+  color: #16332e;
+  border-color: #16332e;
 }
 
-.ra-btn-secondary:active {
-  transform: translateY(1px);
-}
-
-.ra-btn-glyph {
-  width: 20px;
-  height: 20px;
-  display: block;
-  flex: none;
-}
-
-.ra-working {
-  display: grid;
-  gap: 14px;
-}
-
-.ra-stage {
-  color: var(--text-quiet);
-  margin: 0;
-}
-
-.ra-progress {
-  height: 10px;
-  border-radius: 5px;
-  background: var(--surface-alt);
-  overflow: hidden;
-}
-
-.ra-progress-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 5px;
-  transition: width 200ms ease;
-}
-
-.ra-errorbox {
-  background: color-mix(in srgb, var(--bad) 14%, var(--surface));
-  border-radius: var(--radius-inner);
-  padding: 16px 18px;
-  display: grid;
-  gap: 8px;
-}
-
-.ra-error-title {
-  font-weight: 700;
-  margin: 0;
-}
-
-.ra-error-fix {
-  color: var(--text-quiet);
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.ra-player {
-  display: grid;
-  gap: 16px;
-  animation: ra-arrive 240ms ease;
-}
-
-@keyframes ra-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* A phone: the stage controls stack and the download takes its own row. */
+@media (max-width: 560px) {
+  .ra-wave-canvas {
+    block-size: 150px;
   }
-
-  to {
-    opacity: 1;
-    transform: none;
+  .ra-wave-controls {
+    gap: 10px;
   }
-}
-
-.ra-player-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.ra-result-title {
-  font-family: 'Gabarito', sans-serif;
-  font-size: 1.15rem;
-  margin: 0;
-}
-
-.ra-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--text-quiet);
-  font-size: 0.95rem;
-}
-
-.ra-meta-file {
-  word-break: break-all;
-}
-
-.ra-wave {
-  position: relative;
-  background: var(--surface-alt);
-  border-radius: var(--radius-inner);
-  overflow: hidden;
-}
-
-.ra-wave-svg {
-  display: block;
-  width: 100%;
-  height: 96px;
-}
-
-.ra-wave-fill {
-  fill: var(--accent);
-  opacity: 0.9;
-}
-
-.ra-wave-axis {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-
-.ra-wave-sweep {
-  stroke: var(--text);
-  stroke-width: 2;
-}
-
-.ra-transport {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.ra-time {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-quiet);
-  min-width: 96px;
-}
-
-.ra-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.ra-audio {
-  width: 100%;
-}
-
-.ra-recording {
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-}
-
-.ra-rec-title {
-  font-weight: 600;
-  margin: 0;
-}
-
-.ra-rec-time {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-quiet);
-}
-
-.ra-rec-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bad);
-  animation: ra-pulse 1s ease infinite;
-}
-
-@keyframes ra-pulse {
-  50% {
-    opacity: 0.35;
+  .ra-speed {
+    flex: 1 1 100%;
+  }
+  .ra-dl {
+    margin-inline-start: 0;
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
@@ -1185,54 +1430,16 @@ p:has(+ p) {
   min-inline-size: 0;
 }
 
-/* ─── Owner, 2026-12-15 ────────────────────────────────────────────────────
-   1. The main colour is the icon's yellow: app/icon.svg draws #f5c518 on
-      #10151d, and that pair is the accent pair now. Yellow keeps working
-      where it is a fill (buttons, wave, markers' fills, skip link) or sits
-      on dark; every accent used as TEXT on white moves to the dark amber
-      --link, because yellow text on white is about 1.7:1.
-   2. One centred reading column: the frame's content line starts at the left
-      edge of the centred feature band, so the home prose hugged the left
-      beside an empty right side. Reading blocks take the frame's lead width,
-      centred. ────────────────────────────────────────────────────────────── */
-
-/* The recipe tokens are injected as a <style> tag after this stylesheet
-   (components/native/recipe-styles.ts), so at equal specificity they would
-   win the cascade. These overrides are set on :root:root / body descendants
-   to carry one more specificity and take effect. */
-:root:root {
-  --accent: #f5c518;
-  --on-accent: #10151d;
-  --accent-ink: #10151d;
-  --focus-ring: 2px solid #f5c518;
-  --link: #8a6400;
-}
+/* ─── Owner decisions carried forward ──────────────────────────────────────
+   2026-12-15, colour: the accent follows the site icon. The icon is now the
+   deck mark of the approved design (ink + magenta #b4186f), so the accent is
+   magenta again and links as text take the deepened --link above. The light
+   ground stays (2026-12-15: 黑底晃眼 — the site never returns to a dark
+   theme). 2026-12-15, layout: one centred reading column on the home page.
+   ────────────────────────────────────────────────────────────────────────── */
 
 body a {
   color: var(--link);
-}
-
-/* Accent-as-text states on white (the recipe and the chrome painted these
-   with --accent); fills such as .ra-btn-primary, .ra-wave-fill, .mirror-bar
-   and the skip-link background keep the yellow. */
-body .ss-secondary:hover,
-body .ss-secondary:active,
-body .quiet-link:hover,
-body .site-brand:hover,
-body .site-nav a:hover,
-body .site-footer-links a:hover,
-body .site-header-contact:hover,
-body .ra-btn-secondary:hover,
-body .legal-back a,
-body .steps li::marker,
-body .faq-item summary::marker,
-body .ra-drop-icon {
-  color: var(--link);
-}
-
-body .site-header-contact:hover,
-body .ra-btn-secondary:hover {
-  border-color: var(--link);
 }
 
 /* The home page's reading column: one centred measure (the frame's lead). */
@@ -1241,4 +1448,264 @@ body .ra-btn-secondary:hover {
 .home-flow {
   inline-size: min(100%, var(--ss-lead, 880px));
   margin-inline: auto;
+}
+
+/* The frozen h1 rides quietly above the comp's display line: the comp's
+   headline ("Reverse Audio") is approved design copy rendered as display
+   type; the page's <h1> keeps the frozen text in the quieter role. */
+.home .ss-hero-head h1 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-quiet);
+  margin-block-end: 2px;
+}
+.home .ss-hero-head .ra-display {
+  grid-column: feature;
+  order: 1;
+  justify-self: center;
+  margin-block: 0;
+  max-inline-size: 100%;
+  text-align: center;
+  font-family: "Anybody", "Trebuchet MS", system-ui, sans-serif;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+.ra-ad-belowtool {
+  grid-column: feature;
+  order: 2;
+  min-inline-size: 0;
+}
+
+/* On a phone the header folds to one short row: brand + Contact. Every
+   page stays reachable through the footer groups. */
+@media (max-width: 700px) {
+  .site-nav {
+    display: none;
+  }
+}
+
+/* --- guide pages: /backmasking/, /how-to-reverse-audio/ ------------------
+   An entry-article layout: head (title, standfirst, one pair of calls to
+   action) on the frame's feature line, then a sticky rail beside the
+   reading stack. The rail holds the bold-lead definition plus a page index
+   on /backmasking/ and the collapsible quick-steps summary on the guide. */
+
+.guide {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+}
+
+.guide-head {
+  grid-column: feature;
+  margin-block: 28px 8px;
+}
+
+.guide-head h1 {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.guide-lede {
+  font-size: 1.1rem;
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.guide-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.guide-row {
+  grid-column: feature;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--ss-group, 32px);
+  align-items: start;
+  margin-top: 10px;
+}
+
+.guide-rail {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.guide-def,
+.guide-sum {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.guide-def p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.guide-sum summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.guide-sum summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-sum summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-inline-end: 2px solid var(--text-quiet);
+  border-block-end: 2px solid var(--text-quiet);
+  transform: rotate(45deg);
+  transition: transform 140ms ease;
+}
+
+.guide-sum[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.guide-sum > p {
+  margin: 10px 0 0;
+  text-wrap: pretty;
+}
+
+.guide-index h2 {
+  font-size: 0.95rem;
+  margin: 0 0 6px;
+  color: var(--text-quiet);
+}
+
+.guide-index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.guide-index a {
+  color: var(--text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.guide-index a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.guide-index a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.guide-stack {
+  display: grid;
+  gap: 40px;
+  min-width: 0;
+}
+
+.guide-sec h2 {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.guide-sec p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.guide-sec > :last-child {
+  margin-block-end: 0;
+}
+
+.guide-figure {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 18px 12px;
+  margin: 14px 0 0;
+}
+
+.guide-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guide-figure figcaption {
+  margin-block-start: 8px;
+  color: var(--text-quiet);
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+
+.guide-bar {
+  fill: var(--text);
+}
+
+.guide-bar-dim {
+  fill: var(--accent);
+  opacity: 0.62;
+}
+
+.guide-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block-start: 6px;
+}
+
+@media (min-width: 900px) {
+  /* The step walk and the use cards read in the stack's column, not the
+     home page's three-across grid. */
+  .steps.steps--walk {
+    grid-template-columns: 1fr;
+  }
+
+  .use-cards.use-cards--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .guide-row {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-rail {
+    position: static;
+  }
+
+  /* The page index hides on a phone; the definition and the collapsible
+     summary stay above the stack where a thumb reaches them. */
+  .guide-index {
+    display: none;
+  }
 }

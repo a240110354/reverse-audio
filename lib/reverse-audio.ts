@@ -286,6 +286,66 @@ export async function reverseToWav(
   };
 }
 
+/**
+ * Re-encode the finished WAV at a visitor-chosen export rate and channel
+ * count. Decoding through an OfflineAudioContext built at the target rate
+ * resamples in one step; a mono fold-down averages the channels while the
+ * 16-bit WAV is written, so the download stays exactly the audio that was
+ * previewed. Throws ReverseAudioError("encode") if the browser cannot do it,
+ * and the caller keeps the previous file in that case.
+ */
+export async function reencodeWav(
+  wav: Blob,
+  options: { sampleRate: number | null; mono: boolean },
+): Promise<Blob> {
+  const bytes = await wav.arrayBuffer();
+  const probe = parseWavBytes(bytes);
+  const requested = options.sampleRate ?? probe?.sampleRate ?? 44100;
+  const targetRate = Math.max(8000, Math.min(96000, requested));
+  const OfflineCtor: typeof OfflineAudioContext | undefined =
+    typeof OfflineAudioContext !== "undefined"
+      ? OfflineAudioContext
+      : typeof window !== "undefined"
+        ? (window as unknown as { webkitOfflineAudioContext?: typeof OfflineAudioContext }).webkitOfflineAudioContext
+        : undefined;
+  if (!OfflineCtor) throw new ReverseAudioError("encode");
+  const scratch = new OfflineCtor(1, 1, targetRate);
+  let decoded: AudioBuffer;
+  try {
+    // decodeAudioData resamples to the context's rate: this is the resample.
+    decoded = await scratch.decodeAudioData(bytes.slice(0));
+  } catch {
+    throw new ReverseAudioError("encode");
+  }
+  const frames = decoded.length;
+  const source: Float32Array[] = [];
+  for (let c = 0; c < decoded.numberOfChannels; c += 1) source.push(decoded.getChannelData(c));
+  const channels = options.mono ? 1 : decoded.numberOfChannels;
+  const dataBytes = frames * channels * BYTES_PER_SAMPLE;
+  const out = new ArrayBuffer(HEADER_BYTES + dataBytes);
+  const view = new DataView(out);
+  writeWavHeader(view, channels, targetRate, dataBytes);
+  let offset = HEADER_BYTES;
+  const count = source.length;
+  for (let i = 0; i < frames; i += 1) {
+    for (let c = 0; c < channels; c += 1) {
+      let sample: number;
+      if (options.mono && count > 1) {
+        let sum = 0;
+        for (let s = 0; s < count; s += 1) sum += source[s][i];
+        sample = sum / count;
+      } else {
+        sample = source[Math.min(c, count - 1)][i];
+      }
+      if (sample > 1) sample = 1;
+      else if (sample < -1) sample = -1;
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+      offset += BYTES_PER_SAMPLE;
+    }
+  }
+  return new Blob([out], { type: "audio/wav" });
+}
+
 /** "3:44" — the one duration shape the deck shows. */
 export function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";

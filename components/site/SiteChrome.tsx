@@ -26,7 +26,12 @@ export function SiteHeader({ config, currentPath = "/" }: { config: SiteConfig; 
   const t = uiStringsFor(config.language);
   const brandName = config.brandName || config.title || "Reverse Audio";
   const contact = contactLinkOf(config);
-  const navLinks = (config.nav ?? []).filter((link) => link.href !== "/"); // the brand is the home link
+  // The header links: the config's nav (minus the brand link) plus every
+  // nav group's items, so a group added in the Studio lands in the row.
+  const navLinks = [
+    ...(config.nav ?? []).filter((link) => link.href !== "/"),
+    ...((config.navGroups ?? []).flatMap((group) => group.items)),
+  ];
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">{t.skipToContent}</a>

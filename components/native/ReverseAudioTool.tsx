@@ -1,21 +1,23 @@
 "use client";
 
-// The rewind deck — the whole reverse-audio loop in one bounded card:
-// drop a file (or record a clip), watch it reverse with a real progress bar,
-// hear it backwards on a mirrored waveform, download the WAV, start over.
-// All of it runs in this tab; lib/reverse-audio.ts is the engine.
+// The mirrored signal deck — the whole reverse-audio loop in one card:
+// drop a file (or record a clip), watch it reverse with a real progress
+// bar, hear it backwards on the mirrored waveform (original in ink above,
+// the reversed audio in magenta below, the pine playhead between), speed
+// the preview, download the exact WAV, start over with another file.
+// Everything runs in this tab; lib/reverse-audio.ts is the engine.
 //
 // DOM contract (what QA's tool driver reads):
-//   root          data-capability="reverse-audio-tool" data-operation="tool-spec"
-//                 data-state="idle" | "working" | "success" | "error"
-//   file input    data-tool-input="rafile"
-//   primary       .capability-actions button.primary  ("Play reversed")
-//   result        one element carrying data-tool-output, rendered only once
-//                 there is a result — never a placeholder before that
-// Every word comes from lib/ui-strings.ts via the `strings` prop.
+//   root        data-capability="reverse-audio-tool" data-operation="tool-spec"
+//               data-state="idle" | "working" | "success" | "error"
+//   file input  data-tool-input="source"  (the tool spec's input id)
+//   result      ONE element carrying data-tool-output — the right-hand
+//               stage; idle shows the one-line instruction, the result
+//               states render into it
+// Every visitor-facing word comes from lib/ui-strings.ts via `strings`.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { reportTaskComplete, reportTaskError, reportTaskStart, reportExport } from "@/lib/site-measure";
+import { reportExport, reportTaskComplete, reportTaskError, reportTaskStart } from "@/lib/site-measure";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   MAX_INPUT_BYTES,
@@ -23,185 +25,267 @@ import {
   ReverseAudioError,
   baseName,
   formatDuration,
+  reencodeWav,
   reverseToWav,
   type ReverseResult,
 } from "@/lib/reverse-audio";
+import { paintWaveCanvas } from "@/lib/reverse-wave";
 
 type Phase = "idle" | "working" | "success" | "error";
-type Meta = { name: string; sourceFormat: string };
+type RateChoice = "keep" | "48";
+type ChannelChoice = "stereo" | "mono";
+type FileMeta = { name: string; sourceFormat: string };
 
-function sourceFormatOf(name: string, type: string): string {
-  const dot = name.lastIndexOf(".");
-  if (dot > 0 && dot < name.length - 1) return name.slice(dot + 1).toUpperCase();
-  if (type) return type.replace("audio/", "").toUpperCase();
-  return "AUDIO";
+const GLYPH_PLAY = "▶";
+const GLYPH_PAUSE = "❚❚";
+const DROP_ICON_HEIGHTS = [10, 18, 26, 32, 22, 12, 8, 16, 24, 30, 20, 12, 18, 28, 22, 14, 10, 20, 26, 16];
+
+function khzOf(rate: number): string {
+  const k = rate / 1000;
+  return `${Number.isInteger(k) ? String(k) : k.toFixed(1)} kHz`;
 }
 
-const GLYPH_PLAY = (
-  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-    <path d="M4.5 2.7v10.6c0 .6.7 1 1.2.7l8-5.3c.5-.3.5-1 0-1.3l-8-5.3c-.5-.4-1.2 0-1.2.6Z" fill="currentColor" />
-  </svg>
-);
-const GLYPH_PAUSE = (
-  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-    <path d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z" fill="currentColor" />
-  </svg>
-);
+/* The deck's idle illustration: 26 bars of an original waveform (ink),
+   drawn above the pine axis and playhead; the mirror below flips the same
+   heights into the reversed half (magenta), as the comp's standby wavecard
+   does. Pure geometry — no words, no sample media. */
+const STANDBY_HEIGHTS = [
+  34, 58, 22, 66, 38, 54, 26, 62, 30, 50, 22, 58, 34, 46, 26, 62, 30, 50, 26,
+  58, 34, 22, 46, 30, 54, 26,
+];
 
-const DROP_ICON_HEIGHTS = [5, 9, 14, 19, 24, 16, 10, 15, 21, 26, 18, 11, 16, 22, 13, 8, 5, 9, 13, 8, 5];
-
-export default function ReverseAudioTool({ strings: t }: { strings: UiStrings }) {
+export default function ReverseAudioTool({
+  strings: t,
+  recordFirst = false,
+  invert = false,
+}: {
+  strings: UiStrings;
+  /** Challenge flow: the microphone is the main input, the file picker secondary. */
+  recordFirst?: boolean;
+  /** Invert wording: the deck speaks "invert" on the audio-invert page. */
+  invert?: boolean;
+}) {
   const [phase, setPhase] = useState<Phase>("idle");
-  const [stageText, setStageText] = useState("");
   const [progress, setProgress] = useState(0);
-  const [meta, setMeta] = useState<Meta | null>(null);
+  const [meta, setMeta] = useState<FileMeta | null>(null);
+  const [metaDetail, setMetaDetail] = useState("");
   const [result, setResult] = useState<ReverseResult | null>(null);
+  const [audioUrl, setAudioUrl] = useState("");
   const [wavUrl, setWavUrl] = useState("");
+  const [exportDetail, setExportDetail] = useState("");
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportNote, setExportNote] = useState("");
   const [errorTitle, setErrorTitle] = useState("");
   const [errorFix, setErrorFix] = useState("");
   const [playing, setPlaying] = useState(false);
   const [recording, setRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [rateChoice, setRateChoice] = useState<RateChoice>("keep");
+  const [channelChoice, setChannelChoice] = useState<ChannelChoice>("stereo");
 
-  const resultRef = useRef<ReverseResult | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const urlRef = useRef("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const fillRef = useRef<HTMLDivElement | null>(null);
-  const sweepRef = useRef<HTMLDivElement | null>(null);
-  const timeRef = useRef<HTMLSpanElement | null>(null);
-  const positionRef = useRef<HTMLDivElement | null>(null);
+  const waveRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const resultRef = useRef<ReverseResult | null>(null);
+  const audioUrlRef = useRef("");
+  const wavUrlRef = useRef("");
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const scrubbingRef = useRef(false);
-  const processOnStopRef = useRef(true);
-  /** The one input processing has started for. A change event and the
-   *  mount-time heal below can both see the same File object; only the first
-   *  start may run the job. */
-  const startedFileRef = useRef<Blob | null>(null);
+  const startedFileRef = useRef<File | null>(null);
 
-  /** Playback visuals move without re-rendering React: the fill, the sweep
-   *  line, the timecode and the slider's aria values are written straight to
-   *  the nodes, once per frame while playing. */
+  const channelsWord = useCallback(
+    (count: number) => {
+      if (count === 1) return t.chMono;
+      if (count === 2) return t.chStereo;
+      return formatMessage(t.chCount, { n: count });
+    },
+    [t],
+  );
+
+  const currentFraction = useCallback(() => {
+    const audio = audioRef.current;
+    const res = resultRef.current;
+    if (!audio || !res) return 0;
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
+    return duration > 0 ? Math.min(1, Math.max(0, audio.currentTime / duration)) : 0;
+  }, []);
+
+  const paintWave = useCallback(
+    (fraction: number, reveal: number) => {
+      const canvas = canvasRef.current;
+      const res = resultRef.current;
+      if (canvas && res) paintWaveCanvas(canvas, res, fraction, reveal);
+    },
+    [],
+  );
+
+  // Seek, paint and keep the slider's aria state in one place.
   const paintPlayback = useCallback(() => {
     const audio = audioRef.current;
     const res = resultRef.current;
     if (!audio || !res) return;
+    paintWave(currentFraction(), 1);
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
-    const fraction = duration > 0 ? Math.min(1, Math.max(0, audio.currentTime / duration)) : 0;
-    const pct = `${(fraction * 100).toFixed(3)}%`;
-    if (fillRef.current) fillRef.current.style.width = pct;
-    if (sweepRef.current) sweepRef.current.style.left = pct;
-    const position = formatDuration(audio.currentTime);
-    const total = formatDuration(duration);
-    if (timeRef.current) timeRef.current.textContent = `${position} / ${total}`;
-    const box = positionRef.current;
+    const box = waveRef.current;
     if (box) {
       box.setAttribute("aria-valuemax", String(Math.round(duration)));
       box.setAttribute("aria-valuenow", String(Math.round(audio.currentTime)));
-      box.setAttribute("aria-valuetext", formatMessage(t.timeAria, { position, duration: total }));
+      box.setAttribute(
+        "aria-valuetext",
+        formatMessage(t.timeAria, {
+          position: formatDuration(audio.currentTime),
+          duration: formatDuration(duration),
+        }),
+      );
     }
-  }, [t.timeAria]);
+  }, [currentFraction, paintWave, t.timeAria]);
 
   useEffect(() => {
-    if (!playing) return;
-    const tick = () => {
+    if (phase !== "success") return;
+    const step = () => {
       paintPlayback();
-      rafRef.current = requestAnimationFrame(tick);
+      rafRef.current = requestAnimationFrame(step);
     };
-    rafRef.current = requestAnimationFrame(tick);
+    rafRef.current = requestAnimationFrame(step);
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
     };
-  }, [playing, paintPlayback]);
+  }, [phase, playing, paintPlayback]);
+
+  // The result's arrival: the bars reveal in over half a second; with
+  // reduced motion the final frame paints at once.
+  useEffect(() => {
+    if (phase !== "success" || !result) return;
+    paintWave(currentFraction(), 1);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const time = Math.min(1, (now - start) / 520);
+      paintWave(currentFraction(), 0.25 + 0.75 * time);
+      if (time < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [phase, result, paintWave, currentFraction]);
+
+  useEffect(() => {
+    if (phase !== "success") return;
+    const onResize = () => paintWave(currentFraction(), 1);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [phase, paintWave, currentFraction]);
+
+  // The preview speed applies to the playing audio at once.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) audio.playbackRate = speed;
+  }, [speed, result]);
 
   useEffect(
     () => () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       if (timerRef.current !== null) window.clearInterval(timerRef.current);
-      recorderRef.current = null;
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => track.stop());
-        streamRef.current = null;
-      }
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+      if (wavUrlRef.current) URL.revokeObjectURL(wavUrlRef.current);
     },
     [],
   );
 
-  const stopRecording = useCallback((processClip: boolean) => {
-    processOnStopRef.current = processClip;
-    if (timerRef.current !== null) {
-      window.clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-    const recorder = recorderRef.current;
-    if (recorder && recorder.state !== "inactive") recorder.stop();
-    recorderRef.current = null;
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
-    setRecording(false);
-    setRecordSeconds(0);
-  }, []);
-
-  const processFile = useCallback(
-    async (file: Blob, name: string, type: string) => {
-      if (startedFileRef.current === file) return;
-      startedFileRef.current = file;
-      stopRecording(false);
-      setErrorTitle("");
-      setErrorFix("");
-      if (file.size > MAX_INPUT_BYTES) {
-        setErrorTitle("");
-        setErrorFix(formatMessage(t.errorTooLarge, { limit: MAX_INPUT_LABEL }));
-        setPhase("error");
+  const applyExport = useCallback(
+    async (res: ReverseResult, rate: RateChoice, chans: ChannelChoice) => {
+      const want48 = rate === "48";
+      const wantMono = chans === "mono";
+      const plain = `${khzOf(res.sampleRate)} · ${channelsWord(res.channels)}`;
+      if (!want48 && !(wantMono && res.channels > 1)) {
+        if (wavUrlRef.current && wavUrlRef.current !== audioUrlRef.current) URL.revokeObjectURL(wavUrlRef.current);
+        wavUrlRef.current = audioUrlRef.current;
+        setWavUrl(audioUrlRef.current);
+        setExportDetail(plain);
+        setExportNote("");
         return;
       }
-      setMeta({ name, sourceFormat: sourceFormatOf(name, type) });
-      setPhase("working");
-      setProgress(0.04);
-      setStageText(formatMessage(t.stageDecode, { name }));
-      reportTaskStart();
+      setExportBusy(true);
+      setExportNote(t.reencoding);
       try {
-        const res = await reverseToWav(file, ({ stage, fraction }) => {
-          setProgress(fraction);
-          if (stage === "decode") setStageText(formatMessage(t.stageDecode, { name }));
-          else if (stage === "reverse") setStageText(t.stageReverse);
-          else setStageText(t.stageEncode);
-        });
-        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-        const url = URL.createObjectURL(res.wav);
-        urlRef.current = url;
+        const wav = await reencodeWav(res.wav, { sampleRate: want48 ? 48000 : null, mono: wantMono });
+        const detail = `${want48 ? "48 kHz" : khzOf(res.sampleRate)} · ${wantMono ? channelsWord(1) : channelsWord(res.channels)}`;
+        if (wavUrlRef.current && wavUrlRef.current !== audioUrlRef.current) URL.revokeObjectURL(wavUrlRef.current);
+        const url = URL.createObjectURL(wav);
+        wavUrlRef.current = url;
+        setWavUrl(url);
+        setExportDetail(detail);
+        setExportNote(formatMessage(t.exportUpdated, { detail }));
+      } catch {
+        setExportNote(t.exportFailed);
+      } finally {
+        setExportBusy(false);
+      }
+    },
+    [channelsWord, t],
+  );
+
+  const processFile = useCallback(
+    async (file: File, sourceFormat: string) => {
+      if (startedFileRef.current === file) return;
+      startedFileRef.current = file;
+      reportTaskStart();
+      setPlaying(false);
+      setResult(null);
+      setExportNote("");
+      setExportBusy(false);
+      setErrorTitle("");
+      setErrorFix("");
+      setMeta({ name: baseName(file.name), sourceFormat });
+      setMetaDetail("");
+      setProgress(0);
+      setPhase("working");
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+      }
+      try {
+        if (file.size > MAX_INPUT_BYTES) {
+          setErrorTitle("");
+          setErrorFix(formatMessage(t.errorTooLarge, { limit: MAX_INPUT_LABEL }));
+          setPhase("error");
+          reportTaskError();
+          return;
+        }
+        const res = await reverseToWav(file, (p) => setProgress(Math.round(p.fraction * 100)));
         resultRef.current = res;
         setResult(res);
+        if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+        const url = URL.createObjectURL(res.wav);
+        audioUrlRef.current = url;
+        setAudioUrl(url);
+        if (wavUrlRef.current && wavUrlRef.current !== audioUrlRef.current) URL.revokeObjectURL(wavUrlRef.current);
+        wavUrlRef.current = url;
         setWavUrl(url);
-        const audio = audioRef.current;
-        if (audio) {
-          audio.src = url;
-          audio.load();
-        }
-        setStageText("");
+        setExportDetail(`${khzOf(res.sampleRate)} · ${channelsWord(res.channels)}`);
+        setMetaDetail(`${formatDuration(res.duration)} · ${channelsWord(res.channels)} · ${khzOf(res.sampleRate)}`);
+        setProgress(100);
         setPhase("success");
         reportTaskComplete();
-        requestAnimationFrame(() => paintPlayback());
-      } catch (error) {
-        if (urlRef.current) {
-          URL.revokeObjectURL(urlRef.current);
-          urlRef.current = "";
-        }
+        void applyExport(res, rateChoice, channelChoice);
+      } catch (caught) {
         resultRef.current = null;
         setResult(null);
-        setWavUrl("");
-        if (error instanceof ReverseAudioError && error.kind === "decode") {
+        setMeta(null);
+        if (caught instanceof ReverseAudioError && caught.kind === "decode") {
           setErrorTitle(t.errorDecodeTitle);
           setErrorFix(t.errorDecodeFix);
-        } else if (error instanceof ReverseAudioError && error.kind === "too_large") {
+        } else if (caught instanceof ReverseAudioError && caught.kind === "too_large") {
           setErrorTitle("");
           setErrorFix(formatMessage(t.errorTooLarge, { limit: MAX_INPUT_LABEL }));
         } else {
@@ -212,367 +296,506 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
         reportTaskError();
       }
     },
-    [stopRecording, t],
+    [applyExport, channelsWord, rateChoice, channelChoice, t],
   );
 
-  /** A file that lands in the input before React attaches its change listener
-   *  (a visitor picking while the page is still hydrating, a driver binding
-   *  files right after load) fires an event nobody hears, and the file then
-   *  sits in the DOM input unprocessed. On mount, adopt whatever is already
-   *  waiting there; the startedFileRef guard keeps it single-shot. */
+  // A file picked before hydration is adopted once the engine is mounted.
   useEffect(() => {
-    const el = fileInputRef.current;
-    const file = el?.files?.[0];
-    if (file) void processFile(file, file.name, file.type);
+    const input = fileInputRef.current;
+    if (!input?.files?.length) return;
+    const file = input.files[0];
+    if (file.size === 0) return;
+    if (startedFileRef.current === file) return;
+    void processFile(file, sourceFormatOf(file.name));
   }, [processFile]);
 
-  const reset = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-    }
-    if (urlRef.current) {
-      URL.revokeObjectURL(urlRef.current);
-      urlRef.current = "";
-    }
-    resultRef.current = null;
-    setResult(null);
-    setWavUrl("");
-    setMeta(null);
-    setPlaying(false);
-    setErrorTitle("");
-    setErrorFix("");
-    setProgress(0);
-    setStageText("");
-    if (fileInputRef.current) fileInputRef.current.value = "";
-    startedFileRef.current = null;
-    setPhase("idle");
-  }, []);
-
   const startRecording = useCallback(async () => {
-    setErrorTitle("");
-    setErrorFix("");
-    if (!navigator.mediaDevices?.getUserMedia || typeof window.MediaRecorder === "undefined") {
+    const mic = navigator.mediaDevices?.getUserMedia;
+    if (!mic) {
+      setPhase("error");
       setErrorTitle(t.errorMicTitle);
       setErrorFix(t.errorMicUnsupported);
-      setPhase("error");
+      reportTaskError();
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      reportTaskStart();
+      const stream = await mic.call(navigator.mediaDevices, { audio: true });
       streamRef.current = stream;
-      const mimeType = MediaRecorder.isTypeSupported("audio/webm")
-        ? "audio/webm"
-        : MediaRecorder.isTypeSupported("audio/mp4")
-          ? "audio/mp4"
-          : "";
-      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
       chunksRef.current = [];
-      processOnStopRef.current = true;
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunksRef.current.push(event.data);
-      };
-      recorder.onstop = () => {
-        const type = recorder.mimeType || mimeType || "audio/webm";
-        const clip = new Blob(chunksRef.current, { type });
-        chunksRef.current = [];
-        if (processOnStopRef.current) void processFile(clip, "microphone-clip", type);
-      };
-      recorder.start();
+      const recorder = new MediaRecorder(stream);
       recorderRef.current = recorder;
-      setRecordSeconds(0);
+      recorder.addEventListener("dataavailable", (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      });
+      recorder.addEventListener("stop", () => {
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        if (timerRef.current !== null) {
+          window.clearInterval(timerRef.current);
+          timerRef.current = null;
+        }
+        setRecording(false);
+        if (blob.size === 0) {
+          setPhase("error");
+          setErrorTitle(t.errorMicTitle);
+          setErrorFix(t.errorMicUnsupported);
+          reportTaskError();
+          return;
+        }
+        const clip = new File([blob], "microphone-clip", { type: blob.type });
+        startedFileRef.current = null;
+        void processFile(clip, "microphone clip");
+      });
+      recorder.start();
       setRecording(true);
+      setRecordSeconds(0);
       timerRef.current = window.setInterval(() => setRecordSeconds((s) => s + 1), 1000);
     } catch {
+      setPhase("error");
       setErrorTitle(t.errorMicTitle);
       setErrorFix(t.errorMicDenied);
-      setPhase("error");
+      reportTaskError();
     }
   }, [processFile, t]);
 
+  const stopRecording = useCallback(() => {
+    if (recorderRef.current && recorderRef.current.state !== "inactive") recorderRef.current.stop();
+  }, []);
+
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || !resultRef.current) return;
-    if (audio.paused) void audio.play().catch(() => {});
-    else audio.pause();
-  }, []);
-
-  // A seek stops a hair short of the end: landing exactly on the duration
-  // makes the looping <audio> wrap back to 0 (Chrome does it even while
-  // paused), so a visitor pressing toward the end would silently restart.
-  const clampSeek = useCallback((time: number) => {
-    const audio = audioRef.current;
-    const res = resultRef.current;
-    if (!audio || !res) return time;
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
-    return Math.max(0, Math.min(duration - 0.05, time));
-  }, []);
-
-  const seekFromClientX = useCallback(
-    (clientX: number, box: HTMLDivElement) => {
-      const audio = audioRef.current;
-      const res = resultRef.current;
-      if (!audio || !res) return;
-      const rect = box.getBoundingClientRect();
-      const fraction = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
-      audio.currentTime = clampSeek(fraction * duration);
-      paintPlayback();
-    },
-    [clampSeek, paintPlayback],
-  );
-
-  const onWavePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!resultRef.current || !audioRef.current) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    scrubbingRef.current = true;
-    seekFromClientX(event.clientX, event.currentTarget);
-  };
-  const onWavePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (scrubbingRef.current) seekFromClientX(event.clientX, event.currentTarget);
-  };
-  const onWavePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
-    scrubbingRef.current = false;
-    try {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    } catch {
-      // pointer already released
+    if (!audio || !audioUrl) return;
+    if (audio.paused) {
+      void audio.play().catch(() => setPlaying(false));
+    } else {
+      audio.pause();
     }
-  };
-  const onWaveKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  }, [audioUrl]);
+
+  const clampSeek = useCallback(() => {
     const audio = audioRef.current;
     const res = resultRef.current;
     if (!audio || !res) return;
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      const step = event.key === "ArrowRight" ? 5 : -5;
-      audio.currentTime = clampSeek(audio.currentTime + step);
-      paintPlayback();
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      audio.currentTime = 0;
-      paintPlayback();
-    } else if (event.key === "End") {
-      event.preventDefault();
-      audio.currentTime = clampSeek(duration);
-      paintPlayback();
-    }
-  };
+    audio.currentTime = Math.min(duration - 0.03, Math.max(0, audio.currentTime));
+    paintPlayback();
+  }, [paintPlayback]);
 
-  const downloadName = meta ? `${baseName(meta.name)}-reversed.wav` : "reversed.wav";
-  const deckState = phase === "working" ? "working" : phase;
+  const seekFromClientX = useCallback(
+    (clientX: number) => {
+      const audio = audioRef.current;
+      const box = waveRef.current;
+      const res = resultRef.current;
+      if (!audio || !box || !res) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const fraction = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : res.duration;
+      audio.currentTime = fraction * duration;
+      paintPlayback();
+    },
+    [paintPlayback],
+  );
+
+  const onWavePointerDown = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      scrubbingRef.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      seekFromClientX(event.clientX);
+    },
+    [seekFromClientX],
+  );
+
+  const onWavePointerMove = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (scrubbingRef.current) seekFromClientX(event.clientX);
+    },
+    [seekFromClientX],
+  );
+
+  const onWavePointerEnd = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+      if (scrubbingRef.current) {
+        scrubbingRef.current = false;
+        clampSeek();
+      }
+    },
+    [clampSeek],
+  );
+
+  const onWaveKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>) => {
+      const audio = audioRef.current;
+      const res = resultRef.current;
+      if (!audio || !res) return;
+      const jump = event.key === "ArrowRight" || event.key === "ArrowLeft" ? (event.key === "ArrowRight" ? 5 : -5) : 0;
+      if (jump !== 0) {
+        event.preventDefault();
+        audio.currentTime += jump;
+        clampSeek();
+        return;
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        audio.currentTime = 0;
+        clampSeek();
+        return;
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        audio.currentTime = res.duration - 0.05;
+        clampSeek();
+      }
+    },
+    [clampSeek],
+  );
+
+  const statusText = recording
+    ? t.statusRecording
+    : phase === "idle"
+      ? t.statusIdle
+      : phase === "working"
+        ? formatMessage(invert ? t.invertStatusWorking : t.statusWorking, { name: meta?.name ?? "" })
+        : phase === "error"
+          ? errorFix || t.errorGenericFix
+          : playing
+            ? formatMessage(t.statusPlaying, { name: meta?.name ?? "" })
+            : formatMessage(invert ? t.invertStatusPaused : t.statusPaused, { name: meta?.name ?? "" });
+
+  const primaryLabel =
+    phase === "working"
+      ? invert
+        ? t.invertPrimaryWorking
+        : t.primaryWorking
+      : phase === "error"
+        ? t.chooseAnother
+        : invert
+          ? t.invertClosingCta
+          : t.closingCta;
+  const openPicker = useCallback(() => fileInputRef.current?.click(), []);
 
   return (
     <section
       id="reverse-audio"
-      className="ra-tool"
+      className="ss-tool ra-tool"
       data-capability="reverse-audio-tool"
       data-operation="tool-spec"
-      data-state={deckState}
+      data-state={phase}
+      data-playing={playing ? "true" : "false"}
       aria-label={t.toolRegionLabel}
     >
-      <div className="ra-deck">
-        {(phase === "idle" || phase === "error") && (
-          <div
-            className={`ra-dropzone${dragOver ? " is-drag" : ""}${recording ? " is-recording" : ""}`}
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDragOver(true);
-            }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={(event) => {
-              event.preventDefault();
-              setDragOver(false);
-              const file = event.dataTransfer.files?.[0];
-              if (file) void processFile(file, file.name, file.type);
-            }}
-          >
-            {recording ? (
-              <div className="ra-recording">
-                <span className="ra-rec-dot" aria-hidden="true" />
-                <p className="ra-rec-title">{t.recordingLabel}</p>
-                <p className="ra-rec-time">{formatDuration(recordSeconds)}</p>
-                <button type="button" className="ra-btn ra-btn-secondary" onClick={() => stopRecording(true)}>
-                  {t.recordStop}
-                </button>
-              </div>
-            ) : (
-              <>
-                <svg className="ra-drop-icon" viewBox="0 0 88 36" aria-hidden="true" focusable="false">
-                  {DROP_ICON_HEIGHTS.map((height, index) => (
-                    <rect key={index} x={2 + index * 4.4} y={18 - height / 2} width={2.6} height={height} rx={1.3} />
-                  ))}
-                </svg>
-                <p className="ra-drop-title">{t.dropTitle}</p>
-                <div className="ra-drop-actions">
-                  <button
-                    type="button"
-                    className="ra-btn ra-btn-secondary ra-choose"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <span>{t.chooseFile}</span>
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    className="ra-file-input"
-                    type="file"
-                    accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
-                    data-tool-input="rafile"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      if (file) void processFile(file, file.name, file.type);
-                    }}
-                  />
-                  <span className="ra-drop-or" aria-hidden="true">
-                    {t.dropHint}
-                  </span>
-                  <button type="button" className="ra-btn ra-btn-secondary" onClick={() => void startRecording()}>
-                    {t.record}
+      <div className="ss-tool-body" data-split="">
+        <div className="ss-tool-part ra-input-col">
+          {(phase === "idle" || phase === "error") && (
+            <div
+              className={`ss-drop ra-drop${dragOver ? " is-dragover" : ""}${phase === "error" ? " is-error" : ""}`}
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDragOver(false);
+                const file = event.dataTransfer.files?.[0];
+                if (file) void processFile(file, sourceFormatOf(file.name));
+              }}
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("button, a, input, label, summary")) return;
+                openPicker();
+              }}
+            >
+              {recording ? (
+                <div className="ra-recording">
+                  <span className="ra-rec-dot" aria-hidden="true" />
+                  <p className="ra-rec-title">{t.recordingLabel}</p>
+                  <p className="ra-rec-time">{formatDuration(recordSeconds)}</p>
+                  <button type="button" className="ss-primary" onClick={stopRecording}>
+                    {t.recordStop}
                   </button>
                 </div>
-                <p className="ra-drop-formats">{t.formatsLine}</p>
-                <p className="ra-drop-note">{t.privacyLine}</p>
-              </>
-            )}
-          </div>
-        )}
+              ) : (
+                <>
+                  <svg className="ra-drop-icon" viewBox="0 0 88 36" aria-hidden="true" focusable="false">
+                    {DROP_ICON_HEIGHTS.map((h, i) => (
+                      <rect key={i} x={2 + i * 4.4} y={18 - h / 2} width={2.6} height={h} rx={1.3} />
+                    ))}
+                  </svg>
+                  <p className="ra-drop-hint">
+                    {invert ? t.invertDropTitle : recordFirst ? t.recordDropTitle : t.dropTitle}
+                    <br />
+                    {t.dropHint}
+                  </p>
+                  <div className={`ra-row-btns${recordFirst ? " is-record-first" : ""}`}>
+                    {recordFirst ? (
+                      <button
+                        type="button"
+                        className="ss-primary ra-drop-record"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          void startRecording();
+                        }}
+                      >
+                        {t.record}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ss-secondary"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openPicker();
+                        }}
+                      >
+                        {t.chooseFile}
+                      </button>
+                    )}
+                    {recordFirst ? (
+                      <button
+                        type="button"
+                        className="ss-secondary"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openPicker();
+                        }}
+                      >
+                        {t.chooseFile}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ss-secondary"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          void startRecording();
+                        }}
+                      >
+                        {t.record}
+                      </button>
+                    )}
+                  </div>
+                  <p className="ra-privacy">{t.privacyLine}</p>
+                </>
+              )}
+              <input
+                ref={fileInputRef}
+                className="ra-file-input"
+                type="file"
+                accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.webm,.opus"
+                data-tool-input="source"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void processFile(file, sourceFormatOf(file.name));
+                }}
+                onClick={(event) => event.stopPropagation()}
+              />
+            </div>
+          )}
+          {phase === "error" && errorFix ? (
+            <div className="ra-errorbox" role="alert">
+              {errorTitle ? <strong className="ra-error-title">{errorTitle}</strong> : null}
+              <p className="ra-error-fix">{errorFix}</p>
+            </div>
+          ) : null}
+          {meta && (phase === "working" || phase === "success") ? (
+            <div className="ra-filechip">
+              <b>{meta.name}</b>
+              <span className="ra-chip-meta">{phase === "success" ? metaDetail : meta.sourceFormat}</span>
+            </div>
+          ) : null}
+          {phase === "idle" && !recording ? <p className="ra-fmt">{t.formatsLine}</p> : null}
+          {phase !== "idle" ? (
+            <div className="ra-cta">
+              <button
+                type="button"
+                className="ss-primary"
+                aria-busy={phase === "working" ? "true" : undefined}
+                aria-disabled={phase === "working" ? "true" : undefined}
+                onClick={() => {
+                  if (phase !== "working") openPicker();
+                }}
+              >
+                {primaryLabel}
+              </button>
+            </div>
+          ) : null}
+        </div>
 
-        {phase === "working" && (
-          <div className="ra-working">
-            <p className="ra-stage" aria-live="polite">
-              {stageText}
-            </p>
+        <div className="ss-tool-part ra-stage" data-tool-output aria-live="polite">
+          <p className="ra-statusline" data-status>
+            {statusText}
+          </p>
+          {phase !== "success" ? (
+            <figure className="ra-standby" role="img" aria-label={t.standbyWaveLabel}>
+              <svg viewBox="0 0 640 190" aria-hidden="true" focusable="false">
+                <g fill="#1b2830">
+                  {STANDBY_HEIGHTS.map((h, i) => (
+                    <rect key={`o${i}`} x={30 + i * 22} y={59 - h / 2} width="8" height={h} rx="4" />
+                  ))}
+                </g>
+                <rect x="20" y="93" width="600" height="2.5" rx="1.25" fill="#295b54" />
+                <path
+                  d="M96 78 l14 16 -14 16"
+                  fill="none"
+                  stroke="#295b54"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <g fill="#b4186f">
+                  {STANDBY_HEIGHTS.map((h, i) => (
+                    <rect key={`m${i}`} x={610 - (30 + i * 22)} y={133 - h / 2} width="8" height={h} rx="4" />
+                  ))}
+                </g>
+              </svg>
+            </figure>
+          ) : null}
+          {phase === "working" ? (
             <div
               className="ra-progress"
               role="progressbar"
-              aria-label={t.progressLabel}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={Math.round(progress * 100)}
+              aria-valuenow={progress}
+              aria-label={invert ? t.invertProgressLabel : t.progressLabel}
             >
-              <div className="ra-progress-fill" style={{ width: `${Math.max(3, Math.round(progress * 100))}%` }} />
+              <div className="ra-progress-fill" style={{ width: `${progress}%` }} />
             </div>
-          </div>
-        )}
-
-        {phase === "error" && (
-          <div className="ra-errorbox" role="alert">
-            {errorTitle ? <strong className="ra-error-title">{errorTitle}</strong> : null}
-            <p className="ra-error-fix">{errorFix}</p>
-          </div>
-        )}
-
-        {phase !== "success" && (
-          <div className="ra-standby">
-            <button
-              type="button"
-              className="ra-btn ra-btn-primary primary"
-              aria-disabled="true"
-              aria-busy={phase === "working" ? "true" : undefined}
-              onClick={() => {
-                if (fileInputRef.current) fileInputRef.current.click();
-              }}
-            >
-              {phase === "working" ? t.primaryWorking : t.primaryIdle}
-            </button>
-          </div>
-        )}
-
-        {phase === "success" && result && (
-          <div className="ra-player" data-tool-output>
-            <div className="ra-player-head">
-              <h3 className="ra-result-title">{t.resultLabel}</h3>
-              <dl className="ra-meta">
-                <div className="ra-meta-item">
-                  <dt>{t.fileNameLabel}</dt>
-                  <dd className="ra-meta-file">{meta?.name}</dd>
-                </div>
-                <div className="ra-meta-item">
-                  <dt>{t.durationLabel}</dt>
-                  <dd>{formatDuration(result.duration)}</dd>
-                </div>
-                <div className="ra-meta-item">
-                  <dt>{t.formatLabel}</dt>
-                  <dd>{formatMessage(t.formatValue, { source: meta?.sourceFormat ?? "AUDIO" })}</dd>
-                </div>
-              </dl>
-            </div>
-            <div
-              ref={positionRef}
-              className="ra-wave"
-              role="slider"
-              tabIndex={0}
-              aria-label={t.seekLabel}
-              aria-valuemin={0}
-              aria-valuemax={Math.round(result.duration)}
-              aria-valuenow={0}
-              aria-valuetext={formatMessage(t.timeAria, { position: "0:00", duration: formatDuration(result.duration) })}
-              onPointerDown={onWavePointerDown}
-              onPointerMove={onWavePointerMove}
-              onPointerUp={onWavePointerEnd}
-              onPointerCancel={onWavePointerEnd}
-              onKeyDown={onWaveKeyDown}
-            >
-              <svg className="ra-wave-svg" viewBox="0 0 384 96" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <line className="ra-wave-axis" x1={1} y1={48} x2={383} y2={48} />
-                {result.peaks.map((peak, index) => {
-                  const height = Math.max(2.4, peak * 88);
-                  return <rect key={index} x={index * 3 + 0.5} y={48 - height / 2} width={2} height={height} rx={1} />;
-                })}
-              </svg>
-              <div ref={fillRef} className="ra-wave-fill" aria-hidden="true" style={{ width: "0%" }} />
-              <div ref={sweepRef} className="ra-wave-sweep" aria-hidden="true" style={{ left: "0%" }} />
-            </div>
-            <div className="ra-transport">
-              <span ref={timeRef} className="ra-time">
-                0:00 / {formatDuration(result.duration)}
-              </span>
-              <div className="capability-actions ra-actions">
-                <button
-                  type="button"
-                  className="ra-btn ra-btn-primary primary"
-                  data-jtbd-action="preview-result"
-                  aria-label={playing ? t.pauseReversed : t.playReversed}
-                  title={playing ? t.playToggleTitle : undefined}
-                  onClick={togglePlay}
+          ) : null}
+          {phase === "success" && result ? (
+            <>
+              <div className="ra-wavecard">
+                <div
+                  ref={waveRef}
+                  className="ra-wave"
+                  role="slider"
+                  tabIndex={0}
+                  aria-label={t.seekLabel}
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(result.duration)}
+                  aria-valuenow={0}
+                  aria-valuetext={formatMessage(t.timeAria, {
+                    position: formatDuration(0),
+                    duration: formatDuration(result.duration),
+                  })}
+                  onPointerDown={onWavePointerDown}
+                  onPointerMove={onWavePointerMove}
+                  onPointerUp={onWavePointerEnd}
+                  onPointerCancel={onWavePointerEnd}
+                  onKeyDown={onWaveKeyDown}
                 >
-                  <span className="ra-btn-glyph" aria-hidden="true">
-                    {playing ? GLYPH_PAUSE : GLYPH_PLAY}
-                  </span>
-                  <span>{playing ? t.pauseReversed : t.playReversed}</span>
-                </button>
-                <a
-                  className="ra-btn ra-btn-secondary"
-                  href={wavUrl}
-                  download={downloadName}
-                  onClick={() => reportExport({ format: "wav" })}
-                >
-                  {t.downloadWav}
-                </a>
-                <button type="button" className="ra-btn-text" onClick={reset}>
-                  {t.resetLabel}
-                </button>
+                  <canvas ref={canvasRef} className="ra-wave-canvas" role="img" aria-label={t.waveLabel} />
+                </div>
+                <div className="ra-wave-controls">
+                  <button
+                    type="button"
+                    className="ra-playtoggle"
+                    aria-label={playing ? t.pauseLabel : t.playLabel}
+                    onClick={togglePlay}
+                  >
+                    <span aria-hidden="true">{playing ? GLYPH_PAUSE : GLYPH_PLAY}</span>
+                  </button>
+                  <label className="ra-speed">
+                    <span>{t.speedLabel}</span>
+                    <input
+                      type="range"
+                      min={0.25}
+                      max={2}
+                      step={0.05}
+                      value={speed}
+                      onChange={(event) => setSpeed(Number(event.target.value))}
+                      aria-valuetext={formatMessage(t.speedValue, { value: speed.toFixed(2) })}
+                    />
+                    <output>{formatMessage(t.speedValue, { value: speed.toFixed(2) })}</output>
+                  </label>
+                  <a
+                    className="ss-primary ra-dl"
+                    href={wavUrl || undefined}
+                    download={`${meta?.name ?? (invert ? "inverted-audio" : "reversed-audio")}.wav`}
+                    onClick={() => reportExport({ format: "wav" })}
+                  >
+                    {t.downloadWav}
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
-
-        <audio
-          ref={audioRef}
-          className="ra-audio"
-          preload="auto"
-          src={wavUrl || undefined}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => {
-            setPlaying(false);
-            paintPlayback();
-          }}
-        />
+              <details className="ra-more">
+                <summary>{t.moreOptions}</summary>
+                <div className="ra-more-grid">
+                  <label>
+                    <span>{t.exportRateLabel}</span>
+                    <span className="ra-select-wrap">
+                      <select
+                        className="ra-select"
+                        value={rateChoice}
+                        disabled={exportBusy}
+                        onChange={(event) => {
+                          const v = event.target.value as RateChoice;
+                          setRateChoice(v);
+                          if (resultRef.current) void applyExport(resultRef.current, v, channelChoice);
+                        }}
+                      >
+                        <option value="keep">{t.exportRateKeep}</option>
+                        <option value="48">{t.exportRate48}</option>
+                      </select>
+                    </span>
+                  </label>
+                  <label>
+                    <span>{t.channelsLabel}</span>
+                    <span className="ra-select-wrap">
+                      <select
+                        className="ra-select"
+                        value={channelChoice}
+                        disabled={exportBusy}
+                        onChange={(event) => {
+                          const v = event.target.value as ChannelChoice;
+                          setChannelChoice(v);
+                          if (resultRef.current) void applyExport(resultRef.current, rateChoice, v);
+                        }}
+                      >
+                        <option value="stereo">{t.channelsStereo}</option>
+                        <option value="mono">{t.channelsMono}</option>
+                      </select>
+                    </span>
+                  </label>
+                </div>
+                <p className="ra-more-hint">
+                  {t.exportHint} {exportDetail ? `· ${exportDetail}` : ""}
+                </p>
+                {exportNote ? (
+                  <p className="ra-more-note" role="status">
+                    {exportNote}
+                  </p>
+                ) : null}
+              </details>
+            </>
+          ) : null}
+        </div>
       </div>
+      <audio
+        ref={audioRef}
+        className="ra-audio"
+        preload="auto"
+        src={audioUrl || undefined}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          paintPlayback();
+        }}
+      />
     </section>
   );
+}
+
+function sourceFormatOf(name: string): string {
+  const dot = name.lastIndexOf(".");
+  if (dot < 0) return "audio";
+  const ext = name.slice(dot + 1).toUpperCase();
+  return ext.length <= 5 ? `${ext} file` : "audio";
 }

@@ -1,30 +1,25 @@
 {
-  "title": "Cookie Policy | Reverse Audio",
-  "description": "Reverse Audio sets no tracking or advertising cookies. This page explains the cookies the site may use and how to control cookies in your browser.",
+  "title": "Cookie Policy — Reverse Audio",
+  "description": "Cookie Policy for Reverse Audio: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page explains which cookies Reverse Audio uses and what you can control in your browser.",
+  "heroText": "This page states the cookie policy for Reverse Audio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-use",
-      "title": "Cookies on this site",
-      "body": "Reverse Audio sets no advertising or cross-site tracking cookies. The tool itself needs no cookie to work: your audio is processed on your device, and nothing about your session is recorded."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "if-cookies-ever-appear",
-      "title": "If anything changes",
-      "body": "If the site ever introduces a cookie that is needed for a feature — for example to remember a preference — this page will say so, name it, and explain how to refuse it before it is set."
-    },
-    {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Every major browser lets you block or delete cookies in its settings. Blocking cookies on this site costs you nothing: every feature of the tool works without them."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://reverseaudio.xyz/cookies/"
+    "dateModified": "2026-12-26"
   }
 }

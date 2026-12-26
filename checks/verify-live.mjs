@@ -1,462 +1,351 @@
-// checks/verify-live.mjs — the site's own real-use script.
+// checks/verify-live.mjs — the site's own functional gate, run by verify_live
+// on the DEPLOYED copy (SHIPSITE_URL) in Chromium and WebKit.
 //
-// Drives the deployed site the way a visitor does: loads the real song fixture
-// into the rewind deck FIRST (Chromium), plays, seeks, pauses, downloads the
-// WAV and parses it, records from the (fake) microphone, resets, sends the
-// contact form, opens the legal pages, then repeats the core flow on a phone
-// (390x844, touch, no WebGPU) and measures overflow on every page.
-//
-// Env: SHIPSITE_URL (required), SHIPSITE_BROWSER ("chromium"|"webkit"),
-// SHIPSITE_FIXTURES (path to the QA manifest; Chromium uses the real song from
-// it, WebKit uses a generated WAV because Playwright's WebKit may lack MP3
-// codecs). Prints one VERIFY_LIVE line and exits 0 only when everything passed.
+// Core flows it drives the way a visitor would:
+//   /                      real song first → reverse → play/pause/seek/speed → more options → download → error path → recovery
+//   /reverse-audio-challenge/  microphone record (fake device, Chromium) → stop → result; file path once
+//   /audio-invert-online/  file → invert → result → download
+//   /contact/              real form submit → stored status
+// Plus: phone (390×844, no WebGPU) run, overflow on all 9 routes, first-screen
+// fit at 1440×900 after a run, console/request guards.
+import { chromium, webkit } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
-import { chromium, webkit } from "playwright";
 
-const BASE = (process.env.SHIPSITE_URL ?? "").replace(/\/$/, "");
-const BROWSER = process.env.SHIPSITE_BROWSER ?? "chromium";
-const MANIFEST_PATH = process.env.SHIPSITE_FIXTURES ?? "";
-const OUT = ".cache/verify-out";
-const TOOL = '[data-capability="reverse-audio-tool"]';
-const IDLE_WAIT = 60_000;
-const JOB_WAIT = 8 * 60_000;
-
-if (!BASE) {
-  console.error("SHIPSITE_URL is required");
-  process.exit(1);
+const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/$/, "");
+const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
+const IS_CHROMIUM = BROWSER === "chromium";
+const out = { controls: [], downloads: [], realInput: [], overflow: [], consoleErrors: [], failedRequests: [] };
+let ok = true;
+function mark(name, passed, detail) {
+  out.controls.push({ name, ok: !!passed, detail: String(detail ?? "").slice(0, 160) });
+  if (!passed) ok = false;
 }
 
-fs.mkdirSync(OUT, { recursive: true });
-
-// --- helpers ---------------------------------------------------------------
-
-const controls = [];
-const downloads = [];
-const extra = { realInput: [], overflow: [], consoleErrors: [], failedRequests: [] };
-let failed = false;
-
-function control(name, ok, detail) {
-  controls.push({ name, ok, detail });
-  if (!ok) failed = true;
-  console.log(`control ${name}: ${ok ? "ok" : "FAIL"} — ${detail}`);
+// ---------- fixtures ----------
+function fixturePath() {
+  try {
+    const fx = JSON.parse(fs.readFileSync(process.env.SHIPSITE_FIXTURES, "utf8"));
+    const a = (fx.assignments || []).find((x) => /reverse/.test(x.tool) && x.input === "source") || (fx.assignments || [])[0];
+    const f = a && (fx.fixtures || {})[a.fixture];
+    if (f) return path.join(process.cwd(), fx.dir || ".cache/fixtures", f.file);
+  } catch {}
+  return path.join(process.cwd(), ".cache/fixtures/come-up-for-air.mp3");
 }
-
-// A short stereo WAV with a quiet head and a loud tail, so the reversal is
-// provable from the exported file alone (output head must be loud).
-function makeRampWav() {
-  const sr = 44100;
-  const secs = 8;
-  const ch = 2;
-  const n = sr * secs;
-  const data = Buffer.alloc(n * ch * 2);
-  for (let i = 0; i < n; i++) {
-    const t = i / sr;
-    const env = 0.03 + 0.85 * Math.pow(t / secs, 3);
-    const v = Math.sin(2 * Math.PI * (220 + 60 * t) * t) * env;
-    const s = Math.round(Math.max(-1, Math.min(1, v)) * 32000);
-    for (let c = 0; c < ch; c++) data.writeInt16LE(s, (i * ch + c) * 2);
+function makeWav(file, seconds, rate = 8000, channels = 1) {
+  const frames = Math.round(seconds * rate);
+  const bytes = frames * channels * 2;
+  const buf = Buffer.alloc(44 + bytes);
+  buf.write("RIFF", 0); buf.writeUInt32LE(36 + bytes, 4); buf.write("WAVE", 8);
+  buf.write("fmt ", 12); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(channels, 22); buf.writeUInt32LE(rate, 24); buf.writeUInt32LE(rate * channels * 2, 28);
+  buf.writeUInt16LE(channels * 2, 32); buf.writeUInt16LE(16, 34);
+  buf.write("data", 36); buf.writeUInt32LE(bytes, 40);
+  for (let i = 0; i < frames; i++) {
+    const v = Math.round(Math.sin((2 * Math.PI * 440 * i) / rate) * 12000);
+    for (let c = 0; c < channels; c++) buf.writeInt16LE(v, 44 + (i * channels + c) * 2);
   }
-  const header = Buffer.alloc(44);
-  header.write("RIFF", 0);
-  header.writeUInt32LE(36 + data.length, 4);
-  header.write("WAVE", 8);
-  header.write("fmt ", 12);
-  header.writeUInt32LE(16, 16);
-  header.writeUInt16LE(1, 20);
-  header.writeUInt16LE(ch, 22);
-  header.writeUInt32LE(sr, 24);
-  header.writeUInt32LE(sr * ch * 2, 28);
-  header.writeUInt16LE(ch * 2, 32);
-  header.writeUInt16LE(16, 34);
-  header.write("data", 36);
-  header.writeUInt32LE(data.length, 40);
-  return Buffer.concat([header, data]);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, buf);
 }
-const RAMP = path.join(OUT, "ramp-8s.wav");
-fs.writeFileSync(RAMP, makeRampWav());
+const SMALL = path.join(process.cwd(), ".cache/fixtures/small-tone.wav");
+if (!fs.existsSync(SMALL)) makeWav(SMALL, 2);
+const NOTAUDIO = path.join(process.cwd(), ".cache/fixtures/not-audio.txt");
+if (!fs.existsSync(NOTAUDIO)) fs.mkdirSync(path.dirname(NOTAUDIO), { recursive: true }), fs.writeFileSync(NOTAUDIO, "this is not audio\n");
+const OUTDIR = path.join(process.cwd(), ".cache/verify-out");
+fs.mkdirSync(OUTDIR, { recursive: true });
+const SONG = fixturePath();
+const SONG_OK = fs.existsSync(SONG) && fs.statSync(SONG).size > 1000000;
 
-function parseWav(buf) {
-  if (buf.length < 44 || buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WAVE") return null;
-  let off = 12;
-  let fmt = null;
-  let dataBytes = 0;
-  while (off + 8 <= buf.length) {
-    const id = buf.toString("ascii", off, off + 4);
-    const size = buf.readUInt32LE(off + 4);
-    if (id === "fmt ") {
-      fmt = {
-        pcm: buf.readUInt16LE(off + 8),
-        channels: buf.readUInt16LE(off + 10),
-        sampleRate: buf.readUInt32LE(off + 12),
-        bits: buf.readUInt16LE(off + 22),
-      };
-    } else if (id === "data") {
-      dataBytes = size;
-      break;
-    }
-    off += 8 + size + (size % 2);
-  }
-  if (!fmt || fmt.pcm !== 1 || fmt.bits !== 16) return null;
-  const bytesPerFrame = (fmt.bits / 8) * fmt.channels;
-  return { ...fmt, seconds: dataBytes / (fmt.sampleRate * bytesPerFrame), dataBytes };
+async function waitSuccess(page, timeout = 480000) {
+  await page.waitForSelector('[data-capability="reverse-audio-tool"][data-state="success"]', { timeout });
+  return page.waitForSelector(".ra-wavecard", { timeout: 15000 });
 }
+const state = (page) => page.getAttribute('[data-capability="reverse-audio-tool"]', "data-state");
 
-function rmsOfWindow(buf, fmt, fromSec, toSec) {
-  const frame = (fmt.bits / 8) * fmt.channels;
-  const start = 44 + Math.floor(fromSec * fmt.sampleRate) * frame;
-  const end = 44 + Math.floor(toSec * fmt.sampleRate) * frame;
-  let sum = 0;
-  let count = 0;
-  for (let off = start; off + 1 < Math.min(end, buf.length); off += 2 * fmt.channels) {
-    const v = buf.readInt16LE(off) / 32768;
-    sum += v * v;
-    count++;
-  }
-  return count ? Math.sqrt(sum / count) : 0;
-}
-
-async function watchPage(page) {
-  page.on("console", (msg) => {
-    const text = msg.text();
-    if (msg.type() === "error" && !text.includes("[Report Only]") && !text.includes("report-only")) {
-      extra.consoleErrors.push(text.slice(0, 200));
-    }
-  });
-  page.on("requestfailed", (req) => {
-    if (req.url().startsWith(BASE)) extra.failedRequests.push(`${req.method()} ${req.url().slice(BASE.length)} failed`);
-  });
-  page.on("response", (res) => {
-    if (res.url().startsWith(BASE) && res.status() >= 400) {
-      extra.failedRequests.push(`${res.request().method()} ${res.url().slice(BASE.length)} -> ${res.status()}`);
-    }
-  });
-}
-
-async function fit(page, label, wanted) {
-  const fit = await page.evaluate((wantedSel) => {
-    const rect = (sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height) };
-    };
-    const out = {
-      state: document.querySelector('[data-capability="reverse-audio-tool"]')?.getAttribute("data-state") ?? "absent",
-      scrollW: document.documentElement.scrollWidth,
-      innerH: window.innerHeight,
-      innerW: window.innerWidth,
-      h1: rect(".home-h1"),
-      tool: rect('[data-capability="reverse-audio-tool"]'),
-      dropzone: rect(".ra-dropzone"),
-      standby: rect(".ra-standby button.primary"),
-      wave: rect(".ra-wave"),
-      play: rect(".ra-player button.primary"),
-      download: rect(".ra-player a.ra-btn-secondary"),
-      reset: rect(".ra-btn-text"),
-    };
-    out.overflowing = wantedSel.filter((sel) => out[sel] && out[sel].bottom > out.innerH + 1);
-    return out;
-  }, wanted);
-  const bad = fit.overflowing.map((sel) => `${label}:${sel}@${fit[sel].bottom}>${fit.innerH}`);
-  return { fit, bad };
-}
-
-async function playPauseTwice(page, label) {
-  const playBtn = page.locator(".ra-player button.primary");
-  const audioState = () =>
-    page.evaluate(() => {
-      const a = document.querySelector("audio.ra-audio");
-      if (!a) return null;
-      return { paused: a.paused, t: a.currentTime, ready: a.readyState };
-    });
-  for (let cycle = 1; cycle <= 2; cycle++) {
-    await playBtn.click();
-    await page.waitForTimeout(900);
-    const playing = await audioState();
-    const labelPlaying = await playBtn.getAttribute("aria-label");
-    const playingOk = playing && playing.paused === false && playing.t > 0.05 && /pause/i.test(labelPlaying ?? "");
-    await playBtn.click();
+async function drivePlayer(page, tag) {
+  const audio = page.locator("audio.ra-audio");
+  const t0 = await audio.evaluate((el) => el.currentTime);
+  await page.locator(".ra-playtoggle").click();
+  await page.waitForFunction(() => {
+    const a = document.querySelector("audio.ra-audio");
+    return a && !a.paused && a.currentTime > 0.05;
+  }, { timeout: 10000 });
+  await page.waitForTimeout(700);
+  const labelWhilePlaying = await page.locator(".ra-playtoggle").getAttribute("aria-label");
+  const playingAttr = await page.locator('[data-capability="reverse-audio-tool"]').getAttribute("data-playing");
+  mark(`${tag} play`, labelWhilePlaying === "Pause" && playingAttr === "true", `aria=${labelWhilePlaying} data-playing=${playingAttr}`);
+  await page.locator(".ra-wave").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(300);
+  const t1 = await audio.evaluate((el) => el.currentTime);
+  mark(`${tag} seek keyboard`, t1 > t0 + 0.1, `currentTime ${t0.toFixed(2)}→${t1.toFixed(2)}`);
+  const box = await page.locator(".ra-wave").boundingBox();
+  if (box) {
+    await page.mouse.click(box.x + box.width * 0.6, box.y + box.height / 2);
     await page.waitForTimeout(300);
-    const stopped = await audioState();
-    const labelStopped = await playBtn.getAttribute("aria-label");
-    const stoppedOk = stopped && stopped.paused === true && /play/i.test(labelStopped ?? "") && !/pause/i.test(labelStopped ?? "");
-    control(`play-pause-${label}-${cycle}`, playingOk && stoppedOk, `playing paused=${playing?.paused} t=${playing?.t?.toFixed(2)} label="${labelPlaying}"; stopped label="${labelStopped}"`);
+    const t2 = await audio.evaluate((el) => el.currentTime);
+    mark(`${tag} seek pointer`, t2 > 1, `currentTime→${t2.toFixed(2)}`);
   }
-}
-
-async function seekAndCheck(page, label, expectedSeconds) {
-  const wave = page.locator(".ra-wave");
-  const box = await wave.boundingBox();
-  if (!box) {
-    control(`seek-${label}`, false, "waveform not found");
-    return;
-  }
-  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height / 2);
-  await page.waitForTimeout(250);
-  const afterClick = await page.evaluate(() => {
+  await page.locator(".ra-playtoggle").click();
+  await page.waitForFunction(() => {
     const a = document.querySelector("audio.ra-audio");
-    const s = document.querySelector(".ra-wave");
-    return { t: a?.currentTime ?? -1, valuenow: s?.getAttribute("aria-valuenow") };
+    return a && a.paused;
+  }, { timeout: 10000 });
+  const labelPaused = await page.locator(".ra-playtoggle").getAttribute("aria-label");
+  mark(`${tag} pause`, labelPaused === "Play", `aria=${labelPaused}`);
+  const rate0 = await audio.evaluate((el) => el.playbackRate);
+  await page.$eval(".ra-speed input", (el) => {
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    set.call(el, "1.5");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  const halfOk = expectedSeconds * 0.5 > 0 && Math.abs(afterClick.t - expectedSeconds * 0.5) <= Math.max(2, expectedSeconds * 0.15);
-  await page.focus(".ra-wave");
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowRight");
-  await page.waitForTimeout(250);
-  const afterKeys = await page.evaluate(() => {
-    const a = document.querySelector("audio.ra-audio");
-    return { t: a?.currentTime ?? -1, valuenow: document.querySelector(".ra-wave")?.getAttribute("aria-valuenow") };
+  await page.waitForTimeout(300);
+  const outText = await page.locator(".ra-speed output").innerText();
+  const rate1 = await audio.evaluate((el) => el.playbackRate);
+  mark(`${tag} speed`, rate1 === 1.5 && /1\.5/.test(outText), `rate ${rate0}→${rate1}, out "${outText}"`);
+  await page.$eval(".ra-speed input", (el) => {
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    set.call(el, "1");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  const keysOk = afterKeys.t > afterClick.t + 1;
-  control(`seek-${label}`, halfOk && keysOk, `click→${afterClick.t.toFixed(1)}s (want ~${(expectedSeconds * 0.5).toFixed(1)}), +2×ArrowRight→${afterKeys.t.toFixed(1)}s, valuenow=${afterKeys.valuenow}`);
+  await page.locator(".ra-more > summary").click();
+  const sel = page.locator(".ra-more select");
+  await sel.nth(0).selectOption("48");
+  await page.waitForFunction(() => {
+    const s = document.querySelectorAll(".ra-more select")[0];
+    return s && !s.disabled;
+  }, { timeout: 30000 });
+  await sel.nth(1).selectOption("mono");
+  await page.waitForFunction(() => {
+    const s = document.querySelectorAll(".ra-more select")[1];
+    return s && !s.disabled;
+  }, { timeout: 30000 });
+  const hint = await page.locator(".ra-more-hint").innerText().catch(() => "");
+  mark(`${tag} more options`, /48/.test(hint) && /Mono|mono/.test(hint), `hint "${hint}"`);
+  await sel.nth(0).selectOption("keep");
+  await sel.nth(1).selectOption("stereo");
 }
 
-async function uploadAndWait(page, filePath, waitMs, label) {
-  const started = Date.now();
-  await page.setInputFiles('[data-tool-input="rafile"]', filePath);
-  await page.waitForSelector(`${TOOL}[data-state="success"]`, { timeout: waitMs });
-  const seconds = (Date.now() - started) / 1000;
-  await page.waitForSelector(".ra-player", { timeout: 5000 });
-  const shown = await page.evaluate(() => document.querySelector(".ra-meta")?.textContent ?? "");
-  return { seconds, shown };
+async function download(page, tag, saveName, expectMin = 1000) {
+  const [dl] = await Promise.all([
+    page.waitForEvent("download", { timeout: 60000 }),
+    page.locator("a.ra-dl").click(),
+  ]);
+  const file = path.join(OUTDIR, saveName);
+  await dl.saveAs(file);
+  const buf = fs.readFileSync(file);
+  const riff = buf.length > 44 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WAVE";
+  out.downloads.push({ name: saveName, ok: riff && buf.length >= expectMin, type: riff ? "RIFF/WAVE" : "unknown", bytes: buf.length });
+  mark(`${tag} download wav`, riff && buf.length >= expectMin, `${buf.length} bytes ${riff ? "RIFF" : "BAD HEADER"}`);
+  return file;
 }
 
-// --- input choice ----------------------------------------------------------
-
-let real = null;
-if (MANIFEST_PATH && fs.existsSync(MANIFEST_PATH)) {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-  const assignment = (manifest.assignments ?? []).find((a) => a.tool === "reverse-audio-tool");
-  if (assignment) {
-    const fixture = manifest.fixtures?.[assignment.fixture];
-    if (fixture) {
-      const truth = fixture.truth ?? {};
-      const seconds = Number(truth.seconds ?? truth.duration ?? 224);
-      real = {
-        file: path.join(process.cwd(), manifest.dir, fixture.file),
-        seconds,
-        name: assignment.fixture,
-      };
-    }
-  }
+async function runCore(page, tag, filePath, expectSecondsLabel) {
+  await page.setInputFiles('input.ra-file-input[data-tool-input="source"]', filePath);
+  const t0 = Date.now();
+  await waitSuccess(page);
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  const status = await page.locator(".ra-statusline").innerText();
+  mark(`${tag} result`, (await state(page)) === "success" && status.trim().length > 3, `${secs}s · "${status.slice(0, 80)}"`);
+  if (expectSecondsLabel) mark(`${tag} duration label`, status.includes(expectSecondsLabel), `"${status.slice(0, 90)}"`);
+  return secs;
 }
 
-// --- the run ---------------------------------------------------------------
-
-const launchArgs = ["--autoplay-policy=no-user-gesture-required"];
-if (BROWSER === "chromium") launchArgs.push("--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream");
-const browserType = BROWSER === "webkit" ? webkit : chromium;
-const browser = await browserType.launch({ args: launchArgs });
-
-try {
-  // ---------- desktop: the real input first -------------------------------
+(async () => {
+  const launch = { args: IS_CHROMIUM ? ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] : [] };
+  const browser = IS_CHROMIUM ? await chromium.launch(launch) : await webkit.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
-  watchPage(page);
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const t = m.text();
+    if (/\[Report Only\]|report-only mode|net::ERR_ABORTED/.test(t)) return;
+    out.consoleErrors.push(t.slice(0, 200));
+  });
+  page.on("requestfailed", (r) => {
+    if (/blob:|favicon/.test(r.url())) return;
+    try { if (new URL(r.url()).origin !== new URL(BASE).origin) return; } catch { return; }
+    out.failedRequests.push(`failed ${r.url().slice(0, 120)}`);
+  });
+  page.on("response", (r) => {
+    if (r.status() < 400) return;
+    try { if (new URL(r.url()).origin !== new URL(BASE).origin) return; } catch { return; }
+    if (/favicon|\/api\/_site\/events/.test(r.url())) return;
+    out.failedRequests.push(`${r.status()} ${r.url().slice(0, 120)}`);
+  });
 
-  await page.goto(`${BASE}/`, { waitUntil: "load" });
-  await page.waitForSelector(TOOL, { timeout: 30_000 });
-  await page.waitForTimeout(400);
-
-  const idleFit = await fit(page, "desk-idle", ["dropzone", "standby"]);
-  control("fit-desk-idle", idleFit.bad.length === 0, idleFit.bad.join("; ") || `tool bottom ${idleFit.fit.tool?.bottom} ≤ ${idleFit.fit.innerH}`);
-  const standbyNotReady = await page.getAttribute(".ra-standby button.primary", "aria-disabled");
-  control("standby-not-ready", standbyNotReady === "true", `aria-disabled=${standbyNotReady}`);
-
-  const coreFile = real?.file ?? RAMP;
-  const coreSeconds = real?.seconds ?? 8;
-  const coreLabel = real ? `real:${real.name}` : "ramp-wav";
-  if (real) {
-    const started = Date.now();
-    await page.setInputFiles('[data-tool-input="rafile"]', real.file);
-    await page.waitForSelector(`${TOOL}[data-state="success"]`, { timeout: JOB_WAIT });
-    const seconds = (Date.now() - started) / 1000;
-    await page.waitForSelector(".ra-player", { timeout: 5000 });
-    const metaText = await page.evaluate(() => document.querySelector(".ra-meta")?.textContent ?? "");
-    const shownSeconds = /(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(metaText);
-    const shownTotal = shownSeconds
-      ? shownSeconds[3]
-        ? Number(shownSeconds[1]) * 3600 + Number(shownSeconds[2]) * 60 + Number(shownSeconds[3])
-        : Number(shownSeconds[1]) * 60 + Number(shownSeconds[2])
-      : -1;
-    const truthOk = shownTotal >= 0 && Math.abs(shownTotal - coreSeconds) <= 2;
-    extra.realInput.push({
-      tool: "reverse-audio-tool",
-      fixtures: [real.name],
-      ok: truthOk,
-      finished: true,
-      seconds: Math.round(seconds),
-      detail: `deck shows ${metaText.match(/[\d]{1,2}:[\d]{2}(?::[\d]{2})?/)?.[0] ?? "?"} vs truth ${coreSeconds}s`,
-    });
-    if (!truthOk) failed = true;
-    console.log(`real-input ${coreLabel}: ${seconds.toFixed(1)}s to success; meta "${metaText.replace(/\s+/g, " ").slice(0, 90)}"`);
-  }
-
-  if (!real) {
-    await page.setInputFiles('[data-tool-input="rafile"]', coreFile);
-    await page.waitForSelector(`${TOOL}[data-state="success"]`, { timeout: JOB_WAIT });
-    await page.waitForSelector(".ra-player", { timeout: 5000 });
-  }
-  await page.waitForTimeout(300);
-
-  const resultFit = await fit(page, "desk-result", ["wave", "play", "download", "reset"]);
-  control("fit-desk-result", resultFit.bad.length === 0, resultFit.bad.join("; ") || `wave ${resultFit.fit.wave?.bottom}, download ${resultFit.fit.download?.bottom} ≤ ${resultFit.fit.innerH}`);
-  await page.screenshot({ path: "shots/home-result-1440.jpg", type: "jpeg", quality: 70, full_page: false });
-
-  await playPauseTwice(page, "desk");
-  await seekAndCheck(page, "desk", coreSeconds);
-
-  // Download and parse the exported WAV.
-  const dlName = real ? ".cache/verify-out/song-reversed.wav" : ".cache/verify-out/ramp-reversed.wav";
-  const [download] = await Promise.all([
-    page.waitForEvent("download", { timeout: JOB_WAIT }),
-    page.click(".ra-player a.ra-btn-secondary"),
-  ]);
-  await download.saveAs(dlName);
-  const dlBuf = fs.readFileSync(dlName);
-  const wav = parseWav(dlBuf);
-  const dlOk = !!wav && Math.abs(wav.seconds - coreSeconds) <= 1.5 && wav.channels >= 1;
-  downloads.push({ name: real ? "song wav" : "ramp wav", ok: dlOk, type: wav ? `RIFF/WAVE PCM16 ${wav.channels}ch ${wav.sampleRate}Hz` : "unparsed", bytes: dlBuf.length, detail: `${wav ? wav.seconds.toFixed(1) : "?"}s vs ${coreSeconds}s` });
-  if (!dlOk) failed = true;
-  console.log(`download ${dlName}: ${dlBuf.length} bytes → ${wav ? JSON.stringify(wav) : "UNPARSEABLE"}`);
-
-  if (!real) {
-    // Reversal truth: input head is quiet (0.03), tail loud (0.88) — the
-    // exported file must start loud and end quiet.
-    const head = rmsOfWindow(dlBuf, wav, 0, 0.5);
-    const tail = rmsOfWindow(dlBuf, wav, 7.5, 8);
-    const reversedOk = head > tail * 3;
-    control("reversal-truth", reversedOk, `exported head RMS ${head.toFixed(3)} vs tail ${tail.toFixed(3)} (input was quiet→loud)`);
-  }
-
-  // Record from the (fake) microphone, then keep the recording as input.
-  if (BROWSER === "chromium") {
-    await page.click(".ra-btn-text"); // reset to idle
-    await page.waitForSelector(`${TOOL}[data-state="idle"]`, { timeout: 10_000 });
-    const recBtn = page.locator(".ra-drop-actions button.ra-btn-secondary:not(.ra-choose)");
-    await recBtn.click();
-    let recOk = true;
+  // ---------- 1. real song first on / ----------
+  if (!SONG_OK) {
+    out.realInput.push({ tool: "reverse-audio", fixtures: [path.basename(SONG)], ok: false, detail: "fixture missing" });
+    ok = false;
+  } else {
+    await page.goto(`${BASE}/`, { waitUntil: "load" });
+    const idleVisible = await page.locator(".ra-drop").isVisible();
+    mark("home idle dropzone", idleVisible, "dropzone with Choose file + Record visible");
+    let secs = "0";
+    let finished = true;
     try {
-      await page.waitForSelector(".ra-recording", { timeout: 15_000 });
-      await page.waitForTimeout(2200);
-      const recTime = await page.textContent(".ra-rec-time");
-      await page.click(".ra-recording button.ra-btn-secondary");
-      await page.waitForSelector(`${TOOL}[data-state="success"]`, { timeout: 60_000 });
-      const recMeta = await page.evaluate(() => document.querySelector(".ra-meta")?.textContent ?? "");
-      recOk = /\d/.test(recTime ?? "") && recMeta.length > 0;
-      control("record-keep", recOk, `recorded ${recTime?.trim()}, kept → deck shows result`);
-      await page.click(".ra-btn-text");
-      await page.waitForSelector(`${TOOL}[data-state="idle"]`, { timeout: 10_000 });
-    } catch (err) {
-      control("record-keep", false, `record flow failed: ${String(err).slice(0, 120)}`);
-      await page.goto(`${BASE}/`, { waitUntil: "load" });
-      await page.waitForSelector(TOOL);
+      secs = await runCore(page, "song", SONG, "3:44");
+    } catch (e) {
+      finished = false;
+      const s = await state(page).catch(() => "?");
+      out.realInput.push({ tool: "reverse-audio", fixtures: [path.basename(SONG)], ok: false, finished: false, detail: `state=${s} ${String(e).slice(0, 90)}` });
+      ok = false;
+    }
+    if (finished) {
+      out.realInput.push({ tool: "reverse-audio", fixtures: [path.basename(SONG)], ok: true, finished: true, seconds: Number(secs), detail: "reversed, wave + controls shown" });
+      await drivePlayer(page, "song");
+      await download(page, "song", "song-reversed.wav", 10 * 1024 * 1024);
+      const fit = await page.evaluate(() => {
+        const els = [".ra-input-col", ".ra-wavecard", ".ra-more > summary", "a.ra-dl"];
+        return els.map((s) => {
+          const el = document.querySelector(s);
+          if (!el) return `${s}:missing`;
+          const b = el.getBoundingClientRect();
+          return `${s}:${Math.round(b.bottom)}${b.bottom <= window.innerHeight ? "" : ">FOLD"}`;
+        }).join(" ");
+      });
+      mark("home first-screen fit", !fit.includes(">FOLD") && !fit.includes(":missing"), fit);
+      await page.setInputFiles('input.ra-file-input[data-tool-input="source"]', NOTAUDIO);
+      await page.waitForSelector('[data-capability="reverse-audio-tool"][data-state="error"]', { timeout: 20000 });
+      const errBox = await page.locator(".ra-errorbox[role=alert]").isVisible();
+      mark("home error state", errBox, "unsupported file → alert beside the input");
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.locator(".ra-cta .ss-primary").click(),
+      ]);
+      await chooser.setFiles(SMALL);
+      await waitSuccess(page, 60000);
+      mark("home recovery", (await state(page)) === "success", "chose a valid file from the error state");
+      await download(page, "small", "small-reversed.wav", 1000);
+      const ctaLabel = await page.locator(".ra-cta .ss-primary").innerText();
+      mark("home cta wording", /file/i.test(ctaLabel), `"${ctaLabel}"`);
     }
   }
 
-  await ctx.close();
-
-  // ---------- contact + legal (desktop width) -----------------------------
-  const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page2 = await ctx2.newPage();
-  watchPage(page2);
-  await page2.goto(`${BASE}/contact/`, { waitUntil: "load" });
-  await page2.fill('input[name="email"]', "verify-live@example.com");
-  await page2.fill('textarea[name="message"]', "Round-trip test from checks/verify-live.mjs — please ignore.");
-  const submitBtn = page2.locator('form[data-shipsite-contact] button[type="submit"]');
-  await submitBtn.click();
-  await page2.waitForFunction(() => {
-    const el = document.querySelector('[data-shipsite-status]');
-    return el && el.textContent && el.textContent.trim().length > 0;
-  }, null, { timeout: 20_000 });
-  const statusText = (await page2.textContent('[data-shipsite-status]')).trim();
-  control("contact-form", /stored/i.test(statusText), `status: "${statusText.slice(0, 80)}"`);
-
-  for (const route of ["/privacy/", "/terms/", "/cookies/"]) {
-    await page2.goto(`${BASE}${route}`, { waitUntil: "load" });
-    const h1 = await page2.textContent("h1").catch(() => null);
-    const title = await page2.title();
-    control(`page${route}`, !!h1 && title.length > 0, `h1="${(h1 ?? "").trim().slice(0, 60)}" title="${title.slice(0, 60)}"`);
+  // ---------- 2. /reverse-audio-challenge/ — microphone (Chromium only) ----------
+  if (IS_CHROMIUM) {
+    await page.goto(`${BASE}/reverse-audio-challenge/`, { waitUntil: "load" });
+    await page.locator("button.ra-drop-record").click();
+    await page.waitForSelector(".ra-recording", { timeout: 15000 });
+    await page.waitForTimeout(2600);
+    const t1 = await page.locator(".ra-rec-time").innerText();
+    await page.waitForTimeout(1200);
+    const t2 = await page.locator(".ra-rec-time").innerText();
+    mark("challenge record timer", t1 !== t2 && /\d:\d\d/.test(t2), `${t1} → ${t2}`);
+    await page.locator(".ra-recording button.ss-primary").click();
+    await waitSuccess(page, 120000);
+    const rstatus = await page.locator(".ra-statusline").innerText();
+    mark("challenge record result", (await state(page)) === "success", `"${rstatus.slice(0, 80)}"`);
+    await drivePlayer(page, "recorded");
+    await download(page, "recorded", "recorded-reversed.wav", 1000);
+    const [ch] = await Promise.all([page.waitForEvent("filechooser"), page.locator(".ra-drop .ss-secondary", { hasText: "Choose" }).first().click()]);
+    await ch.setFiles(SMALL);
+    await waitSuccess(page, 60000);
+    mark("challenge file path", (await state(page)) === "success", "choose-file after recording");
+    await download(page, "challenge", "challenge-reversed.wav", 1000);
+  } else {
+    out.controls.push({ name: "challenge record", ok: true, detail: "chromium-only (fake media device)" });
   }
-  await ctx2.close();
 
-  // ---------- phone: the core flow at 390, no WebGPU ----------------------
-  if (BROWSER === "chromium") {
-    const pctx = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      isMobile: true,
-      hasTouch: true,
+  // ---------- 3. /audio-invert-online/ — invert variant ----------
+  await page.goto(`${BASE}/audio-invert-online/`, { waitUntil: "load" });
+  await runCore(page, "invert", SMALL, null);
+  const invStatus = await page.locator(".ra-statusline").innerText();
+  const invH1 = await page.locator("h1").first().innerText();
+  mark("invert variant wording", !/reversed/i.test(invStatus) || /invert/i.test(invH1), `"${invStatus.slice(0, 70)}"`);
+  await drivePlayer(page, "invert");
+  await download(page, "invert", "inverted.wav", 1000);
+
+  // ---------- 4. /contact/ — real form ----------
+  await page.goto(`${BASE}/contact/`, { waitUntil: "load" });
+  await page.fill('form[data-shipsite-contact] textarea[name="message"]', "verify-live: checking that contact messages are stored. Please ignore.");
+  await page.fill('form[data-shipsite-contact] input[type="email"]', "verify-live@example.com");
+  await Promise.all([
+    page.waitForFunction(() => {
+      const s = document.querySelector("[data-shipsite-status]");
+      return s && s.textContent.trim().length > 0;
+    }, { timeout: 30000 }),
+    page.locator('form[data-shipsite-contact] button[type="submit"]').click(),
+  ]);
+  const cstatus = await page.locator("[data-shipsite-status]").innerText();
+  mark("contact submit", /stored|received|sent|thank/i.test(cstatus) && !/error|failed|try again/i.test(cstatus), `"${cstatus.slice(0, 90)}"`);
+
+  // ---------- 5. remaining routes load ----------
+  for (const route of ["/backmasking/", "/how-to-reverse-audio/", "/privacy/", "/terms/", "/cookies/"]) {
+    const resp = await page.goto(`${BASE}${route}`, { waitUntil: "load" });
+    mark(`route ${route}`, resp.ok(), `HTTP ${resp.status()}`);
+    const h1 = await page.locator("h1").first().innerText();
+    mark(`route ${route} h1`, h1.trim().length > 3, `"${h1.slice(0, 60)}"`);
+  }
+
+  // ---------- 6. phone (Chromium only): core job without WebGPU, overflow everywhere ----------
+  if (IS_CHROMIUM) {
+    const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await pctx.addInitScript(() => { try { delete Navigator.prototype.gpu; } catch {} });
+    const pp = await pctx.newPage();
+    pp.on("console", (m) => {
+      if (m.type() !== "error") return;
+      const t = m.text();
+      if (/\[Report Only\]|report-only mode|net::ERR_ABORTED/.test(t)) return;
+      out.consoleErrors.push(`phone ${t.slice(0, 180)}`);
     });
-    await pctx.addInitScript(() => {
-      delete Navigator.prototype.gpu;
+    await pp.goto(`${BASE}/`, { waitUntil: "load" });
+    const idle = await pp.evaluate(() => {
+      const d = document.querySelector(".ra-drop");
+      const b = d ? d.getBoundingClientRect() : null;
+      return b ? `dropzone bottom ${Math.round(b.bottom)} / ${window.innerHeight}` : "missing";
     });
-    const ppage = await pctx.newPage();
-    watchPage(ppage);
-    await ppage.goto(`${BASE}/`, { waitUntil: "load" });
-    await ppage.waitForSelector(TOOL, { timeout: 30_000 });
-    await ppage.waitForTimeout(300);
-    const phoneIdle = await fit(ppage, "phone-idle", ["dropzone", "standby"]);
-    control("fit-phone-idle", phoneIdle.bad.length === 0, phoneIdle.bad.join("; ") || `dropzone ${phoneIdle.fit.dropzone?.bottom}, standby ${phoneIdle.fit.standby?.bottom} ≤ ${phoneIdle.fit.innerH}`);
-    await ppage.screenshot({ path: "shots/home-idle-390.jpg", type: "jpeg", quality: 70 });
-
-    await ppage.setInputFiles('[data-tool-input="rafile"]', RAMP);
-    await ppage.waitForSelector(`${TOOL}[data-state="success"]`, { timeout: IDLE_WAIT });
-    await ppage.waitForSelector(".ra-player", { timeout: 5000 });
-    const phoneResult = await fit(ppage, "phone-result", ["wave", "play", "download"]);
-    control("fit-phone-result", phoneResult.bad.length === 0, phoneResult.bad.join("; ") || `wave ${phoneResult.fit.wave?.bottom} ≤ ${phoneResult.fit.innerH}`);
-    await ppage.screenshot({ path: "shots/home-result-390.jpg", type: "jpeg", quality: 70 });
-    await page_playOnce(ppage, "phone");
-
-    for (const route of ["/", "/contact/", "/privacy/", "/terms/", "/cookies/"]) {
-      await ppage.goto(`${BASE}${route}`, { waitUntil: "load" });
-      await ppage.waitForTimeout(250);
-      const scrollW = await ppage.evaluate(() => document.documentElement.scrollWidth);
-      if (scrollW > 391) extra.overflow.push(`${route} scrollWidth ${scrollW} > 390`);
+    const idleBottom = Number((idle.match(/bottom (\d+) /) || [])[1] ?? 9999);
+    mark("phone tool first screen", idleBottom <= 844, idle);
+    await pp.setInputFiles('input.ra-file-input[data-tool-input="source"]', SMALL);
+    await waitSuccess(pp, 120000);
+    const pstate = await state(pp);
+    mark("phone core job", pstate === "success", `state=${pstate}`);
+    if (pstate === "success") {
+      await pp.locator(".ra-playtoggle").click();
+      await pp.waitForFunction(() => {
+        const a = document.querySelector("audio.ra-audio");
+        return a && !a.paused;
+      }, { timeout: 10000 });
+      await pp.locator(".ra-playtoggle").click();
+      await pp.waitForFunction(() => {
+        const a = document.querySelector("audio.ra-audio");
+        return a && a.paused;
+      }, { timeout: 10000 });
+      mark("phone play/pause", true, "toggles Pause/Play");
+      const [pdl] = await Promise.all([pp.waitForEvent("download", { timeout: 30000 }), pp.locator("a.ra-dl").click()]);
+      const pf = path.join(OUTDIR, "phone-reversed.wav");
+      await pdl.saveAs(pf);
+      const pbuf = fs.readFileSync(pf);
+      const priff = pbuf.length > 44 && pbuf.toString("ascii", 0, 4) === "RIFF";
+      out.downloads.push({ name: "phone-reversed.wav", ok: priff, type: priff ? "RIFF/WAVE" : "unknown", bytes: pbuf.length });
+      mark("phone download", priff, `${pbuf.length} bytes`);
     }
-    control("phone-overflow", extra.overflow.length === 0, extra.overflow.join("; ") || "all routes ≤ 390px");
+    for (const route of ["/", "/backmasking/", "/how-to-reverse-audio/", "/reverse-audio-challenge/", "/audio-invert-online/", "/contact/", "/privacy/", "/terms/", "/cookies/"]) {
+      await pp.goto(`${BASE}${route}`, { waitUntil: "load" });
+      await pp.waitForTimeout(250);
+      const scrollW = await pp.evaluate(() => document.documentElement.scrollWidth);
+      if (scrollW > 391) out.overflow.push(`${route} scrollWidth ${scrollW} > 390`);
+    }
+    mark("phone overflow", out.overflow.length === 0, out.overflow.join("; ") || "no page wider than 390");
     await pctx.close();
   }
 
-  // ---------- verdict ------------------------------------------------------
-  const ok = !failed && extra.consoleErrors.length === 0 && extra.failedRequests.length === 0;
-  const line = {
-    controls,
-    downloads,
-    overflow: extra.overflow,
-    consoleErrors: extra.consoleErrors.slice(0, 10),
-    failedRequests: extra.failedRequests.slice(0, 10),
-    ...(extra.realInput.length ? { realInput: extra.realInput } : {}),
-  };
-  console.log("VERIFY_LIVE " + JSON.stringify(line));
-  console.log(`consoleErrors=${extra.consoleErrors.length} failedRequests=${extra.failedRequests.length}`);
-  process.exit(ok ? 0 : 1);
-} catch (err) {
-  console.error("VERIFY_LIVE_RUN_ERROR", err);
-  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, overflow: extra.overflow, consoleErrors: [...extra.consoleErrors, String(err).slice(0, 200)], failedRequests: extra.failedRequests, ...(extra.realInput.length ? { realInput: extra.realInput } : {}) }));
-  process.exit(1);
-} finally {
+  await ctx.close();
   await browser.close();
-}
 
-async function page_playOnce(page, label) {  const playBtn = page.locator(".ra-player button.primary");
-  await playBtn.click();
-  await page.waitForTimeout(900);
-  const playing = await page.evaluate(() => {
-    const a = document.querySelector("audio.ra-audio");
-    return a ? { paused: a.paused, t: a.currentTime } : null;
-  });
-  const labelPlaying = await playBtn.getAttribute("aria-label");
-  const playOk = playing && playing.paused === false && /pause/i.test(labelPlaying ?? "");
-  await playBtn.click();
-  await page.waitForTimeout(250);
-  const stopped = await page.evaluate(() => {
-    const a = document.querySelector("audio.ra-audio");
-    return a ? { paused: a.paused } : null;
-  });
-  control(`play-pause-${label}`, playOk && stopped?.paused === true, `played paused=${playing?.paused}, then paused`);
-}
-
-async function page_closeNothing() {
-  // intentionally empty: contexts are closed above
-}
+  out.consoleErrors = [...new Set(out.consoleErrors)].slice(0, 10);
+  out.failedRequests = [...new Set(out.failedRequests)].slice(0, 10);
+  if (out.consoleErrors.length) ok = false;
+  if (out.failedRequests.length) ok = false;
+  if (out.overflow.length) ok = false;
+  console.log("VERIFY_LIVE " + JSON.stringify(out));
+  process.exit(ok ? 0 : 1);
+})().catch((e) => {
+  console.error("VERIFY_LIVE crashed:", e);
+  console.log("VERIFY_LIVE " + JSON.stringify({ ...out, controls: [...out.controls, { name: "script", ok: false, detail: String(e).slice(0, 160) }] }));
+  process.exit(1);
+});

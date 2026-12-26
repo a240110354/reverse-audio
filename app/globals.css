@@ -302,13 +302,15 @@ html {
    edges. The drawn row (how it works | what it is for) spans the feature
    line; single-column sections keep the owner's centred reading column
    (2026-12-15: 文字不要挤在左边). */
+/* Flow sections sit inside .home-flow's feature column: the drawn pair
+   (.flow-row) spans the column as a 7/5 grid; single-column sections centre
+   the reading measure. No nested line-grid — the flow is already on the
+   frame's shared edge. */
 .ra-sec {
-  display: grid;
-  grid-template-columns: var(--ss-lines);
+  min-inline-size: 0;
 }
 
 .ra-sec > .flow-row {
-  grid-column: feature;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--ss-group, 32px);
@@ -316,7 +318,6 @@ html {
 }
 
 .ra-sec > .ra-sec-inner {
-  grid-column: feature;
   inline-size: min(100%, var(--ss-measure));
   margin-inline: auto;
 }
@@ -1442,10 +1443,13 @@ body a {
   color: var(--link);
 }
 
-/* The home page's reading column: one centred measure (the frame's lead). */
+/* The hero head keeps one centred measure (the frame's lead, 2026-12-15:
+   文字不要挤在左边). The flow below sits on the feature line like the header
+   and footer — one content edge — and its sections centre the reading
+   measure themselves (.ra-sec-inner), so the measure is a deliberate move
+   inside the shared edge, not a second edge. */
 .home-h1,
-.home-lede,
-.home-flow {
+.home-lede {
   inline-size: min(100%, var(--ss-lead, 880px));
   margin-inline: auto;
 }

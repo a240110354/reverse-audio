@@ -70,7 +70,7 @@ export default function AudioInvertOnlinePage({ content, config }: NativeRoutePr
     if (section.id === "how-invert-works" && next && next.id === "why-wav") {
       blocks.push(
         <section className="ra-sec" key="how-invert-works">
-          <div className="row-73">
+          <div className="flow-row">
             <div id={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               <p className="prose">{withLinks(section.body, `s-${section.id}`)}</p>

@@ -1,114 +1,138 @@
 {
-  "title": "Reverse Audio Challenge: Clip Ideas, Prompts and How to Play",
-  "description": "What the reverse audio challenge is, how to choose clips that work as puzzles, ready-made prompts to copy, and how to make the reversed result sound good.",
-  "h1": "Reverse Audio Challenge: Pick a Clip, Run the Game",
-  "toolHint": "Online reversing tool on this page: upload a clip, reverse it in one tap, and hear the finished result straight away.",
-  "heroText": "The reverse audio challenge is a guessing game built on a simple trick: play a clip everyone knows — flipped so it sounds alien — and see who can name it first. It works because reversal keeps the rhythm of a recording while scrambling everything your ear uses to recognise it, so the answer is sitting right there and still impossibly hard to hear. Reverse your clip with the tool on this page, then use the ideas below to run the game and make the result land.",
+  "title": "Reverse Audio Challenge: Test Your Ears Backwards, Free",
+  "description": "Take the reverse audio challenge free in your browser: record your voice, hear it played backwards, and try to say it in reverse. No sign-up, nothing uploaded.",
+  "h1": "The Reverse Audio Challenge",
+  "heroText": "The challenge is simple: record your voice saying a short phrase, listen to it backwards, and try to perform that backwards version until it matches. It is free, runs online in your browser, and needs no account or download. When you stop, the reversal on this site is the free tool doing all the work.",
   "ctas": [
     {
-      "label": "Reverse a track now",
-      "href": "#reverse-audio",
+      "label": "Start the challenge",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Read the how-to guide",
+      "href": "/how-to-reverse-audio/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-is-the-challenge",
-      "title": "What the reverse audio challenge is",
-      "body": "One person picks a recording the group knows well — a chorus, a catchphrase, a theme tune — reverses it, and plays the flipped version to everyone else. The players hear it and try to name the original before it is revealed. The fun comes from the gap between familiarity and recognition: reversed audio keeps a phrase's timing and its rise and fall intact, but vowels and consonants come out in the wrong order, so a song you have heard a hundred times turns into something you can hum along to and still not identify. That mix of the familiar and the unplaceable is exactly what made short-form clips of the challenge spread — the audience plays along at home, pauses, rewinds, argues in the comments. You do not need much to run it yourself: one reversed clip and a friend or a camera. The reverser this challenge uses is also listed as [Audio Invert Online](/audio-invert-online/), the same backwards playback under its other name, with the invert-versus-phase-versus-stereo-flip differences spelled out.",
-      "items": [
+      "id": "how-to-play",
+      "title": "How to play",
+      "body": "One recording, one reversal, and however many rounds your patience allows. Most people fail the first three takes, which is the fun of it."
+    },
+    {
+      "id": "section-2",
+      "title": "Overview",
+      "body": "",
+      "steps": [
         {
-          "title": "Record the guesses before the reveal",
-          "body": "Have players commit to an answer out loud, on camera or in voice notes, before you play the original. The wrong guesses — confident, specific, and wrong — are the best part of the clip."
+          "title": "Pick a short phrase",
+          "body": "Two to five words works best. Long sentences become unlearnable backwards, and single words are too easy."
         },
         {
-          "title": "Film the reaction to the reveal",
-          "body": "The payoff is the moment the original plays and everything snaps into place. Keep the camera running through it."
+          "title": "Record your voice",
+          "body": "Record the phrase into the reverser and reverse it. You now have a clip of your own voice speaking the phrase backwards."
+        },
+        {
+          "title": "Learn the backwards line",
+          "body": "Play the reversed audio file in short loops and imitate it out loud until you can say the backwards sounds cleanly without the reference."
+        },
+        {
+          "title": "Perform and verify",
+          "body": "Record your performed backwards line, reverse that recording, and hear whether it comes out as your original phrase. When it does, the challenge is solved."
         }
       ]
     },
     {
-      "id": "choosing-clips",
-      "title": "Choosing clips that work as puzzles",
-      "body": "The mechanics are simple; the difference between a clip people rewind and one they scroll past is in the clip you pick. Four habits cover most of it.",
+      "id": "what-to-listen-for",
+      "title": "What you will notice",
+      "body": "Reversed speech strips meaning and keeps sound. Consonants swap character, word boundaries move, and the melody of the sentence inverts. Singers find this easier than speakers because they already imitate sound without meaning; first-timers usually improve fastest by mimicking the rhythm before the phonemes."
+    },
+    {
+      "id": "variants",
+      "title": "Variants to try",
+      "body": "Once the basic round is solved, the same reversal opens harder and social versions."
+    },
+    {
+      "id": "section-5",
+      "title": "Overview 2",
+      "body": "",
       "items": [
         {
-          "title": "Pick a track your friends actually know",
-          "body": "The challenge only works when everyone shares the reference. A hit from the last few years, a theme tune your group grew up with, or a song from your circle's own in-jokes beats an obscure pick every time."
+          "title": "The reverse singing game",
+          "body": "Sing a melody line, learn it backwards, and perform it. Groups pass phones around and score who lands closest when the result is flipped back."
         },
         {
-          "title": "Keep it short",
-          "body": "A few seconds of the reversed hook is enough. Long reversed passages give players time to talk themselves out of the right answer, and drag the pace."
+          "title": "Two-player relay",
+          "body": "One player records a phrase, sends only the reversed clip to the partner, and the partner's best attempt is reversed again to score how close it came."
         },
         {
-          "title": "Go for distinctive words or melodies",
-          "body": "Passages with clear, memorable words or a hummable melody make better puzzles than sparse instrumentals — reversed speech is far more entertaining to guess than a reversed guitar solo."
-        },
-        {
-          "title": "Test the clip on one person first",
-          "body": "Before you film anything, play the reversed clip once to someone outside the game. If nobody lands close after two plays, pick a different passage."
+          "title": "Speed rounds",
+          "body": "Use one-word phrases and a ten-second limit per take. It becomes a party game more than a listening exercise."
         }
       ]
     },
     {
-      "id": "prompts",
-      "title": "Ready-made prompts to copy",
-      "body": "If you want a challenge running in the next five minutes, take one of these as-is.",
-      "items": [
-        {
-          "title": "The chorus test",
-          "body": "Reverse the chorus of a song everyone in the group has definitely heard this year. Bonus round: a song from ten years earlier."
-        },
-        {
-          "title": "Spoken word",
-          "body": "Reverse someone in the group saying a catchphrase from your chats, and have the others decode it. Familiar voices survive reversal better than most people expect."
-        },
-        {
-          "title": "Theme tunes",
-          "body": "Flip the intro of a show everyone watched growing up. Nostalgia plus reversal makes wrong guesses very entertaining."
-        },
-        {
-          "title": "Reverse karaoke",
-          "body": "Players must sing the original along with the reversed playback. The first to hold the melody wins; everyone else produces the clip's comedy."
-        }
-      ]
-    },
-    {
-      "id": "make-it-sound-good",
-      "title": "Making the reversed result sound good",
-      "body": "Reversal is one button, but a reversed clip that plays well takes thirty seconds of listening. Three checks cover it.",
-      "items": [
-        {
-          "title": "Trim to the hook",
-          "body": "Find the few seconds of the track that everyone recognises instantly and reverse just that passage, not the whole file."
-        },
-        {
-          "title": "Check the loudness after reversing",
-          "body": "Reversal reorders the audio, so swells and fades land differently than in the original — a quiet tail can become a jarring opening. Listen at the volume you will actually play it."
-        },
-        {
-          "title": "Always hear the preview before you export",
-          "body": "The preview in the reverser on this page plays the finished result before you save anything — your ear catches in ten seconds what a waveform never shows."
-        }
-      ]
+      "id": "honest-limits",
+      "title": "Where the free tool ends",
+      "body": "The reversal here is free, online, and requires no sign-up. It handles one audio file or recording at a time and exports WAV; it does not trim clips, mix takes together, or keep a leaderboard. Your recordings stay on your device, so a solved round lives only in the file you download."
     }
   ],
   "faq": [
     {
-      "question": "Does CapCut reverse the audio only, or the video too?",
-      "answer": "Tapping Reverse on a video clip flips the picture and its attached sound together. To reverse the sound on its own, extract the audio onto its own track first — the full step-by-step is on our [How to Reverse Audio](/how-to-reverse-audio/) page."
+      "question": "Is the challenge really free with no account?",
+      "answer": "Yes. The reverser runs in your browser with no sign-up, no watermark and no upload: recording your voice and reversing it costs nothing. You download the WAV result yourself, and nothing is stored on a server between visits."
     },
     {
-      "question": "How do I play the challenge with friends in person?",
-      "answer": "One person loads the reversed clip and plays it; everyone else guesses out loud before the original is revealed. Keep the rounds short, keep score if you like, and let each player pick the next track so the references stay fair."
+      "question": "Why is saying a phrase backwards so hard?",
+      "answer": "Your speech is planned by meaning, not by sound, and reversal deletes the meaning. You are relearning the phrase as pure noise, which is a skill singers and musicians reach faster. Most people need several takes even on two words, so slow first attempts are normal."
     },
     {
-      "question": "Can I make a challenge clip without CapCut?",
-      "answer": "Yes — the reversing tool at the top of this page handles the reversal in your browser, entirely on your device, with a preview before you download. Nothing to install."
+      "question": "What phrases work best?",
+      "answer": "Two to five syllables with clear vowels: names, brand names, simple commands. Phrases heavy on soft consonants stay mushy backwards, and anything over eight words is rarely performable. Try one phrase at a time rather than a full sentence."
     },
     {
-      "question": "What kinds of audio work best for the challenge?",
-      "answer": "Short, extremely familiar passages: choruses, theme tunes, catchphrases. The ready-made prompts above list starting points you can copy as-is."
+      "question": "Can I play with a song instead of my own voice?",
+      "answer": "Yes. Load an audio file the same way you would record one, reverse it, and learn the backwards vocals. Be aware that commercial tracks may be copyrighted, so keep those results private instead of publishing them."
+    },
+    {
+      "question": "Where do I hear more about reversed audio?",
+      "answer": "The guide on reversing audio covers the mechanics step by step, and the backmasking explainer covers the hidden-message folklore that started most of these games."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "The Reverse Audio Challenge",
+        "description": "Record your voice, hear it backwards, and perform the reversal: a free browser challenge with no sign-up.",
+        "author": {
+          "@type": "Organization",
+          "name": "Reverse Audio",
+          "url": "https://reverseaudio.xyz/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Reverse Audio",
+          "url": "https://reverseaudio.xyz/"
+        },
+        "mainEntityOfPage": "https://reverseaudio.xyz/reverse-audio-challenge/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the challenge really free with no account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The reverser runs in your browser with no sign-up, no watermark and no upload: recording your voice and reversing it costs nothing."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

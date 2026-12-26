@@ -1,298 +1,447 @@
 {
-  "title": "Reverse Audio — Play Any Audio File Backwards Online",
-  "description": "Reverse audio in your browser: no upload, no sign-up. Preview your file backwards and download the WAV. Free on phone and desktop.",
+  "title": "Reverse Audio — Play Any Audio Backwards Online",
+  "description": "Reverse audio files right in your browser. Drop a file, hear it backwards instantly, save the WAV. Free, no sign-up, nothing uploaded, up to 100 MB.",
   "brandName": "Reverse Audio",
-  "domain": "reverse-audio.shipsite-preview.dev",
+  "domain": "reverseaudio.xyz",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Reverse Audio — Play Any File Backwards Online, Free",
-      "description": "Reverse audio in your browser: drop a file or record a clip, hear it play backwards, and download the WAV. Free, no sign-up, nothing uploaded.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Reverse Audio",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "758a505162e28c45473bc781ee46b0ed341525bdd67b7089b85c77c29ecd583c",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:05cf897086aa7b414c2327b54cdd7d8fc16dcfd8a0b00d49fb7fe93525ae48ca",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Reverse Audio",
-      "description": "Write to the Reverse Audio team through the message form: report a result that looks wrong, suggest a feature, or ask about privacy.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "87a4cbca2d513a1fbeb5177c567c5c86a1e10a52d01d377b3d324de7e9000365",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3d86f236fc3c37cc5b4e16b706059204e968fb892481fdcd937d91cd1695f664",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Reverse Audio",
-      "description": "How Reverse Audio handles your data: audio files never leave your browser, the site sets no tracking cookies, and contact messages are kept only to reply.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2380860e296b036c9d2a9dcee516e25b15ccfe7d221437f32771c34e359f5c24",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use — Reverse Audio",
-      "description": "The terms for using Reverse Audio: use files you have the rights to, the tool is provided as is, and the site is independent of any brand it mentions.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:3e1a8c3ac7ebd1b4d8865df33853175dcb9f2a142eecd3b5deed9907d4746640",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookies — Reverse Audio",
-      "description": "Reverse Audio sets no advertising or tracking cookies. What the page needs to work, how to withdraw consent, and who to ask.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies — Reverse Audio",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:f7d556a4077e41668e21112396189ccd89a39bbed7a4b7ffc1a0a65a8da4c189",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/backmasking/",
-      "contentKey": "backmasking",
-      "role": "guide",
-      "title": "Backmasking: Hidden Messages in Songs Played Backwards",
-      "description": "What backmasking is, its history and famous controversies, and how to hear reversed messages yourself using a free online audio reverser — no upload needed.",
-      "index": true,
-      "navLabel": "Backmasking",
-      "lastModified": "2026-12-11",
-      "canonical": "/backmasking/"
-    },
-    {
-      "path": "/how-to-reverse-audio/",
-      "contentKey": "how-to-reverse-audio",
-      "role": "guide",
-      "title": "How to Reverse Audio: Online, Phone, CapCut & Audacity",
-      "description": "Step-by-step guide to reversing audio online, on your phone, or in CapCut and Audacity — free, no install, and your file never leaves your device.",
-      "index": true,
-      "navLabel": "How to Reverse Audio",
-      "lastModified": "2026-12-12",
-      "canonical": "/how-to-reverse-audio/"
-    },
-    {
-      "path": "/reverse-audio-challenge/",
-      "contentKey": "reverse-audio-challenge",
-      "role": "guide",
-      "title": "Reverse Audio Challenge: How to Do It in CapCut & Online",
-      "description": "What the reverse audio challenge is, how to reverse a clip in CapCut or with an online reverser, plus ideas and prompts for your own challenge video.",
-      "index": true,
-      "navLabel": "Reverse Audio Challenge",
-      "lastModified": "2026-12-18",
-      "canonical": "/reverse-audio-challenge/"
-    },
-    {
-      "path": "/audio-invert-online/",
-      "contentKey": "audio-invert-online",
-      "role": "tool_variant",
-      "title": "Audio Invert Online — Reverse Any Audio Clip, Free",
-      "description": "Invert audio online: drop a file and the page flips every sample in reverse on your device — play it back and download the WAV. Free, nothing uploaded.",
-      "index": true,
-      "navLabel": "Audio Invert",
-      "lastModified": "2026-12-21",
-      "canonical": "/audio-invert-online/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Reverse Audio Online Free — Play Any Audio Backwards",
+    "description": "Reverse Audio plays any audio backwards in your browser, free and without an upload. Drop a file or record your voice, hear it reversed, and download it as a WAV.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Reverse Audio",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b74ade1d3a1fe2e58bfff9612f68033c1621f2b20559537b1a256c5216b70a9e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:f4b0fcec01bbe923e1dd0766f9467c23556a5e728401a552d4593624075e4d10",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/backmasking/",
+    "contentKey": "backmasking",
+    "title": "Backmasking Explained: Hidden Messages in Reversed Audio",
+    "description": "Backmasking means a message that only makes sense when audio plays backwards. Learn how it works, hear famous examples, and check any song yourself for free.",
+    "index": true,
+    "canonical": "/backmasking/",
+    "navLabel": "Backmasking",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/backmasking/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f7a834b155e97999aeb00d8a0eb683f637447c33428017ad8f2e685062c040e0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ecff69d7a48c43e7db839ba70ccf3566a1c5d53d5dff602ae1a95399e0e5a345",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/how-to-reverse-audio/",
+    "contentKey": "how-to-reverse-audio",
+    "title": "How to Reverse Audio: Step-by-Step on Phone and Desktop",
+    "description": "Reverse audio in about a minute: drop in a file or record your voice, play it backwards, and download the reversed file as WAV. Works on phone and desktop, free.",
+    "index": true,
+    "canonical": "/how-to-reverse-audio/",
+    "navLabel": "How to Reverse Audio",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-reverse-audio/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e7bf0ab7f3759ac9cde9a53a46f6c2c8701ffe75f9b9a8f2d61ec5032bbf263b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9dd566686bfce96cce1b21d8522751ec038c61359adc40aab66beed300b5a5ca",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/reverse-audio-challenge/",
+    "contentKey": "reverse-audio-challenge",
+    "title": "Reverse Audio Challenge: Test Your Ears Backwards, Free",
+    "description": "Take the reverse audio challenge free in your browser: record your voice, hear it played backwards, and try to say it in reverse. No sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/reverse-audio-challenge/",
+    "navLabel": "Reverse Challenge",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/reverse-audio-challenge/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c7fbed4aae8ac31b697ec0de7f149085a992e1bbc12841519045fa0a208e7e0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f535a226848171b329350c5df6efc20565d70aac907af3971c1d83a263e5c0e8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/audio-invert-online/",
+    "contentKey": "audio-invert-online",
+    "title": "Audio Invert Online — Reverse Any Clip, Free | Reverse Audio",
+    "description": "Invert audio online, free: drop or record a clip, hear it play backwards instantly, and export it as a WAV. Nothing uploads — it runs in your browser.",
+    "index": true,
+    "canonical": "/audio-invert-online/",
+    "navLabel": "Invert Audio",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/audio-invert-online/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "32b02b9ad35426f4fdfa2e78d9a48c1ba88c25a46b5cd46367263e33cf7a5333",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6bba7b0ba41f4d90e1172e2c7bd1a5abc6da02bd76ac25f674a92adefe16a666",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Reverse Audio",
+    "description": "Write to Reverse Audio about a wrong result, a missing feature, or a privacy question. Use the message form on this page and say what you were doing when it happened.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "264499febc83211d6bf33b9344e925970bc8e211788aa399570377ec5db3055e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7a5b0711733cf629e0e5b05e1543a79a3d4c8d674737ebea9011028fcb24dad6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Reverse Audio",
+    "description": "How Reverse Audio handles your audio and data: files are reversed in your browser and never uploaded, no account is required, and this page explains what is collected.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "17f107106ad8c43f1911c1d49f3fba3a7475701dc4735b1ce08baa9b073d3c74",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8727818d17c1d07004b3fce3059ac17f3b1976dade9b0706955f47b3c07c3040",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | Reverse Audio",
+    "description": "The terms that govern your use of Reverse Audio: the service is provided as is, you keep the rights to your own audio, and use of the tool is free.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "790c7822fa9094becf227e8fcda6c11b67413eb2cf04cc2c3c2503d4cb1e33be",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:dd1b846c447ab397559384dd3a743deb06b1340c2310f729267abd01a8ca482d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Reverse Audio",
+    "description": "Reverse Audio sets no tracking or advertising cookies. This page explains the cookies the site may use and how to control cookies in your browser.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c722131e6f56d031573a5de634913d3937d96477b0e5f54315a59df25cdfa20c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4330b39ed678496344ae99684738cafae24cc0e1ed9fa8b36311d994da570e79",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  }
+],
   "nav": [
-    {
-      "label": "Reverse Audio",
-      "href": "/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Reverse Audio",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Invert Audio",
+        "href": "/audio-invert-online/"
+      },
+      {
+        "label": "Reverse Challenge",
+        "href": "/reverse-audio-challenge/"
+      },
+      {
+        "label": "Backmasking",
+        "href": "/backmasking/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#ffffff",
-    "surface": "#f6f7f9",
-    "text": "#1a2230",
-    "accent": "#9a6b00",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#eef0ee",
+  "surface": "#ffffff",
+  "text": "#1b2830",
+  "accent": "#b4186f",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One deck card holds the whole tool loop; the page below is a",
-    "navigationModel": "A one-row header — wordmark left, Contact right — and a foot",
-    "heroComposition": "Compact title line, then the deck card as the screen's domin",
-    "radiusFamily": "14px outer corners on cards and the deck frame, 8px inner co",
-    "buttonGeometry": "Filled rectangles, 48px minimum height, generous horizontal",
-    "surfaceTreatment": "Cards are one tone step up from the ink ground with a single",
-    "backgroundTexture": "None: the ink ground is flat; the only texture is the mirror",
-    "dataDisplay": "Audio metadata (name, duration, format) as a small label/val",
-    "iconLanguage": "Small drawn marks from the deck's world: play and pause tria",
-    "sectionSequence": [
-      "tool",
-      "how-it-works",
-      "why-browser",
-      "what-for",
-      "rights-note",
-      "closing"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "Mirrored waveform bars grow outward from the centre line whi",
-      "A sweep line marks playback position across the waveform",
-      "Pressed controls answer immediately; nothing pulses or float"
-    ],
-    "typeScale": 1.6,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 68,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#ffffff",
-      "surface": "#f6f7f9",
-      "text": "#1a2230",
-      "accent": "#9a6b00",
-      "secondary": "#1d7a6c",
-      "gradient": {
-        "angle": 180,
-        "from": "#f6f7f9",
-        "to": "#eef0f3"
-      },
-      "font": "'Hanken Grotesk',system-ui,sans-serif",
-      "headingFont": "'Gabarito',sans-serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-title",
+    "signal-deck-tool",
+    "short-answer-under-the-tool",
+    "how-it-works",
+    "what-for",
+    "limits",
+    "closing-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#eef0ee",
+    "surface": "#ffffff",
+    "text": "#1b2830",
+    "accent": "#b4186f",
+    "secondary": "#295b54",
+    "gradient": {
+      "angle": 180,
+      "from": "#e7d6df",
+      "to": "#ddafc8"
     },
-    "variantDefaults": {
-      "hero": "One compact title line only — no badge row, no second paragr",
-      "secondaryButton": "Every other control of the tool (Choose audio file, Record f",
-      "textInput": "The text input: surface-alt fill, 1px line-colour border, 48",
-      "select": "The select: same input family, appearance none with a drawn",
-      "slider": "The slider: 6px line-colour track, 22px accent-yellow round",
-      "primaryButton": "Play reversed, once audio is loaded — the only accent-filled",
-      "uploadArea": "The upload area: dashed 2px line-colour edge on a surface-al"
-    },
-    "aestheticDirection": "rewind deck",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Play it backwards.",
-      "lede": "Drop any audio file, hear it reversed in your browser, and download the WAV — nothing is uploaded."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Atkinson Hyperlegible', Georgia, sans-serif",
+    "headingFont": "'Anybody', 'Trebuchet MS', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "notReadyPrimary": "",
+    "primaryButton": "",
+    "secondaryButton": "",
+    "uploadArea": "",
+    "slider": "",
+    "playControl": "",
+    "faq": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Backwards before the file leaves your hands.",
+    "lede": "Drop an audio file, hear it play backwards instantly, and download the exact WAV you heard — free, no sign-up, nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact tool-title line, nothing above the tool",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "signal deck: white bench card, left column drop/record, righ",
+        "capability": "reverse-audio",
+        "motion": "on reverse, the waveform flips horizontally once (400ms) to"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "two quiet cards, surface fill one tone above ground, no icon",
+                "source": "what-for",
+                "collapse": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "one short honest-bounds block set at reading measure",
+        "source": "limits",
+        "emphasis": "quiet"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/backmasking/": {
     "root": {
       "type": "shell",
       "children": [
@@ -301,14 +450,248 @@
         },
         {
           "type": "hero",
-          "variant": "one compact title line reading as the tool's name, nothing a",
+          "variant": "article head: title line plus one-line standfirst",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 3,
+              "sticky": true,
+              "collapse": "hide",
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "page index / bold first-sentence definition in the Wikipedia",
+                  "source": "definition",
+                  "emphasis": "quiet"
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "span": 9,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "section-2"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-3"
+                },
+                {
+                  "type": "media",
+                  "variant": "column-width figure in a soft surface panel with a one-line",
+                  "source": "examples"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-5"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-6"
+                },
+                {
+                  "type": "steps",
+                  "variant": "numbered check steps at text size, plain numerals",
+                  "source": "how-to-check"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-8"
+                },
+                {
+                  "type": "prose",
+                  "variant": "closing block whose one action links to the tool on this sit",
+                  "source": "why-it-matters",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one action in the tool's own verb, linking to /#tool",
+                  "source": "why-it-matters"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-to-reverse-audio/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 3,
+              "sticky": true,
+              "collapse": "hide",
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "the three quick steps as a summary box",
+                  "source": "quick-steps",
+                  "emphasis": "quiet"
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "span": 9,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "numbered walk, plain numerals at text size",
+                  "source": "quick-steps"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-2"
+                },
+                {
+                  "type": "prose",
+                  "source": "phone"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-4"
+                },
+                {
+                  "type": "prose",
+                  "source": "desktop"
+                },
+                {
+                  "type": "cards",
+                  "variant": "use cards, two columns, no icons",
+                  "source": "uses"
+                },
+                {
+                  "type": "prose",
+                  "source": "section-7"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one action in the tool's own verb, linking to /#tool",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/reverse-audio-challenge/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one bounded deck card: drop zone with Choose file and Record",
-          "capability": "reverse-audio-tool",
-          "motion": "waveform bars grow outward from the centre line while the re"
+          "variant": "signal deck preset to the challenge flow: record first, then",
+          "capability": "reverse-audio",
+          "motion": "waveform mirror flip on reverse"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-to-play"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "section-2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-to-listen-for"
+        },
+        {
+          "type": "cards",
+          "variant": "variant cards, two columns",
+          "source": "variants"
+        },
+        {
+          "type": "prose",
+          "source": "section-5"
+        },
+        {
+          "type": "prose",
+          "source": "honest-limits",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "actions",
+          "variant": "one action in the tool's own verb, linking to the tool above",
+          "source": "honest-limits"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/audio-invert-online/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "signal deck preset for clip inversion, placeholder speaking",
+          "capability": "reverse-audio"
         },
         {
           "type": "row",
@@ -318,53 +701,37 @@
               "span": 7,
               "children": [
                 {
-                  "type": "steps",
-                  "source": "how-it-works",
-                  "emphasis": "normal"
+                  "type": "prose",
+                  "source": "how-invert-works"
                 }
               ]
             },
             {
-              "type": "aside",
+              "type": "group",
               "span": 5,
-              "sticky": true,
               "children": [
                 {
                   "type": "prose",
-                  "source": "why-browser",
-                  "emphasis": "normal"
+                  "variant": "quiet aside beside the explanation",
+                  "source": "why-wav"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-for",
-              "emphasis": "normal",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "variant": "column-width figure with the mirrored-waveform caption bar",
-              "source": "what-for",
-              "span": 5
-            }
-          ]
+          "type": "cards",
+          "variant": "use cards, two columns, no icons",
+          "source": "what-people-use-it-for"
         },
         {
           "type": "prose",
-          "source": "rights-note",
-          "emphasis": "quiet"
+          "source": "limits"
         },
         {
           "type": "actions",
-          "variant": "one yellow primary link back to the tool on this page",
-          "source": "closing",
-          "label": "Reverse another file"
+          "variant": "one action in the tool's own verb, linking to the tool above",
+          "source": "limits"
         },
         {
           "type": "footer"
@@ -372,390 +739,367 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one title line naming the page, one lead sentence",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "form",
-                "span": 7,
-                "capability": "contact-message",
-                "children": [
-                  {
-                    "type": "input",
-                    "label": "Your name",
-                    "name": "name",
-                    "required": true,
-                    "inputType": "text"
-                  },
-                  {
-                    "type": "input",
-                    "label": "Your email",
-                    "name": "email",
-                    "required": true,
-                    "inputType": "email"
-                  },
-                  {
-                    "type": "textarea",
-                    "label": "Your message",
-                    "name": "message",
-                    "required": true
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write",
-                    "emphasis": "normal"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cant-help",
-                    "emphasis": "normal"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "replies",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line reading as the tool's name, nothing a",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one bounded deck card: drop zone with Choose file and Record",
-            "capability": "reverse-audio-tool",
-            "motion": "waveform bars grow outward from the centre line while the re"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "how-it-works",
-                    "emphasis": "normal"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "why-browser",
-                    "emphasis": "normal"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-for",
-                "emphasis": "normal",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "column-width figure with the mirrored-waveform caption bar",
-                "source": "what-for",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "rights-note",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "actions",
-            "variant": "one yellow primary link back to the tool on this page",
-            "source": "closing",
-            "label": "Reverse another file"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Send a message",
-      "summary": "Collects the visitor's name, email and message and hands them to the site's contact handler for the owner to read.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message is kept only so the team can reply; the trim step runs in the browser and no audio is involved.",
-      "inputs": [
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
+          "type": "nav"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
+          "type": "hero",
+          "emphasis": "lead"
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
+          "type": "row",
+          "children": [
+            {
+              "type": "stack",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
         {
-          "kind": "text",
-          "label": "Confirmation"
+          "type": "footer"
         }
-      ],
-      "states": {
-        "idle": "The form waits with its fields empty and a status line saying nothing has been s",
-        "working": "The send button shows it is sending.",
-        "success": "The status line confirms the message was sent.",
-        "error": "The status line says what went wrong and what to check.",
-        "empty": "No result yet"
-      },
-      "validation": [
-        {
-          "id": "email-shape",
-          "rule": "email looks like an address",
-          "message": "Check the email address."
-        }
-      ],
-      "limits": {
-        "notes": "Message length capped at a few thousand characters."
-      },
-      "telemetry": [
-        "contact-message-run"
       ]
     }
-  ],
-  "toolSpecs": [
-    {
-      "id": "reverse-audio-tool",
-      "title": "Reverse Audio",
-      "jtbd": "Decodes an audio file the visitor drops, picks or records, reverses the sample order so it plays backwards, previews the reversed audio on the page, and exports it as a downloadable WAV without uploading anything.",
-      "inputs": [
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "rafile",
-          "kind": "file",
-          "label": "Audio file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 1-5 min MP3, M4A or WAV, up to roughly 50 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Reversed audio",
-        "description": "A mirrored-waveform player of the visitor's own reversed audio with a Play/Pause toggle and a Download WAV button; the file name, duration and format are shown beside it."
-      },
-      "acceptance": [
+          "type": "nav"
+        },
         {
-          "id": "upload-reverse-hear-keep",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "wait",
-              "ms": 800
-            },
-            {
-              "do": "click",
-              "target": "Play reversed"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "click",
-              "target": "Play reversed"
-            },
-            {
-              "do": "download",
-              "target": "Download WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "rafile": {
-              "name": "swell.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRjQAAAV7QVZFZm10IAQAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAkCCwwND48PD40MCwoJCA"
-            }
-          }
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "your-audio"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "third-parties"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Decoding, reversal and WAV encoding run entirely in the visitor's browser with the Web Audio API and File API; no byte of the audio ever leaves the device."
+      ]
     }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Decodes an audio file the visitor drops, picks or records, reverses the sample order so it plays backwards, previews the reversed audio on the page, and exports it as a downloadable WAV without uploading anything."
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "your-content"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "warranty-liability"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-we-use"
+        },
+        {
+          "type": "prose",
+          "source": "if-cookies-ever-appear"
+        },
+        {
+          "type": "prose",
+          "source": "controlling-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact tool-title line, nothing above the tool",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "signal deck: white bench card, left column drop/record, righ",
+          "capability": "reverse-audio",
+          "motion": "on reverse, the waveform flips horizontally once (400ms) to"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works",
+                  "emphasis": "normal"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "two quiet cards, surface fill one tone above ground, no icon",
+                  "source": "what-for",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "one short honest-bounds block set at reading measure",
+          "source": "limits",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "reverse-audio",
+    "title": "Reverse Audio",
+    "jtbd": "Decodes an audio file the visitor drops, picks or records, reverses the sample order so it plays backwards, previews the reversed audio on the page, and exports it as a downloadable WAV without uploading anything.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Choose file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 2-5 min MP3, WAV or M4A, 3-50 MB"
+        }
+      }
     ],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
+    "output": {
+      "label": "Reversed preview and Download WAV",
+      "description": "Mirrored waveform (original above, reversed below) with a playhead, one Play/Pause toggle, a 0.25x-2.0x speed slider with a live value, and a Download WAV button that saves exactly the previewed audio"
+    },
+    "acceptance": [
+      {
+        "id": "reverse-test-music",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "4"
+          },
+          {
+            "kind": "contains",
+            "value": "Stereo"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-status]",
+            "contains": "shipsite-test-music.wav"
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "click",
+            "target": "Play"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "download",
+            "target": "Download WAV",
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        },
+        "steps": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "id": "not-audio-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not an audio file"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "notes.csv",
+            "mimeType": "text/csv",
+            "base64": "YSxiCg=="
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Decoding, reversal and WAV encoding run in the visitor's browser with the Web Audio API; the file and its name never leave the device and no analytics sees them."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Decodes an audio file the visitor drops, picks or records, reverses the sample order so it plays backwards, previews the reversed audio on the page, and exports it as a downloadable WAV without uploading anything."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "187a9957f908900355f032e41c15a02f380991bcedeaa1045a9092cf1e231f43",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "0b42cde8b4346f54be1db9d6ee068dc29e1e32bccf4150fad218130cad9f7305",
   "assetPlan": [],
-  "recipeCss": ":root{--background:#ffffff;--surface:#f6f7f9;--surface-alt:#eef0f3;--text:#1a2230;--text-quiet:#5a6675;--accent:#9a6b00;--on-accent:#ffffff;--secondary:#1d7a6c;--line:#dde1e7;--radius:14px;--radius-inner:8px;--focus-ring:2px solid #9a6b00}html{background:var(--background);color:var(--text)}body{font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.65}h1,h2,h3{font-family:'Gabarito',sans-serif;font-weight:600;letter-spacing:-0.01em}a{color:var(--accent)}:focus-visible{outline:var(--focus-ring);outline-offset:2px}.ss-primary,.deck-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-inner);min-height:48px;padding:0 20px;font-weight:600;transition:filter 120ms ease,transform 120ms ease}.ss-primary:hover{filter:brightness(1.06)}.ss-primary:active{transform:translateY(1px);filter:brightness(.94)}.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}.ss-secondary,.deck-secondary{background:transparent;color:var(--text);border:2px solid var(--line);border-radius:var(--radius-inner);min-height:48px;padding:0 20px;font-weight:600}.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}.ss-secondary:active{border-color:var(--accent);color:var(--accent);transform:translateY(1px)}.quiet-link{color:var(--text-quiet);text-decoration:underline;text-underline-offset:3px}.quiet-link:hover{color:var(--accent)}.deck-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.drop-zone{border:2px dashed var(--line);border-radius:var(--radius-inner);background:var(--surface-alt)}.drop-zone.is-drag{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface-alt))}.ss-field input[type=text],.ss-field input[type=email],.deck-card input[type=text],.deck-card input[type=email],textarea,.ss-field textarea{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-inner);min-height:48px;padding:0 14px;font:inherit}.ss-field input:hover,textarea:hover{border-color:var(--text-quiet)}select{appearance:none;background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-inner);min-height:48px;padding:0 40px 0 14px;font:inherit}select:hover{border-color:var(--text-quiet)}input[type=range]{appearance:none;height:6px;border-radius:3px;background:var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:0}input[type=range]:hover::-webkit-slider-thumb{filter:brightness(1.06)}.section-alt{background:var(--surface)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "recipeCss": ":root{\n  --background:#eef0ee; --surface:#ffffff; --text:#1b2830; --accent:#b4186f; --secondary:#295b54;\n  --line:#c9d2cf; --radius:14px; --radius-inner:8px;\n  --wave-original:#1b2830; --wave-mirror:#b4186f;\n}\nbody{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible',Georgia,sans-serif;line-height:1.6;}\nh1,h2,h3{font-family:'Anybody','Arial Narrow',sans-serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance;}\n.ss-primary{background:var(--accent);color:#fff;border-radius:var(--radius-inner);}\n.ss-primary:hover{background:#96135b;}\n.ss-primary:active{background:#7d0f4d;}\n.ss-primary[aria-disabled=\"true\"]{background:#e3aec6;color:#5c2745;cursor:not-allowed;}\n.ss-secondary{color:var(--secondary);text-decoration:underline;text-underline-offset:3px;}\n.ss-secondary:hover{color:var(--accent);}\n.ss-tool{background:var(--surface);border-radius:var(--radius);}\n.ss-drop{background:var(--surface);border:2px dashed #8fa39e;border-radius:var(--radius-inner);}\n.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:#faf4f8;}\ninput,select,textarea{border:1px solid var(--line);border-radius:var(--radius-inner);background:#fff;}\ninput:hover,select:hover,textarea:hover{border-color:#8fa39e;}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\ninput[type=\"range\"]{accent-color:var(--accent);}\n::selection{background:#b4186f;color:#fff;}\n@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "reverse-audio-tool"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "reverse-audio"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
-  "ads": {
-    "provider": "adsense",
-    "clientId": "",
-    "slots": {
-      "belowTool": "",
-      "inArticle": "",
-      "preFooter": ""
-    }
-  },
   "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Reverse Audio",
-          "href": "/"
-        }
-      ]
-    },
-    {
-      "title": "Learn",
-      "links": [
-        {
-          "label": "Backmasking",
-          "href": "/backmasking/"
-        },
-        {
-          "label": "How to Reverse Audio",
-          "href": "/how-to-reverse-audio/"
-        },
-        {
-          "label": "Reverse Audio Challenge",
-          "href": "/reverse-audio-challenge/"
-        },
-        {
-          "label": "Audio Invert",
-          "href": "/audio-invert-online/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Reverse Audio is an independent site. Your files never leave your browser — nothing you play here is uploaded to any server.",
-  "attribution": false,
-  "contactEmail": "hello@reverseaudio.xyz",
-  "analyticsTags": {
-    "ga4": "G-4QHK9RVZ03",
-    "clarity": "zvllg6j7jb",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "reverseaudio.xyz"
-    }
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Reverse Audio",
+        "href": "/"
+      },
+      {
+        "label": "Invert Audio",
+        "href": "/audio-invert-online/"
+      },
+      {
+        "label": "Reverse Challenge",
+        "href": "/reverse-audio-challenge/"
+      }
+    ]
   },
-  "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How to Reverse Audio",
+        "href": "/how-to-reverse-audio/"
+      },
+      {
+        "label": "Backmasking",
+        "href": "/backmasking/"
+      }
+    ]
+  },
+  {
+    "title": "About",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Reverse Audio is an independent site run by its owner. Your audio is reversed in your browser and never uploaded."
 }

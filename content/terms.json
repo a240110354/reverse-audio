@@ -1,35 +1,40 @@
 {
-  "title": "Terms of Use — Reverse Audio",
-  "description": "The terms for using Reverse Audio: use files you have the rights to, the tool is provided as is, and the site is independent of any brand it mentions.",
+  "title": "Terms of Use | Reverse Audio",
+  "description": "The terms that govern your use of Reverse Audio: the service is provided as is, you keep the rights to your own audio, and use of the tool is free.",
   "h1": "Terms of Use",
-  "heroText": "Short terms for a simple tool: what you may use it for, what it does not promise, and the limits of our responsibility.",
+  "heroText": "By using Reverse Audio you agree to these terms. They are short and written in plain language.",
   "ctas": [],
   "sections": [
     {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Reverse Audio is a free browser tool that reverses audio files so they play backwards and exports the result as a WAV. It is an independent site run by its owner, with no affiliation to any audio software company or rights holder named anywhere on the site."
+    },
+    {
+      "id": "your-content",
+      "title": "Your audio is yours",
+      "body": "We claim no rights to the files you reverse or the results you export. You remain responsible for having the right to use the audio you open — reversing a track you do not own does not give you a licence to it."
+    },
+    {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool on recordings you have the rights to. Do not use it to break the law, infringe anyone's rights, or interfere with the site's operation. We may withdraw access from anyone who does."
+      "body": "Do not use the site to break the law, infringe others' rights, or attempt to disrupt or overload the service. We may limit or block access for abuse."
     },
     {
-      "id": "warranty",
-      "title": "No warranty",
-      "body": "The tool is provided as is, without any promise of specific results, fitness for a particular purpose, or uninterrupted availability. Check any result before you rely on it."
+      "id": "warranty-liability",
+      "title": "No warranty, limited liability",
+      "body": "The service is provided as is, without warranty of any kind. To the extent permitted by law, the site's owner is not liable for any loss arising from your use of the site, including lost files or lost profits. Always keep your own copies of anything that matters to you."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, Reverse Audio is not liable for losses that come from using the tool or from files you process with it. Your files stay on your device; keep your own backups."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Reverse Audio is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other tool, brand or company named anywhere on the site."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the site changes. The current version is always on this page, and continued use of the site means you accept the version shown here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "url": "https://reverseaudio.xyz/terms/"
   }
 }

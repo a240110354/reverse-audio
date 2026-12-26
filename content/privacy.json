@@ -1,49 +1,35 @@
 {
-  "title": "Privacy Policy — Reverse Audio",
-  "description": "How Reverse Audio handles your data: audio files never leave your browser, the site sets no tracking cookies, and contact messages are kept only to reply.",
+  "title": "Privacy Policy | Reverse Audio",
+  "description": "How Reverse Audio handles your audio and data: files are reversed in your browser and never uploaded, no account is required, and this page explains what is collected.",
   "h1": "Privacy Policy",
-  "heroText": "Reverse Audio is built so your sound stays yours. This page says exactly what the site handles and what it never touches.",
+  "heroText": "Reverse Audio is an independent site run by its owner. This page explains what happens to your audio and your data when you use the site.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-we-handle",
-      "title": "What you give the tool",
-      "body": "Files you drop in, clips you record, and the reversed results are processed inside your own browser and are never uploaded to us. When you close or reload the page, they are gone.",
-      "items": [
-        {
-          "title": "Audio files and recordings",
-          "body": "Processed on your device only. No server copy, no storage, no retention."
-        },
-        {
-          "title": "Contact messages",
-          "body": "Kept only to read and reply to you, then no longer needed."
-        },
-        {
-          "title": "Page visits",
-          "body": "Counted in aggregate, without identifiers, to see which pages are used."
-        }
-      ]
+      "id": "your-audio",
+      "title": "Your audio stays on your device",
+      "body": "The tool decodes and reverses your file entirely in your browser. Your audio is never uploaded to a server, never stored by us, and never seen by anyone but you. When you close or reload the page, it is gone."
     },
     {
-      "id": "cookies-ref",
-      "title": "Cookies",
-      "body": "The site sets no advertising or tracking cookies; what it does set is described on the [cookies page](/cookies/)."
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "We collect no personal data and require no account. If the site serves standard, privacy-respecting web traffic measurement or server logs, those logs hold technical request data (such as your IP address and the pages requested) used only to keep the site running and to detect abuse. Messages you send through the contact form are kept only as long as needed to answer them."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "We do not sell data and do not run advertising networks that track you across sites. If a payment provider is ever used for a paid feature, its own privacy policy governs the payment, and we receive only what is needed to fulfil it."
     },
     {
       "id": "your-rights",
-      "title": "Your rights and questions",
-      "body": "You can clear anything this site stored in your browser at any time from your browser settings. Because audio never reaches a server, there is no account or file record to delete. For anything else, write through the [contact form](/contact/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your rights and contact",
+      "body": "You may ask what data we hold about you, ask for it to be deleted, or ask any question about this policy through the contact page. We answer every request we receive."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "url": "https://reverseaudio.xyz/privacy/"
   }
 }

@@ -1,45 +1,39 @@
 {
   "title": "Contact Reverse Audio",
-  "description": "Write to the Reverse Audio team through the message form: report a result that looks wrong, suggest a feature, or ask about privacy.",
+  "description": "Write to Reverse Audio about a wrong result, a missing feature, or a privacy question. Use the message form on this page and say what you were doing when it happened.",
   "h1": "Contact Reverse Audio",
-  "heroText": "Use the form on this page to reach the person who runs Reverse Audio. Tell us what you were doing and what you expected, and we will read every message and reply where we can.",
+  "heroText": "Use the message form on this page. It reaches the site's owner directly, and every message is read.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Three kinds of message are most useful:",
+      "body": "Three kinds of messages are most useful, and each has what helps most.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say what kind of file it was (an MP3 voice memo, a WAV export, a phone recording), roughly how long it was, which browser you used, and what the deck showed — an error line, a silent preview, a stalled progress bar — plus what you expected instead. That is enough for us to try the same input and fix the cause."
+          "body": "Tell us which file you opened and what you expected to hear, and describe what you got instead. A short recording or a screenshot of the page helps."
         },
         {
-          "title": "A missing feature or format",
-          "body": "If a file will not decode, or you keep wishing for something the tool does not do yet — another export format, a speed control, longer microphone recordings — describe it. Requests shape what gets built next."
+          "title": "A missing feature or a suggestion",
+          "body": "Say what you were trying to do and what got in the way. Suggestions go straight into the plan for future work."
         },
         {
-          "title": "Privacy or data questions",
-          "body": "Questions about what reaches a server (your audio never does — the reversing runs in your tab), or a request about anything you wrote through this form, go here too. See the [privacy policy](/privacy/) for the details first."
+          "title": "A privacy or deletion question",
+          "body": "Ask anything about how your audio is handled. Include the page you used and roughly when."
         }
       ]
     },
     {
-      "id": "what-we-cant-help",
+      "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "We cannot give permission to use songs you do not own the rights to, help with other websites' tools, or identify a track from a clip. Reversing your own file is the whole job, and it is the one we can debug."
-    },
-    {
-      "id": "replies",
-      "title": "Replies",
-      "body": "Messages are read by the site's owner, usually within a few days — the form shows a confirmation line once yours is stored. Leave your address in the form's email field if you want an answer back. Every message should include what you did, what you saw, and what you expected — the three details that make a fix possible."
+      "body": "We cannot identify a song from a recording, settle copyright questions about a track you reversed, or recover a file you did not download — once you close the page, your session is gone."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Reverse Audio",
-    "url": "https://site.example/contact/",
-    "description": "Message form for reporting wrong results, suggesting features, and privacy questions for Reverse Audio."
+    "url": "https://reverseaudio.xyz/contact/"
   }
 }

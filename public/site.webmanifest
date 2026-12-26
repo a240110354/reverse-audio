@@ -1,11 +1,11 @@
 {
   "name": "Reverse Audio",
   "short_name": "Reverse Audio",
-  "description": "Reverse audio in your browser: no upload, no sign-up. Preview your file backwards and download the WAV. Free on phone and desktop.",
+  "description": "Reverse audio files right in your browser. Drop a file, hear it backwards instantly, save the WAV. Free, no sign-up, nothing uploaded, up to 100 MB.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#10151d",
-  "theme_color": "#10151d",
+  "background_color": "#eef0ee",
+  "theme_color": "#eef0ee",
   "icons": [
     {
       "src": "/favicon.svg",

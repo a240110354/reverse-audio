@@ -1,6 +1,6 @@
 {
   "title": "Reverse Audio — Play Any File Backwards Online, Free",
-  "description": "Reverse audio in your browser: drop a file or record a clip, hear it play backwards, and download the WAV. Free, no sign-up, nothing uploaded.",
+  "description": "Reverse audio in your browser: drop a file or record a clip, hear it play backwards, and download a WAV or MP3. Free, no sign-up, nothing uploaded.",
   "h1": "Reverse Audio — Play Any File Backwards",
   "dateModified": "2026-12-23",
   "heroText": "Prefer a file? Drop one up to 100 MB into the tool above or select “Choose audio file”. It’s free, with no account or upload. See our [privacy policy](/privacy/).",
@@ -28,7 +28,7 @@
         },
         {
           "title": "Listen and save",
-          "body": "Press “Play reversed”. Do you hear the clap first? Choose “Download WAV” to save the reversed clip.",
+          "body": "Press “Play reversed”. Do you hear the clap first? Choose “Download WAV” for editing or “Download MP3” for a smaller file to share.",
           "id": "s3"
         }
       ],
@@ -75,7 +75,7 @@
   ],
   "faq": [
     {
-      "answer": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them — the deck decodes whatever your browser can read, and even accepts WAVs with damaged headers that ordinary players refuse, thanks to a built-in fallback parser. The export is always a 16-bit PCM WAV, so it drops into any editor afterwards.",
+      "answer": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them — the deck decodes whatever your browser can read, and even accepts WAVs with damaged headers that ordinary players refuse, thanks to a built-in fallback parser. Download a 16-bit PCM WAV for editing, or an MP3 for easier sharing.",
       "question": "Which audio formats can I reverse?"
     },
     {
@@ -87,8 +87,8 @@
       "question": "Does reversing change the sound quality?"
     },
     {
-      "answer": "WAV keeps every sample exactly as reversed, with no second round of compression on top. You keep the original quality and can convert to MP3 yourself in any editor if you need a smaller file. Avoiding re-encoding is also why the result sounds identical to the preview — preview and download are the same reversed audio.",
-      "question": "Why is the export a WAV and not MP3?"
+      "answer": "Both formats contain the same reversed audio. WAV is the uncompressed file used for preview and is better for editing. MP3 is compressed and typically smaller, which makes it easier to share.",
+      "question": "Should I download WAV or MP3?"
     }
   ],
   "schema": {
@@ -106,7 +106,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free browser tool that reverses an audio file or microphone recording so it plays backwards, with a preview and WAV download. Nothing is uploaded."
+        "description": "Free browser tool that reverses an audio file or microphone recording so it plays backwards, with a preview and WAV or MP3 download. Nothing is uploaded."
       },
       {
         "@type": "FAQPage",
@@ -117,7 +117,7 @@
             "name": "Which audio formats can I reverse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them. The export is always a WAV."
+              "text": "Common audio files work: MP3, WAV, M4A, FLAC and OGG among them. Download WAV for editing or MP3 for easier sharing."
             }
           },
           {
@@ -138,10 +138,10 @@
           },
           {
             "@type": "Question",
-            "name": "Why is the export a WAV and not MP3?",
+            "name": "Should I download WAV or MP3?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "WAV keeps every sample exactly as reversed, with no extra compression. Convert to MP3 in any editor if you need a smaller file."
+              "text": "WAV is uncompressed and better for editing. MP3 contains the same reversed audio in a smaller, compressed file."
             }
           }
         ]

@@ -24,6 +24,11 @@
       "id": "independence",
       "title": "Independence",
       "body": "Reverse Audio is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other tool, brand or company named anywhere on the site."
+    },
+    {
+      "id": "open-source-audio",
+      "title": "Open-source audio encoder",
+      "body": "MP3 export uses [LAME](https://lame.sourceforge.io/) through the unmodified [@breezystack/lamejs 1.2.7 source](https://github.com/shijinyu/lamejs), licensed under the GNU Lesser General Public License. The encoder is loaded separately for MP3 export."
     }
   ],
   "schema": {

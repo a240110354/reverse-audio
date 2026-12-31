@@ -57,6 +57,9 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
   const [meta, setMeta] = useState<Meta | null>(null);
   const [result, setResult] = useState<ReverseResult | null>(null);
   const [wavUrl, setWavUrl] = useState("");
+  const [mp3, setMp3] = useState({ url: "", busy: false, error: false });
+  const mp3TaskRef = useRef<AbortController | null>(null);
+  const mp3UrlRef = useRef("");
   const [errorTitle, setErrorTitle] = useState("");
   const [errorFix, setErrorFix] = useState("");
   const [playing, setPlaying] = useState(false);
@@ -129,6 +132,8 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
         streamRef.current = null;
       }
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      mp3TaskRef.current?.abort();
+      if (mp3UrlRef.current) URL.revokeObjectURL(mp3UrlRef.current);
     },
     [],
   );
@@ -227,6 +232,11 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
   }, [processFile]);
 
   const reset = useCallback(() => {
+    mp3TaskRef.current?.abort();
+    mp3TaskRef.current = null;
+    if (mp3UrlRef.current) URL.revokeObjectURL(mp3UrlRef.current);
+    mp3UrlRef.current = "";
+    setMp3({ url: "", busy: false, error: false });
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -363,6 +373,32 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
   };
 
   const downloadName = meta ? `${baseName(meta.name)}-reversed.wav` : "reversed.wav";
+  const mp3Name = downloadName.replace(/\.wav$/, ".mp3");
+  const downloadMp3 = async () => {
+    if (!result || mp3TaskRef.current) return;
+    const job = new AbortController();
+    mp3TaskRef.current = job;
+    setMp3({ url: "", busy: true, error: false });
+    try {
+      const { encodeReversedMp3 } = await import("@/lib/export-mp3");
+      const blob = await encodeReversedMp3(result.wav, job.signal);
+      if (job.signal.aborted) return;
+      const url = URL.createObjectURL(blob);
+      mp3UrlRef.current = url;
+      setMp3({ url, busy: false, error: false });
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = mp3Name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      reportExport({ format: "mp3" });
+    } catch {
+      if (!job.signal.aborted) setMp3({ url: "", busy: false, error: true });
+    } finally {
+      if (mp3TaskRef.current === job) mp3TaskRef.current = null;
+    }
+  };
   const deckState = phase === "working" ? "working" : phase;
 
   return (
@@ -552,11 +588,22 @@ export default function ReverseAudioTool({ strings: t }: { strings: UiStrings })
                 >
                   {t.downloadWav}
                 </a>
+                {mp3.url ? (
+                  <a className="ra-btn ra-btn-secondary" href={mp3.url} download={mp3Name}
+                    onClick={() => reportExport({ format: "mp3" })}>
+                    {t.downloadMp3}
+                  </a>
+                ) : (
+                  <button type="button" className="ra-btn ra-btn-secondary" disabled={mp3.busy} onClick={() => void downloadMp3()}>
+                    {mp3.busy ? t.preparingMp3 : t.downloadMp3}
+                  </button>
+                )}
                 <button type="button" className="ra-btn-text" onClick={reset}>
                   {t.resetLabel}
                 </button>
               </div>
             </div>
+            {mp3.error && <p className="ra-time" role="status">{t.mp3Error}</p>}
           </div>
         )}
 
